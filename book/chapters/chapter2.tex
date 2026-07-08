@@ -1,0 +1,526 @@
+\chapter{Complex Dynamics and Escape-Time Fractals}
+
+\section{Preliminaries: Complex Numbers}
+
+This chapter assumes basic familiarity with complex numbers. A \textbf{complex number} is written $z = x + yi$, where $x, y \in \R$ are real numbers, and $i = \sqrt{-1}$ is the imaginary unit. The quantities $\Re(z) = x$ and $\Im(z) = y$ are the real and imaginary parts. The \textbf{modulus} (or absolute value) is $|z| = \sqrt{x^2 + y^2}$, which measures the distance from the origin in the complex plane.
+
+Complex numbers add component-wise and multiply by the rule $i^2 = -1$. The \textbf{iteration} of a complex function $f: \C \to \C$ means repeatedly applying it: $z_0$ is the starting point, $z_1 = f(z_0)$, $z_2 = f(z_1) = f(f(z_0))$, and in general $z_{n+1} = f(z_n)$. The sequence $\{z_0, z_1, z_2, \ldots\}$ is called the \textbf{orbit} of $z_0$ under $f$.
+
+\section{Theoretical Background}
+
+Complex dynamics studies the behavior of iterated rational functions on the Riemann sphere $\hat{\C} = \C \cup \{\infty\}$. For a polynomial $f: \C \to \C$, the \textbf{filled Julia set} is:
+
+\[
+K(f) = \{z \in \C : \{f^n(z)\}_{n \ge 0} \text{ is bounded}\}
+\]
+
+That is, the set of starting points whose orbits do not diverge to infinity. The \textbf{Julia set} $J(f)$ is the boundary of $K(f)$---the set where the dynamics changes from stable to chaotic. Points in $J(f)$ exhibit \textbf{sensitive dependence on initial conditions}: arbitrarily close starting points have dramatically different orbits.
+
+The \textbf{Mandelbrot set} is a ``map'' of all possible Julia sets for the specific family $f_c(z) = z^2 + c$. It answers the question: for which values of $c$ is the corresponding Julia set connected (a single piece) rather than a totally disconnected Cantor dust?
+
+\[
+\M = \{c \in \C : J(f_c) \text{ is connected}\} = \{c \in \C : \{f_c^n(0)\}_{n \ge 0} \text{ is bounded}\}
+\]
+
+The remarkable fact is that these two definitions are equivalent. Moreover, the second definition gives a simple algorithm: start at $z_0 = 0$ (the critical point of $z^2 + c$) and iterate; if the orbit stays bounded, $c$ is in $\M$.
+
+\section{Mandelbrot Set}
+
+\textbf{Definition:} $\M = \{c \in \C : |f_c^n(0)| \not\to \infty\}$ where $f_c(z) = z^2 + c$.
+
+\textbf{Why this matters:} The Mandelbrot set is the Rosetta stone of complex dynamics. Every point $c$ in the M-set encodes a connected Julia set; every point outside it encodes a disconnected Cantor dust. The boundary $\partial \M$ is the phase transition between stability and chaos for the entire quadratic family $z^2 + c$, and its Hausdorff dimension 2 means it is as "rough" as a surface despite being topologically 1-D. It is also the object that popularized fractals to the public.
+
+\textbf{Algorithm:} For each pixel $c$ in the complex plane, iterate $z_{n+1} = z_n^2 + c$ starting from $z_0 = 0$. If $|z_n|$ exceeds the bailout radius $R = 2$, the point escapes to infinity and is colored by the iteration count. Points that remain bounded after \texttt{max\_iter} iterations are colored as part of the set (typically black).
+
+\textbf{Key properties:}
+\begin{itemize}
+    \item $\M$ is \textbf{connected} (proved by Douady and Hubbard, 1982)
+    \item $\M$ is \textbf{simply connected} (proved by Shishikura, 1991)
+    \item The boundary $\partial\M$ has Hausdorff dimension 2 (Shishikura, 1998), meaning it is as ``rough'' as a surface despite being a 1-dimensional curve in the topological sense
+    \item The \textbf{MLC conjecture}---whether the boundary is locally connected---remains one of the most important open problems in complex dynamics
+\end{itemize}
+
+\begin{remark}[Historical note]
+The first known image of the Mandelbrot set was drawn by hand in 1978 by Robert Brooks and Peter Matelski, who were studying Kleinian groups, not quadratic maps. Benoit Mandelbrot independently visualized the set in 1980 using IBM's mainframe computers with far higher resolution. The August 1985 cover of \textit{Scientific American} ($\sim$10 million copies in circulation) featured a striking Mandelbrot image and introduced the escape-time algorithm to a global audience, igniting the fractal craze of the 1980s~\cite{douady1982exploring}.
+\end{remark}
+
+\textbf{Parameters affecting the output:}
+\begin{itemize}
+    \item $h$, $w$: image dimensions. The algorithm is $O(h \cdot w \cdot \text{max\_iter})$, so larger images take proportionally longer.
+    \item \texttt{max\_iter}: more iterations reveal finer detail near the boundary. Too few iterations produce a smooth, featureless shape; too many waste computation on points that have already escaped.
+    \item \texttt{x\_min, x\_max, y\_min, y\_max}: the viewing window. Zooming in by a factor of $10^6$ (common for deep Mandelbrot zooms) requires arbitrary-precision arithmetic because standard 64-bit floats (about 15 decimal digits) run out of precision.
+\end{itemize}
+
+\textbf{Why the bailout $|z| > 2$ works:}
+If $|c| \le 2$ (which describes the entire Mandelbrot set), and $|z_n| > 2$, then one can prove $|z_{n+1}| > |z_n|$, so the orbit diverges monotonically. Points with $|c| > 2$ always escape immediately.
+
+\textbf{Numerical considerations:}
+\begin{itemize}
+    \item \textbf{Periodicity detection:} If $|z_n - z_{n-k}| < \varepsilon$ for some small $\varepsilon$, the orbit has entered a periodic cycle and will never escape. Early detection of such cycles can dramatically speed up rendering.
+    \item \textbf{Interior detection:} Points inside $\M$ never escape. Identifying them requires checking if the orbit converges to a periodic attractor rather than diverging. The Mandelbrot set $\M$ is shown in Figure~\ref{fig:mandelbrot}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../images/mandelbrot.png}
+\caption{The Mandelbrot set $\M$, the most famous fractal in the complex plane. Black points lie inside the set; colors denote escape iteration count.}
+\label{fig:mandelbrot}
+\end{figure}
+
+\section{Julia Set}
+
+\textbf{Definition:} For a fixed $c \in \C$, the Julia set $J(f_c)$ is the boundary of the set of points whose orbits remain bounded under $f_c(z) = z^2 + c$.
+
+\textbf{Why this matters:} Julia sets provide the universal classification of holomorphic dynamics. The Fatou--Julia dichotomy states that the plane splits into two regions: the Fatou set (stable, where nearby orbits stay together) and the Julia set (chaotic, where nearby orbits diverge). The nature of the Julia set depends entirely on the parameter $c$: connected for $c$ inside $\M$, a Cantor dust for $c$ outside. This makes Julia sets the "microscope" through which every point in the Mandelbrot set can be examined.
+
+\textbf{Algorithm:} Identical to the Mandelbrot algorithm, but the role of the variables is reversed:
+\begin{itemize}
+    \item Mandelbrot: fix $z_0 = 0$, vary $c$ across the image
+    \item Julia: fix $c$ as a constant, vary $z_0$ across the image
+\end{itemize}
+
+\textbf{Relationship to the Mandelbrot set:}
+\begin{itemize}
+    \item If $c \in \M$: the Julia set is \textbf{connected}
+    \item If $c \notin \M$: the Julia set is a \textbf{Cantor set} (a totally disconnected dust)
+    \item The most visually striking Julia sets occur when $c$ is near the boundary of $\M$
+\end{itemize}
+
+\textbf{Notable values of $c$ and their Julia sets:}
+\begin{itemize}
+    \item $c = 0$: the unit circle (a degenerate, smooth Julia set)
+    \item $c = i$: a \textbf{dendrite}---a connected Julia set with empty interior, resembling a branching tree
+    \item $c = -1$: a Fatou set containing a period-2 cycle
+    \item $c = -0.7 + 0.27i$: a classic ``cauliflower''-like connected set
+    \item $c = -0.75$: the \textbf{San Marco fractal}, named for its resemblance to the Basilica of San Marco
+\end{itemize}
+
+\begin{remark}[Historical note]
+Gaston Julia (1893--1978) was a French mathematician who suffered a severe facial injury during World War I, requiring the rest of his life to be spent with a leather strap holding his face together. While convalescing, he wrote his monumental 199-page memoir \textit{Mémoire sur l'itération des fonctions rationnelles} (1918), for which he won the Grand Prix de l'Académie des Sciences. His work lay largely dormant until Benoit Mandelbrot's rediscovery in the 1970s. Pierre Fatou (1878--1929) independently developed the same theory, and the modern theory of filled Julia sets and the Fatou--Julia dichotomy bears both names~\cite{julia1918memoire}. A classic Julia set is shown in Figure~\ref{fig:julia}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../images/julia.png}
+\caption{Julia set for $c = -0.7 + 0.27i$, showing a classic cauliflower-like connected structure.}
+\label{fig:julia}
+\end{figure}
+
+\section{Burning Ship}
+
+\textbf{Definition:} A variation of the Mandelbrot set using the map:
+
+\[
+z_{n+1} = (|\Re(z_n)| + i|\Im(z_n)|)^2 + c
+\]
+
+The absolute values break the analyticity---this is not a holomorphic (complex-differentiable) dynamical system---but produce striking ``burning ship'' visual artifacts resembling a ship on fire.
+
+\textbf{Why this matters:} The Burning Ship proves that fractals do not require complex differentiability. By taking absolute values before squaring, the map is non-holomorphic (it is not analytic), yet the escape-time algorithm still produces a rich fractal structure. This widened the definition of escape-time fractals from the narrow class of complex polynomials to all real maps $f: \R^2 \to \R^2$, vastly expanding the space of renderable fractals.
+
+\textbf{Algorithm:} Same escape-time structure as the Mandelbrot set, but with the modified update:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,frame=none]
+Z = (abs(Z.real) + 1j * abs(Z.imag))**2 + C
+\end{lstlisting}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Because the map involves absolute values, it is not complex-differentiable (not a polynomial Julia set)
+    \item The set contains recognizable Mandelbrot-like miniatures, but they are distorted by the non-analytic folding
+    \item The ``masts'' along the negative real axis correspond to parameter values where the orbit oscillates between large real and imaginary values before escaping
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Burning Ship fractal was discovered in 1992 by Michael Michelitsch and Otto R\"ossler at the University of T\"ubingen, Germany~\cite{michelitsch1992burning}. They were investigating what happens when the absolute value is applied before the squaring step in a complex map, creating a non-analytic function that nevertheless produces one of the most visually striking fractals in the Mandelbrot family. The name comes from the side-view silhouette that resembles a burning ship with smoke rising from its masts. The Burning Ship is shown in Figure~\ref{fig:burning_ship}.
+\end{remark}
+
+\section{Tricorn (Mandelbar)}
+
+\textbf{Definition:} Uses the map $z_{n+1} = \bar{z}_n^2 + c$, where $\bar{z}$ denotes complex conjugation ($\overline{x + yi} = x - yi$):
+
+\[
+z_{n+1} = (\overline{z_n})^2 + c
+\]
+
+\textbf{Why this matters:} The Tricorn is the simplest example of antiholomorphic dynamics. Complex conjugation ($\bar{z}$) is not analytic, yet the iteration $z \to \bar{z}^2 + c$ produces a coherent fractal with 3-fold rotational symmetry---a symmetry impossible in polynomial Julia sets. The Tricorn's boundary is known not to be locally connected (Nakane 1993), a property whose status for the Mandelbrot set (the MLC conjecture) remains one of the most important open problems in complex dynamics.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The map has $3$-fold rotational symmetry (hence the name ``tricorn'')
+    \item The anti-holomorphic nature (conjugation breaks analyticity) creates sharp, cusp-like structures
+    \item Unlike the Mandelbrot set, the tricorn has many tiny copies of itself arranged in a triangular lattice
+    \item The boundary is not locally connected (proved by Nakane, 1993)
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Tricorn was introduced by John Milnor around 1989 as an example of an anti-holomorphic dynamical system. Its name, popularized by the fractal art community, comes from its three-pointed appearance reminiscent of the tricorn hat worn during the American Revolution. Shizuo Nakane proved in 1993 that the Tricorn's boundary is not locally connected~\cite{nakane1993tricorn}, unlike the Mandelbrot set whose MLC conjecture remains open. The $3$-fold symmetry arises because conjugation followed by squaring is equivalent to applying $z \mapsto \bar{z}^2$, which has order 3 on the unit circle. The Tricorn is shown in Figure~\ref{fig:tricorn}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/burning_ship.png}
+\caption{The Burning Ship fractal, a non-analytic variation of the Mandelbrot set with striking visual artifacts.}
+\label{fig:burning_ship}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/tricorn.png}
+\caption{The Tricorn (Mandelbar) fractal with its characteristic three-fold rotational symmetry.}
+\label{fig:tricorn}
+\end{figure}
+
+\section{Biomorph}
+
+\textbf{Definition:} An escape-time fractal where the divergence condition is checked separately on the real and imaginary parts:
+
+\[
+\text{diverged if } |\Re(z)| > T \text{ and } |\Im(z)| > T
+\]
+
+rather than the usual $|z| > R$.
+
+\textbf{Why this matters:} Biomorphs demonstrate that the bailout rule itself determines the fractal's morphology. The same iteration $z^2 + c$ produces completely different shapes---amoeboid vs. circular---depending on whether the escape condition is checked by magnitude or by coordinate. This reveals that fractal geometry is as much about the rendering rule as about the underlying dynamics.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Creates organic, ``amoeba-like'' or ``microorganism'' shapes (hence the name ``biomorph'')
+    \item The separate real/imaginary threshold produces rectangular escape regions instead of circular ones
+    \item The algorithm returns both the iteration count and the coordinate meshgrid for additional analysis
+\end{itemize}
+
+\begin{remark}[Historical note]
+The term ``biomorph'' was coined by Richard Dawkins in his 1986 book \textit{The Blind Watchmaker}~\cite{dawkins1986blind} to describe shapes generated by a simple evolutionary algorithm, not by escape-time fractals. The name was later adopted by the fractal community for these microorganism-like patterns because they evoke the same organic, biological forms Dawkins had in mind. The core idea---that simple rules can produce lifelike shapes---connects deeply to Dawkins's argument about evolution's creative power. A biomorph fractal is shown in Figure~\ref{fig:biomorph}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/biomorph.png}
+\caption{Biomorph fractal with organic, microorganism-like shapes created by separate real/imaginary escape thresholds.}
+\label{fig:biomorph}
+\end{figure}
+
+\section{Buddhabrot}
+
+\textbf{Definition:} Rather than coloring each pixel by how many iterations it took to escape, the Buddhabrot records the entire \emph{orbit path} of points that do escape. The result is a glowing, nebula-like image that reveals the ``flow'' of the dynamics.
+
+\textbf{Why this matters:} The Buddhabrot is a fundamentally different rendering paradigm. Instead of asking "when does the orbit leave?" it asks "where does the orbit go?" This reveals the probability distribution of escaping orbits---the density of trajectories as they wind toward infinity. The glowing structures correspond to regions where orbits spend most of their iterations, which are invisible in the standard escape-time rendering. It also introduced the concept of rendering fractals by accumulating statistics rather than testing for escape.
+
+\textbf{Algorithm:}
+\begin{enumerate}
+    \item Randomly sample candidate points $c$ in a region that contains $\M$
+    \item For each $c$, iterate $z_{n+1} = z_n^2 + c$
+    \item If the orbit escapes (exceeds the bailout), \emph{discard the starting point} and instead accumulate a histogram: for every point along the orbit, increment the count for the corresponding pixel
+    \item Apply a $\log(1 + \text{hist})$ transformation for visualization (this compresses the dynamic range)
+\end{enumerate}
+
+\textbf{Key insight:} Points inside $\M$ (whose orbits never escape) contribute nothing. Only the paths of escaping points are recorded. This is why the Buddhabrot reveals the ``routes'' that orbits take as they flee to infinity, as shown in Figure~\ref{fig:buddhabrot}.
+
+\textbf{Parameters:}
+\begin{itemize}
+    \item \texttt{samples}: number of random starting points. More samples reduce noise but increase computation time as $O(\text{samples} \cdot \text{max\_iter})$.
+    \item \texttt{max\_iter}: longer iterations capture finer orbital detail deeper in the set
+    \item \texttt{res}: output resolution of the histogram
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Buddhabrot was discovered in 1993 by Melinda Green, a computer graphics researcher who was experimenting with rendering techniques for the Mandelbrot set~\cite{green1993buddhabrot}. Rather than plotting the final escape value of each point, she plotted the \emph{path} taken by escaping orbits. The result bore a striking resemblance to meditative images of the Buddha (Siddhartha Gautama), inspiring the name. Green released the technique into the public domain, and it quickly became one of the most celebrated Mandelbrot variants in the fractal art community.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/buddhabrot.png}
+\caption{The Buddhabrot, showing the orbital paths of escaping points in the Mandelbrot set.}
+\label{fig:buddhabrot}
+\end{figure}
+
+\section{Nebulabrot}
+
+\textbf{Definition:} A colorized variant of the Buddhabrot. The orbit histogram is split into three bands based on iteration depth (shallow, medium, deep), and each band is mapped to a separate RGB color channel.
+
+\textbf{Why this matters:} The Nebulabrot solves the dynamic-range problem of the Buddhabrot. Because orbit densities vary by orders of magnitude, a single grayscale histogram loses all structure except the brightest regions. By splitting the orbit into depth bands and encoding each as a separate color channel, the Nebulabrot reveals structure at shallow, medium, and deep scales simultaneously---a direct visual analogue of multiscale analysis.
+
+\textbf{Algorithm:} Same as Buddhabrot, but maintain three separate accumulation buffers:
+\begin{itemize}
+    \item Buffer 1 (Red): iteration steps 0--20 (shallow)
+    \item Buffer 2 (Green): iteration steps 20--100 (medium)
+    \item Buffer 3 (Blue): iteration steps 100--500 (deep)
+\end{itemize}
+The three-channel composite produces a false-color image where the color encodes the depth at which the orbit passed through each region of the plane.
+
+\begin{remark}[Historical note]
+The Nebulabrot was developed by the fractal artist Michael ``Mikeland'' Condron in the mid-1990s as a natural extension of Green's Buddhabrot technique. By splitting the orbit histogram into shallow, medium, and deep bands, Condron created vivid false-color images that resemble Hubble Space Telescope nebula photographs. The technique demonstrates an important principle in fractal visualization: dynamic range compression via depth-based colorization can reveal structures at multiple spatial scales simultaneously, as shown in Figure~\ref{fig:nebulabrot}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/nebulabrot.png}
+\caption{The Nebulabrot, a colorized Buddhabrot variant where RGB channels encode different iteration depth bands.}
+\label{fig:nebulabrot}
+\end{figure}
+
+\section{Lyapunov Fractal}
+
+\textbf{Definition:} A fractal generated by iterating the \textbf{logistic map} $x_{n+1} = r x_n (1 - x_n)$, which is a classic model of population growth in ecology. Instead of using a single growth rate $r$, we alternate between two rates $A$ and $B$ according to a periodic binary sequence (e.g., ``ABAB\ldots'').
+
+\textbf{Why this matters:} The Lyapunov fractal maps the stability of a 1-D dynamical system over a 2-D parameter space. Each pixel encodes whether the system is chaotic (positive Lyapunov exponent) or stable (negative), and the boundaries between the two regimes form intricate fractal patterns. It is the first fractal in this book that comes from a real-valued (not complex) 1-D map, and it directly connects fractal geometry to the concept of chaos: the fractal IS the phase transition between order and chaos.
+
+The \textbf{Lyapunov exponent} measures how quickly nearby trajectories diverge:
+
+\[
+\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^N \log |r_n (1 - 2x_n)|
+\]
+
+\begin{remark}
+The Lyapunov exponent is positive when the dynamics are chaotic (sensitive to initial conditions) and negative when the dynamics are stable (nearby trajectories converge).
+\end{remark}
+
+\textbf{Parameterization:} The $x$-axis of the image controls one growth rate ($A$), the $y$-axis controls the other ($B$), and the binary sequence determines which rate is used at each time step. The pixel value indicates $\lambda$: positive (chaotic) regions appear bright, negative (stable) regions appear dark.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The boundaries between ordered and chaotic regions form intricate fractal patterns
+    \item The Lyapunov fractal for the ``AB'' sequence has a distinctive cross-like structure with four-fold symmetry
+    \item The same period-doubling route to chaos seen in the logistic map manifests in the fractal boundaries
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Lyapunov exponent bears the name of Aleksandr Lyapunov (1857--1918), a Russian mathematician who developed the theory of stability of dynamical systems in his 1892 doctoral thesis~\cite{lyapunov1892problem}. The Lyapunov fractal itself was introduced in the 1988 paper \textit{The Lyapunov Exponent and the Fractal Dimension of Strange Attractors} by Mario Markus and Benno Hess~\cite{markus1988lyapunov}. By plotting the Lyapunov exponent over a parameter space, they produced the intricate ordered--chaotic boundaries that give the fractal its characteristic cross-like patterns. The fractal is shown in Figure~\ref{fig:lyapunov}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/lyapunov.png}
+\caption{Lyapunov fractal for the binary sequence ``AB,'' where bright regions indicate chaotic dynamics.}
+\label{fig:lyapunov}
+\end{figure}
+
+\section{Magnet Fractal (Magnet Type 1)}
+
+\textbf{Definition:} Arising from the study of the magnetic Ising model in statistical physics, the magnet fractal is generated by the degree-2 rational map:
+
+\[
+z_{n+1} = \left(\frac{z_n^2 + c - 1}{2 z_n + c - 2}\right)^2
+\]
+
+\textbf{Why this matters:} The Magnet fractal bridges statistical mechanics and complex dynamics. It is a rational map (not a polynomial) whose parameter space contains Mandelbrot-like regions, proving that the Mandelbrot set is not unique to the quadratic family $z^2 + c$ but is a universal structure in the parameter spaces of many rational maps. Its connection to the Ising model also links fractal geometry directly to phase transitions in statistical physics.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The map has an attracting fixed point at $z = 1$
+    \item The parameter space contains regions that closely resemble the Mandelbrot set
+    \item The fractal has cusp-like boundaries where the denominator $2z_n + c - 2$ vanishes
+    \item \textbf{Numerical caution:} When the denominator approaches zero, the value becomes undefined (NaN). A simple fix is to set such points back to a safe value: \texttt{Z[np.isnan(Z)] = 2}
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Magnet fractal arises from the study of the Ising model---a mathematical model of ferromagnetism developed by Ernst Ising in 1920---but more directly from the work on rational maps and the Mandelbrot set's generalizations. In the 1980s, researchers investigating the parameter space of degree-2 rational maps discovered that certain families produce Mandelbrot-like sets in their own right. The Magnet Type 1 fractal represents one such family, where the function is a Blaschke product, a type of rational map that preserves the unit disk and is central to complex analysis and operator theory, as illustrated in Figure~\ref{fig:magnet}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/magnet.png}
+\caption{The Magnet fractal (Type 1), arising from the parameter space of a degree-2 rational map connected to the Ising model.}
+\label{fig:magnet}
+\end{figure}
+
+\section{Mandelbox}
+
+\textbf{Definition:} A 3D fractal that can be rendered as a 2D slice. The Mandelbox iterates a map that combines a ``box fold'' (reflection off the walls of a cube) with a ``spherical fold'' (inversion of a ball):
+
+\[
+v_{n+1} = s \cdot \text{fold}(v_n) + c
+\]
+
+\textbf{Why this matters:} The Mandelbox proves that escape-time fractals in $\mathbb{R}^3$ do not need complex numbers or spherical coordinates. Its construction uses only two geometric operations---box folding and sphere inversion---yet produces a richer variety of forms than the Mandelbulb, including Mandelbrot-like bulbs, crystalline facets, and Klein-bottle-like structures. Its computational simplicity also makes it ideal for GPU implementation.
+
+The \textbf{box fold} applies a symmetric reflection: for each coordinate $x$,
+
+\[
+\text{fold}(x) = \begin{cases} -2 - x & \text{if } x < -1 \\ 2 - x & \text{if } x > 1 \\ x & \text{otherwise} \end{cases}
+\]
+
+The \textbf{spherical fold} scales the point based on its distance $r = \|v\|$ from the origin:
+
+\[
+m(r) = \begin{cases} 4 & \text{if } r < r_{\min} \\ 1/r^2 & \text{if } r_{\min} \le r < r_{\max} \\ 1 & \text{otherwise} \end{cases}
+\]
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The Mandelbox contains a rich variety of structures: Mandelbrot-like bulbs, box-like crystalline shapes, and ``Klein bottle'' features
+    \item The Hausdorff dimension is approximately 2.5 for the standard parameter set
+    \item The \texttt{scale} parameter $s$ controls the overall zoom and detail level
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Mandelbox was invented in 2010 by Tom Lowe (known online as ``Tglad''), a British graphics programmer who was experimenting with fold transformations as a way to create 3D fractals~\cite{lowe2010mandelbox}. Unlike the Mandelbulb, which uses spherical coordinates, the Mandelbox uses only simple folding and scaling operations---box folds and spherical folds---making it computationally efficient and easy to implement on GPUs. The resulting fractal contains an extraordinary diversity of forms, including Mandelbrot-like bulbs, crystalline shapes, and structures resembling Klein bottles, as shown in Figure~\ref{fig:mandelbox}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/mandelbox.png}
+\caption{The Mandelbox, a 3D fractal rendered as a 2D slice, with box-fold and spherical-fold transformations.}
+\label{fig:mandelbox}
+\end{figure}
+
+\section{Mandelbulb (2D Slice)}
+
+\textbf{Definition:} A 2D cross-section of the 3D Mandelbulb, generated by raising complex numbers to a power $n$ in spherical coordinates:
+
+\[
+(r, \theta, \phi) \to (r^n, n\theta, n\phi)
+\]
+
+before adding the constant $c$. The 2D slice fixes the $z$-coordinate to a constant value and iterates in the $(x, y)$ plane.
+
+\textbf{Why this matters:} The Mandelbulb was the first visually convincing 3-D generalization of the Mandelbrot set, triggering an explosion of interest in 3-D escape-time fractals. Although the search for a ``true 3-D Mandelbrot''---an analytic function in $\mathbb{R}^3$ whose filled Julia sets are all connected---remains open, the Mandelbulb's bulbous, organic forms proved that fractal geometry is not confined to $\mathbb{R}^2$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Power $n = 8$ produces the classic ``mandelbulb'' shape with bulbous, organic features
+    \item Lower powers ($n = 2, 3$) produce different axial symmetries and simpler shapes
+    \item The iteration requires careful computation of $\arccos$ for the spherical-to-Cartesian conversion, which can produce numerical artifacts
+    \item The slice plane passes through the main ``bulb'' structure, revealing its internal geometry
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Mandelbulb was discovered in November 2009 by Daniel White, a fractal artist who posted a forum thread titled ``Mandelbulb---a true 3D Mandelbrot?''~\cite{white2009mandelbulb}. He initially constructed a spherical-coordinate extension of the complex squaring operation. The breakthrough came when White collaborated with Paul Nylander, a mathematician who suggested using the full triplex algebra (a hybrid of spherical and Cartesian coordinates) with power $n = 8$, which produced the iconic bulbous shape. The search for a ``true 3D Mandelbrot''---an analytic function in three dimensions whose filled Julia sets are all connected---remains an open problem. A 2D slice is shown in Figure~\ref{fig:mandelbulb}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/mandelbulb.png}
+\caption{A 2D slice of the Mandelbulb at power $n = 8$, revealing bulbous internal structures.}
+\label{fig:mandelbulb}
+\end{figure}
+
+\section{Multibrot}
+
+\textbf{Definition:} Generalization of the Mandelbrot set to higher integer powers:
+
+\[
+z_{n+1} = z_n^k + c, \qquad k \ge 2
+\]
+
+The classic Mandelbrot set is the case $k = 2$.
+
+\textbf{Why this matters:} The Multibrot set shows how the Mandelbrot set's shape depends on the degree $k$ of the polynomial. For $k = 2$, the connectedness locus is a cardioid; for $k = 3$, a three-lobed shape; and for higher $k$, a $k$-lobed star. The set remains connected for all $k \ge 2$ (proved by Douady and Hubbard), and studying the $k \to \infty$ limit reveals the role of the degree in determining the geometry of the Julia set.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item $k = 2$: the standard Mandelbrot set
+    \item $k = 3$: three-fold rotational symmetry; the boundary has a distinctive ``heart'' shape
+    \item $k = 4$: four-fold symmetry with deeper ``valleys'' between the lobes
+    \item Higher $k$ produces more star-like shapes with increasingly deep fjords
+    \item The \textbf{connectedness locus}---the set of $c$ for which the Julia set of $z^k + c$ is connected---remains an active research topic
+\end{itemize}
+
+\begin{remark}[Historical note]
+The study of higher-degree polynomials $z^k + c$ predates the Mandelbrot set itself. Gaston Julia and Pierre Fatou both considered general rational functions in their foundational 1918 works~\cite{julia1918memoire}. The $k = 2$ case became famous through Mandelbrot's 1980 visualization, but mathematicians soon explored $k \ge 3$. The term ``Multibrot'' was popularized by the fractal art community on Usenet forums in the late 1980s and early 1990s. Higher powers produce progressively more star-like connectedness loci with $k-1$ cusp points arranged symmetrically around the origin, as shown in Figure~\ref{fig:multibrot}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/multibrot.png}
+\caption{The Multibrot set for $k = 4$, showing the generalized Mandelbrot set with four-fold rotational symmetry.}
+\label{fig:multibrot}
+\end{figure}
+
+\section{Newton's Fractal}
+
+\textbf{Definition:} A root-finding fractal. For the cubic polynomial $p(z) = z^3 - 1$, Newton's method iteratively approximates a root:
+
+\[
+z_{n+1} = z_n - \frac{p(z_n)}{p'(z_n)} = z_n - \frac{z_n^3 - 1}{3 z_n^2}
+\]
+
+Each point in the complex plane is colored by \emph{which} of the three cube roots of unity ($1$, $e^{2\pi i/3}$, $e^{4\pi i/3}$) it converges to, and optionally by how quickly it converges.
+
+\textbf{Why this matters:} The Newton fractal is perhaps the most accessible fractal in this book. Every calculus student learns Newton's method, yet the basins of attraction form a fractal---a fact hidden for nearly a century after Arthur Cayley posed the question in 1879. The boundary between basins is the Julia set of the Newton map, making this the only fractal that appears in a routine first-year numerical algorithm.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The boundary between the three basins of attraction has intricate fractal structure
+    \item Every point on the boundary actually converges to \emph{all three} roots simultaneously (the boundary is the Julia set for the rational map $N(z) = z - p(z)/p'(z)$)
+    \item The three basins are each connected and dense in $\C$
+    \item The Hausdorff dimension of the boundary is approximately 1.45
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Newton fractal has its roots in a question posed by Arthur Cayley in 1879: given a rational function $f(z)$, how does Newton's method behave on $\C$? For quadratic polynomials, the answer is simple (the basins are separated by a line), but for cubic polynomials, Cayley found the problem unexpectedly difficult and called it ``the new theory of the imaginary points of algebra.'' It took nearly a century and the advent of computer graphics for the answer to emerge: the boundaries between basins of attraction form a fractal---the Julia set of the Newton map~\cite{julia1918memoire}. This makes the Newton fractal perhaps the most accessible fractal: it hides in a root-finding algorithm taught in first-year calculus. Newton's fractal is shown in Figure~\ref{fig:newton}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/newton.png}
+\caption{Newton's fractal for $z^3 - 1 = 0$, colored by convergence to each of the three cube roots of unity.}
+\label{fig:newton}
+\end{figure}
+
+\section{Nova Fractal}
+
+\textbf{Definition:} A variant of Newton's fractal that adds a complex constant $c$:
+
+\[
+z_{n+1} = z_n - \frac{z_n^3 - 1}{3 z_n^2} + c
+\]
+
+This blends Newton's method with a Mandelbrot-like parameter space.
+
+\textbf{Why this matters:} The Nova fractal continuously interpolates between two fundamentally different fractals: Newton's fractal ($c = 0$) and the Mandelbrot-like behavior that emerges for $c \neq 0$. Even a tiny perturbation causes the smooth basins of the standard Newton fractal to erupt into spiraling tendrils and miniature Mandelbrot-like structures. This demonstrates that the fractal is not in the function alone---it emerges from the interaction between the iteration and the parameter.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item For $c = 0$, this reduces to the standard Newton fractal for $z^3 - 1$
+    \item Small perturbations $|c|$ produce dramatic ``explosions'' of the basins into spiraling tendrils
+    \item The parameter space closely mirrors the structure of the Mandelbrot set
+    \item Convergence is detected when $|z_{n+1} - z_n| < \varepsilon$; a threshold of $\varepsilon = 10^{-6}$ works well
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Nova fractal was introduced by Paul Derbyshire, a programmer and fractal artist active in the early 1990s fractal community. The name ``Nova'' reflects the explosive change in the fractal's appearance as $c$ varies: even a tiny perturbation from $c = 0$ causes the smooth basins of the standard Newton fractal to erupt into spiraling tendrils and miniature Mandelbrot-like structures. The Nova fractal is a beautiful example of how blending a root-finding method with a parameter space produces hybrid dynamics that combine features of both Newton's and Mandelbrot's worlds. The Nova fractal is shown in Figure~\ref{fig:nova}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/nova.png}
+\caption{The Nova fractal, blending Newton's method with a Mandelbrot-like parameter space.}
+\label{fig:nova}
+\end{figure}
+
+\section{Quaternion Julia Slice}
+
+\textbf{Definition:} The Julia set for the quaternion map $q \to q^2 + c$, rendered as a 2D slice through the 4D quaternion space. A quaternion $q = x + yi + zj + wk$ has four real components. The square of a quaternion is:
+
+\[
+q^2 = (x^2 - y^2 - z^2 - w^2) + 2xy\,i + 2xz\,j + 2xw\,k
+\]
+
+\textbf{Why this matters:} Quaternion Julia sets extend complex dynamics into four dimensions. While complex numbers embed naturally in $\mathbb{R}^2$, quaternions provide the only normed division algebra in $\mathbb{R}^4$. The 2-D slices reveal structures---toroidal, knotted, and linked---that have no analogue in standard 2-D Julia sets, proving that the topology of Julia sets depends on the dimensionality of the underlying algebra.
+
+\textbf{Algorithm:} Fix two of the four dimensions (the ``slice plane''), and vary the remaining two across the image. Typical choices fix $z = 0$ and $w = \text{constant}$, revealing a 2D Julia set embedded in the full 4D space.
+
+\textbf{Parameters:}
+\begin{itemize}
+    \item $c$: the quaternion Julia parameter (a full quaternion, not just a complex number)
+    \item \texttt{slice\_dim}: which dimension is fixed (\texttt{'w'} by default)
+    \item \texttt{slice\_val}: the constant value for the fixed dimension
+\end{itemize}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item 4D Julia sets have 2D slices that resemble classic Julia sets but reveal richer topology
+    \item Slicing at $w = 0$ recovers the standard 2D Julia set
+    \item Different slice values reveal toroidal (doughnut-like) and knotted structures that have no 2D analogue
+\end{itemize}
+
+\begin{remark}[Historical note]
+Quaternions were discovered by Sir William Rowan Hamilton in 1843 after a decade of failed attempts to extend complex numbers to three dimensions~\cite{hamilton1844quaternions}. The famous story holds that Hamilton carved the defining equations $i^2 = j^2 = k^2 = ijk = -1$ into the stone of Broom Bridge in Dublin during a flash of insight. Quaternion Julia sets were first rendered in 1987 by Alan Norton and John Hart at IBM's Thomas J. Watson Research Center. Their early visualizations required hours of computation on mainframe hardware; today, GPU implementations render them in real time. A quaternion Julia slice is shown in Figure~\ref{fig:quaternion_julia}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/quaternion_julia.png}
+\caption{A 2D slice of a quaternion Julia set, revealing structure in the 4D quaternion parameter space.}
+\label{fig:quaternion_julia}
+\end{figure}

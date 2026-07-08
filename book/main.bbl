@@ -1,0 +1,1488 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nty/global//global/global/global}
+  \entry{arnold1968ergodic}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=AVI}{%
+         family={Arnold},
+         familyi={A\bibinitperiod},
+         given={Vladimir\bibnamedelima I.},
+         giveni={V\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Avez},
+         familyi={A\bibinitperiod},
+         given={Andr{\'e}},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Benjamin}%
+    }
+    \strng{namehash}{AVIAA1}
+    \strng{fullhash}{AVIAA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{title}{Ergodic problems of classical mechanics}
+    \field{year}{1968}
+  \endentry
+
+  \entry{bak1987self}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=BP}{%
+         family={Bak},
+         familyi={B\bibinitperiod},
+         given={Per},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=TC}{%
+         family={Tang},
+         familyi={T\bibinitperiod},
+         given={Chao},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=WK}{%
+         family={Wiesenfeld},
+         familyi={W\bibinitperiod},
+         given={Kurt},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BPTCWK1}
+    \strng{fullhash}{BPTCWK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{1}
+    \field{pages}{364}
+    \field{title}{Self-organized criticality}
+    \field{volume}{38}
+    \field{journaltitle}{Physical Review A}
+    \field{year}{1987}
+  \endentry
+
+  \entry{barnsley1988fractals}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=BM}{%
+         family={Barnsley},
+         familyi={B\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Academic Press}%
+    }
+    \strng{namehash}{BM1}
+    \strng{fullhash}{BM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Fractals Everywhere}
+    \field{year}{1988}
+  \endentry
+
+  \entry{cantor1883uber}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=CG}{%
+         family={Cantor},
+         familyi={C\bibinitperiod},
+         given={Georg},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CG1}
+    \strng{fullhash}{CG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{pages}{545\bibrangedash 591}
+    \field{title}{{\"U}ber unendliche, lineare Punktmannigfaltigkeiten}
+    \field{volume}{21}
+    \field{journaltitle}{Mathematische Annalen}
+    \field{year}{1883}
+  \endentry
+
+  \entry{chen1999yet}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=CG}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Guanrong},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=UT}{%
+         family={Ueta},
+         familyi={U\bibinitperiod},
+         given={Tetsushi},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CGUT1}
+    \strng{fullhash}{CGUT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{7}
+    \field{pages}{1465\bibrangedash 1466}
+    \field{title}{Yet another chaotic attractor}
+    \field{volume}{9}
+    \field{journaltitle}{International Journal of Bifurcation and Chaos}
+    \field{year}{1999}
+  \endentry
+
+  \entry{chirikov1969research}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=CBV}{%
+         family={Chirikov},
+         familyi={C\bibinitperiod},
+         given={Boris\bibnamedelima V.},
+         giveni={B\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CBV1}
+    \strng{fullhash}{CBV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Research concerning the theory of nonlinear resonance and
+  stochasticity}
+    \field{journaltitle}{Preprint N{\'o} 267, Institute of Nuclear Physics,
+  Novosibirsk}
+    \field{year}{1969}
+  \endentry
+
+  \entry{chua1985chaotic}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=CLO}{%
+         family={Chua},
+         familyi={C\bibinitperiod},
+         given={Leon\bibnamedelima O.},
+         giveni={L\bibinitperiod\bibinitdelim O\bibinitperiod},
+      }}%
+      {{hash=KM}{%
+         family={Komuro},
+         familyi={K\bibinitperiod},
+         given={Motomasa},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MT}{%
+         family={Matsumoto},
+         familyi={M\bibinitperiod},
+         given={Takashi},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CLOKMMT1}
+    \strng{fullhash}{CLOKMMT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{8}
+    \field{pages}{797\bibrangedash 818}
+    \field{title}{The double scroll family}
+    \field{volume}{32}
+    \field{journaltitle}{IEEE Transactions on Circuits and Systems}
+    \field{year}{1985}
+  \endentry
+
+  \entry{cook2004universality}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=CM}{%
+         family={Cook},
+         familyi={C\bibinitperiod},
+         given={Matthew},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CM1}
+    \strng{fullhash}{CM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 40}
+    \field{title}{Universality in elementary cellular automata}
+    \field{volume}{15}
+    \field{journaltitle}{Complex Systems}
+    \field{year}{2004}
+  \endentry
+
+  \entry{dawkins1986blind}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=DR}{%
+         family={Dawkins},
+         familyi={D\bibinitperiod},
+         given={Richard},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Norton}%
+    }
+    \strng{namehash}{DR1}
+    \strng{fullhash}{DR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{The Blind Watchmaker}
+    \field{year}{1986}
+  \endentry
+
+  \entry{douady1982exploring}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=DA}{%
+         family={Douady},
+         familyi={D\bibinitperiod},
+         given={Adrien},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HJH}{%
+         family={Hubbard},
+         familyi={H\bibinitperiod},
+         given={John\bibnamedelima H.},
+         giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DAHJH1}
+    \strng{fullhash}{DAHJH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{Exploring the Mandelbrot set}
+    \field{journaltitle}{Orsay Preprint}
+    \field{year}{1982}
+  \endentry
+
+  \entry{draves1992fractal}{inproceedings}{}{}
+    \name{author}{1}{}{%
+      {{hash=DS}{%
+         family={Draves},
+         familyi={D\bibinitperiod},
+         given={Scott},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DS1}
+    \strng{fullhash}{DS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{booktitle}{Proceedings of SIGGRAPH}
+    \field{title}{The fractal flame algorithm}
+    \field{year}{1992}
+  \endentry
+
+  \entry{feigenbaum1978quantitative}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=FMJ}{%
+         family={Feigenbaum},
+         familyi={F\bibinitperiod},
+         given={Mitchell\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FMJ1}
+    \strng{fullhash}{FMJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{1}
+    \field{pages}{25\bibrangedash 52}
+    \field{title}{Quantitative universality for a class of nonlinear
+  transformations}
+    \field{volume}{19}
+    \field{journaltitle}{Journal of Statistical Physics}
+    \field{year}{1978}
+  \endentry
+
+  \entry{flyvbjerg1992self}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=FH}{%
+         family={Flyvbjerg},
+         familyi={F\bibinitperiod},
+         given={Henning},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=SK}{%
+         family={Sneppen},
+         familyi={S\bibinitperiod},
+         given={Kim},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=BP}{%
+         family={Bak},
+         familyi={B\bibinitperiod},
+         given={Per},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FHSKBP1}
+    \strng{fullhash}{FHSKBP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{23}
+    \field{pages}{3463}
+    \field{title}{Self-organized criticality in the forest fire model}
+    \field{volume}{68}
+    \field{journaltitle}{Physical Review Letters}
+    \field{year}{1992}
+  \endentry
+
+  \entry{fournier1982computer}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=FA}{%
+         family={Fournier},
+         familyi={F\bibinitperiod},
+         given={Alain},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=FD}{%
+         family={Fussell},
+         familyi={F\bibinitperiod},
+         given={Don},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Carpenter},
+         familyi={C\bibinitperiod},
+         given={Loren},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FAFDCL1}
+    \strng{fullhash}{FAFDCL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{6}
+    \field{pages}{371\bibrangedash 384}
+    \field{title}{Computer rendering of stochastic models}
+    \field{volume}{25}
+    \field{journaltitle}{Communications of the ACM}
+    \field{year}{1982}
+  \endentry
+
+  \entry{gardner1967dragon}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GM}{%
+         family={Gardner},
+         familyi={G\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GM1}
+    \strng{fullhash}{GM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{3}
+    \field{pages}{118\bibrangedash 125}
+    \field{title}{Mathematical Games: The dragon curve and other mathematical
+  recreations}
+    \field{volume}{216}
+    \field{journaltitle}{Scientific American}
+    \field{year}{1967}
+  \endentry
+
+  \entry{gleick1987chaos}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=GJ}{%
+         family={Gleick},
+         familyi={G\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Viking}%
+    }
+    \strng{namehash}{GJ1}
+    \strng{fullhash}{GJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{title}{Chaos: Making a New Science}
+    \field{year}{1987}
+  \endentry
+
+  \entry{gosper1973flowsnake}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GRW}{%
+         family={Gosper},
+         familyi={G\bibinitperiod},
+         given={R.\bibnamedelima William},
+         giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GRW1}
+    \strng{fullhash}{GRW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{note}{MIT AI Lab Memo}
+    \field{title}{Flowsnake}
+    \field{year}{1973}
+  \endentry
+
+  \entry{gray1988chemical}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=GP}{%
+         family={Gray},
+         familyi={G\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SSK}{%
+         family={Scott},
+         familyi={S\bibinitperiod},
+         given={Stephen\bibnamedelima K.},
+         giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GPSSK1}
+    \strng{fullhash}{GPSSK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{title}{Chemical oscillations and instabilities}
+    \field{journaltitle}{Science}
+    \field{year}{1988}
+  \endentry
+
+  \entry{green1993buddhabrot}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GM}{%
+         family={Green},
+         familyi={G\bibinitperiod},
+         given={Melinda},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GM2}
+    \strng{fullhash}{GM2}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{note}{Public domain release}
+    \field{title}{The Buddhabrot technique}
+    \field{year}{1993}
+  \endentry
+
+  \entry{hamilton1844quaternions}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=HWR}{%
+         family={Hamilton},
+         familyi={H\bibinitperiod},
+         given={William\bibnamedelima Rowan},
+         giveni={W\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HWR1}
+    \strng{fullhash}{HWR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{pages}{10\bibrangedash 13}
+    \field{title}{On quaternions, or on a new system of imaginaries in algebra}
+    \field{volume}{25}
+    \field{journaltitle}{Philosophical Magazine}
+    \field{year}{1844}
+  \endentry
+
+  \entry{heighway1967dragon}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=HJ}{%
+         family={Heighway},
+         familyi={H\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=GM}{%
+         family={Gardner},
+         familyi={G\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HJGM1}
+    \strng{fullhash}{HJGM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{3}
+    \field{pages}{118\bibrangedash 125}
+    \field{title}{The dragon curve}
+    \field{volume}{216}
+    \field{journaltitle}{Scientific American}
+    \field{year}{1967}
+  \endentry
+
+  \entry{henon1976two}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=HM}{%
+         family={H{\'e}non},
+         familyi={H\bibinitperiod},
+         given={Michel},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HM1}
+    \strng{fullhash}{HM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{pages}{69\bibrangedash 77}
+    \field{title}{A two-dimensional mapping with a strange attractor}
+    \field{volume}{50}
+    \field{journaltitle}{Communications in Mathematical Physics}
+    \field{year}{1976}
+  \endentry
+
+  \entry{hilbert1891uber}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=HD}{%
+         family={Hilbert},
+         familyi={H\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HD1}
+    \strng{fullhash}{HD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{pages}{459\bibrangedash 460}
+    \field{title}{{\"U}ber die stetige Abbildung einer Linie auf ein
+  Fl{\"a}chenst{\"u}ck}
+    \field{volume}{38}
+    \field{journaltitle}{Mathematische Annalen}
+    \field{year}{1891}
+  \endentry
+
+  \entry{hutchinson1981fractals}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=HJE}{%
+         family={Hutchinson},
+         familyi={H\bibinitperiod},
+         given={John\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HJE1}
+    \strng{fullhash}{HJE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{5}
+    \field{pages}{713\bibrangedash 747}
+    \field{title}{Fractals and self-similarity}
+    \field{volume}{30}
+    \field{journaltitle}{Indiana University Mathematics Journal}
+    \field{year}{1981}
+  \endentry
+
+  \entry{ising1925beitrag}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=IE}{%
+         family={Ising},
+         familyi={I\bibinitperiod},
+         given={Ernst},
+         giveni={E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{IE1}
+    \strng{fullhash}{IE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{number}{1}
+    \field{pages}{253\bibrangedash 258}
+    \field{title}{Beitrag zur Theorie des Ferromagnetismus}
+    \field{volume}{31}
+    \field{journaltitle}{Zeitschrift f{\"u}r Physik}
+    \field{year}{1925}
+  \endentry
+
+  \entry{julia1918memoire}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=JG}{%
+         family={Julia},
+         familyi={J\bibinitperiod},
+         given={Gaston},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JG1}
+    \strng{fullhash}{JG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{pages}{47\bibrangedash 245}
+    \field{title}{M{\'e}moire sur l'it{\'e}ration des fonctions rationnelles}
+    \field{volume}{1}
+    \field{journaltitle}{Journal de Math{\'e}matiques Pures et Appliqu{\'e}es}
+    \field{year}{1918}
+  \endentry
+
+  \entry{koch1904courbe}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=vKH}{%
+         prefix={von},
+         prefixi={v\bibinitperiod},
+         family={Koch},
+         familyi={K\bibinitperiod},
+         given={Helge},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KHv1}
+    \strng{fullhash}{KHv1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{pages}{681\bibrangedash 704}
+    \field{title}{Sur une courbe continue sans tangente, obtenue par une
+  construction g{\'e}om{\'e}trique {\'e}l{\'e}mentaire}
+    \field{volume}{1}
+    \field{journaltitle}{Arkiv f{\"o}r Matematik, Astronomi och Fysik}
+    \field{year}{1904}
+  \endentry
+
+  \entry{langton1986studying}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=LCG}{%
+         family={Langton},
+         familyi={L\bibinitperiod},
+         given={Christopher\bibnamedelima G.},
+         giveni={C\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LCG1}
+    \strng{fullhash}{LCG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{number}{1-3}
+    \field{pages}{120\bibrangedash 149}
+    \field{title}{Studying artificial life with cellular automata}
+    \field{volume}{22}
+    \field{journaltitle}{Physica D}
+    \field{year}{1986}
+  \endentry
+
+  \entry{levy1938courbes}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=LP}{%
+         family={L{\'e}vy},
+         familyi={L\bibinitperiod},
+         given={Paul},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LP1}
+    \strng{fullhash}{LP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{pages}{227\bibrangedash 247}
+    \field{title}{Les courbes planes ou gauches et les surfaces compos{\'e}es
+  de parties semblables au tout}
+    \field{journaltitle}{Journal de l'{\'E}cole Polytechnique}
+    \field{year}{1938}
+  \endentry
+
+  \entry{lorenz1963deterministic}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=LEN}{%
+         family={Lorenz},
+         familyi={L\bibinitperiod},
+         given={Edward\bibnamedelima N.},
+         giveni={E\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LEN1}
+    \strng{fullhash}{LEN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{number}{2}
+    \field{pages}{130\bibrangedash 141}
+    \field{title}{Deterministic nonperiodic flow}
+    \field{volume}{20}
+    \field{journaltitle}{Journal of the Atmospheric Sciences}
+    \field{year}{1963}
+  \endentry
+
+  \entry{lowe2010mandelbox}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=LT}{%
+         family={Lowe},
+         familyi={L\bibinitperiod},
+         given={Tom},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LT1}
+    \strng{fullhash}{LT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{note}{Online fractal gallery}
+    \field{title}{The Mandelbox}
+    \field{year}{2010}
+  \endentry
+
+  \entry{lyapunov1892problem}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=LAM}{%
+         family={Lyapunov},
+         familyi={L\bibinitperiod},
+         given={Aleksandr\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LAM1}
+    \strng{fullhash}{LAM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{title}{The general problem of the stability of motion}
+    \field{journaltitle}{Kharkov Mathematical Society}
+    \field{year}{1892}
+  \endentry
+
+  \entry{mandelbrot1967long}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MB}{%
+         family={Mandelbrot},
+         familyi={M\bibinitperiod},
+         given={Benoit},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MB1}
+    \strng{fullhash}{MB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{number}{3775}
+    \field{pages}{636\bibrangedash 638}
+    \field{title}{How long is the coast of Britain? Statistical self-similarity
+  and fractional dimension}
+    \field{volume}{156}
+    \field{journaltitle}{Science}
+    \field{year}{1967}
+  \endentry
+
+  \entry{mandelbrot1982fractal}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=MBB}{%
+         family={Mandelbrot},
+         familyi={M\bibinitperiod},
+         given={Benoit\bibnamedelima B.},
+         giveni={B\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {W.H. Freeman}%
+    }
+    \strng{namehash}{MBB1}
+    \strng{fullhash}{MBB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{title}{The Fractal Geometry of Nature}
+    \field{year}{1982}
+  \endentry
+
+  \entry{mandelbrot1968fractional}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=MBB}{%
+         family={Mandelbrot},
+         familyi={M\bibinitperiod},
+         given={Benoit\bibnamedelima B.},
+         giveni={B\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=VNJW}{%
+         family={Van\bibnamedelima Ness},
+         familyi={V\bibinitperiod\bibinitdelim N\bibinitperiod},
+         given={John\bibnamedelima W.},
+         giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MBBVNJW1}
+    \strng{fullhash}{MBBVNJW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{number}{4}
+    \field{pages}{422\bibrangedash 437}
+    \field{title}{Fractional Brownian motions, fractional noises and
+  applications}
+    \field{volume}{10}
+    \field{journaltitle}{SIAM Review}
+    \field{year}{1968}
+  \endentry
+
+  \entry{markus1988lyapunov}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=MM}{%
+         family={Markus},
+         familyi={M\bibinitperiod},
+         given={Mario},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=HB}{%
+         family={Hess},
+         familyi={H\bibinitperiod},
+         given={Benno},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MMHB1}
+    \strng{fullhash}{MMHB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{pages}{215\bibrangedash 220}
+    \field{title}{The Lyapunov exponent and the fractal dimension of strange
+  attractors}
+    \field{journaltitle}{Fractals in Physics}
+    \field{year}{1988}
+  \endentry
+
+  \entry{may1976simple}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MRM}{%
+         family={May},
+         familyi={M\bibinitperiod},
+         given={Robert\bibnamedelima M.},
+         giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MRM1}
+    \strng{fullhash}{MRM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{pages}{459\bibrangedash 467}
+    \field{title}{Simple mathematical models with very complicated dynamics}
+    \field{volume}{261}
+    \field{journaltitle}{Nature}
+    \field{year}{1976}
+  \endentry
+
+  \entry{menger1926allgemeine}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MK}{%
+         family={Menger},
+         familyi={M\bibinitperiod},
+         given={Karl},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MK1}
+    \strng{fullhash}{MK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{pages}{476\bibrangedash 482}
+    \field{title}{Allgemeine R{\"a}ume und Cartesische R{\"a}ume}
+    \field{volume}{29}
+    \field{journaltitle}{Proceedings of the Akademie van Wetenschappen
+  Amsterdam}
+    \field{year}{1926}
+  \endentry
+
+  \entry{metropolis1953equation}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=MN}{%
+         family={Metropolis},
+         familyi={M\bibinitperiod},
+         given={Nicholas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=RAW}{%
+         family={Rosenbluth},
+         familyi={R\bibinitperiod},
+         given={Arianna\bibnamedelima W.},
+         giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=RMN}{%
+         family={Rosenbluth},
+         familyi={R\bibinitperiod},
+         given={Marshall\bibnamedelima N.},
+         giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=TAH}{%
+         family={Teller},
+         familyi={T\bibinitperiod},
+         given={Augusta\bibnamedelima H.},
+         giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=TE}{%
+         family={Teller},
+         familyi={T\bibinitperiod},
+         given={Edward},
+         giveni={E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MN+1}
+    \strng{fullhash}{MNRAWRMNTAHTE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{number}{6}
+    \field{pages}{1087\bibrangedash 1092}
+    \field{title}{Equation of state calculations by fast computing machines}
+    \field{volume}{21}
+    \field{journaltitle}{Journal of Chemical Physics}
+    \field{year}{1953}
+  \endentry
+
+  \entry{michelitsch1992burning}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=MM}{%
+         family={Michelitsch},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=ROE}{%
+         family={R{\"o}ssler},
+         familyi={R\bibinitperiod},
+         given={Otto\bibnamedelima E.},
+         giveni={O\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MMROE1}
+    \strng{fullhash}{MMROE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{note}{Unpublished manuscript, University of T{\"u}bingen}
+    \field{title}{The Burning Ship fractal}
+    \field{year}{1992}
+  \endentry
+
+  \entry{minkowski1904geometrie}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MH}{%
+         family={Minkowski},
+         familyi={M\bibinitperiod},
+         given={Hermann},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MH1}
+    \strng{fullhash}{MH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{pages}{164\bibrangedash 173}
+    \field{title}{Zur Geometrie der Zahlen}
+    \field{journaltitle}{Verhandlungen des III. Internationalen
+  Mathematiker-Kongresses}
+    \field{year}{1904}
+  \endentry
+
+  \entry{morse1921recurrent}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MM}{%
+         family={Morse},
+         familyi={M\bibinitperiod},
+         given={Marston},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MM1}
+    \strng{fullhash}{MM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{number}{1}
+    \field{pages}{84\bibrangedash 100}
+    \field{title}{Recurrent geodesics on a surface of negative curvature}
+    \field{volume}{22}
+    \field{journaltitle}{Transactions of the American Mathematical Society}
+    \field{year}{1921}
+  \endentry
+
+  \entry{nakane1993tricorn}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=NS}{%
+         family={Nakane},
+         familyi={N\bibinitperiod},
+         given={Shizuo},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NS1}
+    \strng{fullhash}{NS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{title}{Connectedness of the tricorn}
+    \field{journaltitle}{Ergodic Theory and Dynamical Systems}
+    \field{year}{1993}
+  \endentry
+
+  \entry{vonneumann1966theory}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=vNJ}{%
+         prefix={von},
+         prefixi={v\bibinitperiod},
+         family={Neumann},
+         familyi={N\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \name{editor}{1}{}{%
+      {{hash=BAW}{%
+         family={Burks},
+         familyi={B\bibinitperiod},
+         given={Arthur\bibnamedelima W.},
+         giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {University of Illinois Press}%
+    }
+    \strng{namehash}{NJv1}
+    \strng{fullhash}{NJv1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{title}{Theory of Self-Reproducing Automata}
+    \field{year}{1966}
+  \endentry
+
+  \entry{niemeyer1984fractal}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=NL}{%
+         family={Niemeyer},
+         familyi={N\bibinitperiod},
+         given={L{\'e}on},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=PL}{%
+         family={Pietronero},
+         familyi={P\bibinitperiod},
+         given={Luciano},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=WHJ}{%
+         family={Wiesmann},
+         familyi={W\bibinitperiod},
+         given={Hans-J{\"u}rgen},
+         giveni={H\bibinithyphendelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NLPLWHJ1}
+    \strng{fullhash}{NLPLWHJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{number}{12}
+    \field{pages}{1033}
+    \field{title}{Fractal dimension of dielectric breakdown}
+    \field{volume}{52}
+    \field{journaltitle}{Physical Review Letters}
+    \field{year}{1984}
+  \endentry
+
+  \entry{peano1890sur}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=PG}{%
+         family={Peano},
+         familyi={P\bibinitperiod},
+         given={Giuseppe},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PG1}
+    \strng{fullhash}{PG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{number}{1}
+    \field{pages}{157\bibrangedash 160}
+    \field{title}{Sur une courbe, qui remplit toute une aire plane}
+    \field{volume}{36}
+    \field{journaltitle}{Mathematische Annalen}
+    \field{year}{1890}
+  \endentry
+
+  \entry{penrose1974role}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=PR}{%
+         family={Penrose},
+         familyi={P\bibinitperiod},
+         given={Roger},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PR1}
+    \strng{fullhash}{PR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{pages}{266\bibrangedash 271}
+    \field{title}{The role of aesthetics in pure and applied mathematical
+  research}
+    \field{volume}{10}
+    \field{journaltitle}{Bulletin of the Institute of Mathematics and its
+  Applications}
+    \field{year}{1974}
+  \endentry
+
+  \entry{rauzy1982nombres}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=RG}{%
+         family={Rauzy},
+         familyi={R\bibinitperiod},
+         given={G{\'e}rard},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RG1}
+    \strng{fullhash}{RG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{pages}{147\bibrangedash 178}
+    \field{title}{Nombres alg{\'e}briques et substitutions}
+    \field{volume}{110}
+    \field{journaltitle}{Bulletin de la Soci{\'e}t{\'e} Math{\'e}matique de
+  France}
+    \field{year}{1982}
+  \endentry
+
+  \entry{derham1957sur}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=dRG}{%
+         prefix={de},
+         prefixi={d\bibinitperiod},
+         family={Rham},
+         familyi={R\bibinitperiod},
+         given={Georges},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RGd1}
+    \strng{fullhash}{RGd1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{pages}{101\bibrangedash 113}
+    \field{title}{Sur quelques courbes d{\'e}finies par des {\'e}quations
+  fonctionnelles}
+    \field{journaltitle}{Rendiconti del Seminario Matematico Universit{\`a} e
+  Politecnico di Torino}
+    \field{year}{1957}
+  \endentry
+
+  \entry{rossler1976equation}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=ROE}{%
+         family={R{\"o}ssler},
+         familyi={R\bibinitperiod},
+         given={Otto\bibnamedelima E.},
+         giveni={O\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ROE1}
+    \strng{fullhash}{ROE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{number}{5}
+    \field{pages}{397\bibrangedash 398}
+    \field{title}{An equation for continuous chaos}
+    \field{volume}{57}
+    \field{journaltitle}{Physics Letters A}
+    \field{year}{1976}
+  \endentry
+
+  \entry{sierpinski1915courbe}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=SW}{%
+         family={Sierpi{\'n}ski},
+         familyi={S\bibinitperiod},
+         given={Wac{\l}aw},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SW1}
+    \strng{fullhash}{SW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{pages}{302\bibrangedash 305}
+    \field{title}{Sur une courbe dont tout point est un point de ramification}
+    \field{volume}{160}
+    \field{journaltitle}{Comptes Rendus de l'Acad{\'e}mie des Sciences}
+    \field{year}{1915}
+  \endentry
+
+  \entry{sprott1994simple}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=SJC}{%
+         family={Sprott},
+         familyi={S\bibinitperiod},
+         given={Julien\bibnamedelima Clinton},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SJC1}
+    \strng{fullhash}{SJC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{R647}
+    \field{title}{Simple chaotic systems}
+    \field{volume}{50}
+    \field{journaltitle}{Physical Review E}
+    \field{year}{1994}
+  \endentry
+
+  \entry{thomas1984deterministic}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=TR}{%
+         family={Thomas},
+         familyi={T\bibinitperiod},
+         given={Ren{\'e}},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TR1}
+    \strng{fullhash}{TR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+    \field{title}{Deterministic chaos in a simple three-variable system}
+    \field{journaltitle}{Journal of Theoretical Biology}
+    \field{year}{1984}
+  \endentry
+
+  \entry{thue1906uber}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=TA}{%
+         family={Thue},
+         familyi={T\bibinitperiod},
+         given={Axel},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TA1}
+    \strng{fullhash}{TA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+    \field{pages}{1\bibrangedash 22}
+    \field{title}{{\"U}ber unendliche Zeichenreihen}
+    \field{volume}{7}
+    \field{journaltitle}{Norske Videnskabers Selskabs Skrifter}
+    \field{year}{1906}
+  \endentry
+
+  \entry{ulam1964distribution}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=US}{%
+         family={Ulam},
+         familyi={U\bibinitperiod},
+         given={Stanis{\l}aw},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{US1}
+    \strng{fullhash}{US1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{number}{1}
+    \field{pages}{68\bibrangedash 70}
+    \field{title}{On the distribution of primes}
+    \field{volume}{71}
+    \field{journaltitle}{American Mathematical Monthly}
+    \field{year}{1964}
+  \endentry
+
+  \entry{weierstrass1872uber}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=WK}{%
+         family={Weierstrass},
+         familyi={W\bibinitperiod},
+         given={Karl},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WK1}
+    \strng{fullhash}{WK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{title}{{\"U}ber continuirliche Functionen eines reellen Arguments,
+  die f{\"u}r keinen Werth des letzteren einen bestimmten
+  Differentialquotienten besitzen}
+    \field{journaltitle}{K{\"o}nigliche Akademie der Wissenschaften}
+    \field{year}{1872}
+  \endentry
+
+  \entry{white2009mandelbulb}{misc}{}{}
+    \name{author}{2}{}{%
+      {{hash=WD}{%
+         family={White},
+         familyi={W\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=NP}{%
+         family={Nylander},
+         familyi={N\bibinitperiod},
+         given={Paul},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WDNP1}
+    \strng{fullhash}{WDNP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{note}{Online forum post, fractalforums.com}
+    \field{title}{Mandelbulb: A true 3D Mandelbrot?}
+    \field{year}{2009}
+  \endentry
+
+  \entry{witten1981diffusion}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=WTA}{%
+         family={Witten},
+         familyi={W\bibinitperiod},
+         given={Thomas\bibnamedelima A.},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=SLM}{%
+         family={Sander},
+         familyi={S\bibinitperiod},
+         given={Leonard\bibnamedelima M.},
+         giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WTASLM1}
+    \strng{fullhash}{WTASLM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{number}{9}
+    \field{pages}{5686}
+    \field{title}{Diffusion-limited aggregation}
+    \field{volume}{27}
+    \field{journaltitle}{Physical Review B}
+    \field{year}{1981}
+  \endentry
+
+  \entry{wolfram2002new}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=WS}{%
+         family={Wolfram},
+         familyi={W\bibinitperiod},
+         given={Stephen},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wolfram Media}%
+    }
+    \strng{namehash}{WS1}
+    \strng{fullhash}{WS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{title}{A New Kind of Science}
+    \field{year}{2002}
+  \endentry
+\enddatalist
+\endinput

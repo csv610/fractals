@@ -1,0 +1,150 @@
+\chapter{Foundations of Fractal Geometry}
+
+\section{What is a Fractal?}
+
+The term \emph{fractal}, coined by Benoit Mandelbrot in 1975~\cite{mandelbrot1982fractal} from the Latin \emph{fractus} (``broken'' or ``fragmented''), describes sets that exhibit structure at arbitrarily small scales. Unlike the smooth shapes of classical Euclidean geometry---circles, squares, spheres---fractals are rough, fragmented, and detailed at every level of magnification.
+
+\begin{remark}[Historical note]
+Mandelbrot's path to fractals was unconventional. Born in Warsaw in 1924, he fled with his family to France during WWII, where his uncle introduced him to mathematics without memorization or drill---instead, they solved problems visually. This geometric intuition later led him to see patterns others missed. After earning a master's in aeronautics from Caltech and a PhD in mathematics, he joined IBM in 1958, where his access to mainframe computers let him visualize iterative processes for the first time. He coined ``fractal'' in 1975~\cite{mandelbrot1982fractal}, but the seminal insight came earlier: in his 1967 paper ``How Long Is the Coast of Britain?''~\cite{mandelbrot1967long} he used the work of Lewis Fry Richardson to show that measured coastline length depends on the yardstick, introducing the idea that natural shapes could have fractional dimension. This was one of the first demonstrations that statistical self-similarity---not Euclidean smoothness---governs much of the natural world.
+\end{remark}
+
+Consider a coastline. From a satellite, it looks jagged. Zoom in to a map, and it still looks jagged. Walk along the shore, and each inlet and promontory has its own smaller inlets and promontories. A fractal captures this property of having similar levels of detail at every scale.
+
+There is no single universally accepted mathematical definition of a fractal, but most fractals share several characteristic properties:
+
+\begin{enumerate}
+    \item \textbf{Self-similarity} --- the set is approximately or exactly similar to a part of itself
+    \item \textbf{Fine structure} --- detail exists at arbitrarily small scales
+    \item \textbf{Irregularity} --- the set is too irregular to be described by traditional Euclidean geometry
+    \item \textbf{Fractional dimension} --- the Hausdorff dimension (a measure of ``roughness'') exceeds the topological dimension (the usual notion of dimension as an integer)
+\end{enumerate}
+
+Throughout this chapter, we will develop the tools to make these ideas precise.
+
+\section{Measures of Dimension}
+
+One of the central insights of fractal geometry is that ``dimension'' is not a single concept. Felix Hausdorff introduced his dimension in 1918 as a way to measure ``size'' of sets so irregular that traditional length and area are meaningless. Abram Samoilovitch Besicovitch later refined the theory, which is why the full name is Hausdorff--Besicovitch dimension. For decades it remained a purely technical tool in geometric measure theory until Mandelbrot recognized it as the key to quantifying fractals. A line has topological dimension 1, a plane has dimension 2, and a cube has dimension 3. But a fractal like the Sierpi\'nski triangle seems to be more than a line but less than a surface---it should have a dimension somewhere between 1 and 2. Several different definitions of dimension capture this intuition.
+
+\subsection{Hausdorff Dimension}
+
+The Hausdorff dimension is the most fundamental definition, though it is the hardest to compute directly.
+
+\textbf{Idea:} Cover a set $E$ with small balls (or arbitrary sets) of diameter at most $\delta$. Sum their diameters raised to the power $s$. If $s$ is large enough, the sum goes to zero as the covering becomes finer; if $s$ is small enough, the sum diverges. The critical exponent where the behavior switches is the Hausdorff dimension.
+
+For a metric space $(X, d)$, define the $s$-dimensional Hausdorff measure:
+
+\[
+\HH^s_\delta(E) = \inf\left\{\sum_{i=1}^\infty (\operatorname{diam}(U_i))^s : E \subset \bigcup_{i=1}^\infty U_i,\ \operatorname{diam}(U_i) < \delta\right\}
+\]
+
+where $\operatorname{diam}(U_i) = \sup\{d(x,y) : x, y \in U_i\}$ is the diameter of the covering set $U_i$. As $\delta \to 0$, the infimum increases (fewer coverings are allowed), and we define:
+
+\[
+\HH^s(E) = \lim_{\delta \to 0} \HH^s_\delta(E)
+\]
+
+The Hausdorff dimension is the critical value where this measure jumps from $\infty$ to $0$:
+
+\[
+\dim_H(E) = \inf\{s \ge 0 : \HH^s(E) = 0\}
+\]
+
+\begin{remark}
+Intuitively: if $s = 1$, we are measuring ``length''; if $s = 2$, we are measuring ``area''. For a fractal, the length may be infinite and the area zero, so the ``true'' dimension lies between.
+\end{remark}
+
+\subsection{Box-Counting (Minkowski) Dimension}
+
+Much more computationally accessible than the Hausdorff dimension is the box-counting dimension:
+
+\[
+\dim_B(E) = \lim_{\varepsilon \to 0} \frac{\log N_\varepsilon(E)}{\log(1/\varepsilon)}
+\]
+
+where $N_\varepsilon(E)$ is the minimum number of boxes (squares, cubes, or intervals) of side length $\varepsilon$ needed to cover $E$.
+
+\textbf{How to compute it in practice:}
+\begin{enumerate}
+    \item Place a grid of spacing $\varepsilon$ over the set $E$
+    \item Count how many grid boxes contain any part of $E$; call this $N_\varepsilon(E)$
+    \item Plot $\log N_\varepsilon(E)$ against $\log(1/\varepsilon)$
+    \item The slope of the best-fit line approximates the box-counting dimension
+\end{enumerate}
+
+For a smooth curve in the plane, $N_\varepsilon(E) \sim 1/\varepsilon$, so $\dim_B = 1$. For a filled square, $N_\varepsilon(E) \sim 1/\varepsilon^2$, so $\dim_B = 2$. Fractals give non-integer slopes.
+
+\subsection{Correlation Dimension}
+
+For dynamical systems (Chapter~5), we often have only a set of points sampled from an attractor rather than an explicit set. The correlation dimension estimates the fractal dimension from such samples:
+
+\[
+D_2 = \lim_{r \to 0} \frac{\log C(r)}{\log r}
+\]
+
+where $C(r)$ is the correlation sum:
+
+\[
+C(r) = \frac{2}{N(N-1)} \sum_{i < j} I(\|x_i - x_j\| < r)
+\]
+
+Here $I$ is the indicator function (1 when the condition is true, 0 otherwise), and the sum counts the fraction of point pairs within distance $r$. For small $r$, $C(r) \propto r^{D_2}$.
+
+\section{Types of Self-Similarity}
+
+Self-similarity comes in several forms:
+
+\begin{itemize}
+    \item \textbf{Exact self-similarity}: the set is a union of scaled copies of itself. Example: the Sierpi\'nski carpet is exactly the union of 8 copies of itself, each scaled by $1/3$.
+    \item \textbf{Statistical self-similarity}: the distribution of features is preserved under scaling, not the exact geometry. Example: fractional Brownian motion looks statistically the same at different magnifications.
+    \item \textbf{Quasi-self-similarity}: approximate copies appear at different scales, but not exact ones. Example: the Mandelbrot set contains tiny distorted copies of itself scattered throughout its boundary.
+\end{itemize}
+
+\section{Iterated Function Systems}
+
+The modern theory of iterated function systems was developed by John Hutchinson in his 1981 paper ``Fractals and Self-Similarity.'' Michael Barnsley later turned the theory into a practical tool: the \textbf{collage theorem} (1985) showed that any image can be approximated as the attractor of an IFS, forming the mathematical foundation of fractal image compression---a technique that achieved 10,000:1 compression ratios for certain natural images.
+
+An \textbf{iterated function system (IFS)} is a finite collection of contraction mappings on a complete metric space $X$, denoted $\{f_1,\dots,f_m\}$.\hfil\break A map $f$ is a \textbf{contraction} if there exists a constant $c < 1$ such that $d(f(x), f(y)) \le c \cdot d(x, y)$ for all $x, y$; that is, distances shrink by at least a factor of $c$.
+
+By the \textbf{Hutchinson fixed-point theorem}, there exists a unique non-empty compact set $F$ such that:
+
+\[
+F = \bigcup_{i=1}^m f_i(F)
+\]
+
+This set $F$ is called the \textbf{attractor} of the IFS. The attractor is the fractal.
+
+\textbf{Why this matters:} Even though we define an IFS by a few simple maps, the attractor can be an extremely intricate fractal. This is a powerful compression idea: a complex image can be described by a small set of transformations, which is the basis of fractal image compression.
+
+The \textbf{chaos game algorithm} renders the attractor without explicitly computing the fixed point:
+\begin{enumerate}
+    \item Choose any starting point $x_0$ in the basin of attraction
+    \item At each step, randomly pick one of the maps $f_i$ (with probability $p_i$) and set $x_{n+1} = f_i(x_n)$
+    \item After discarding an initial ``burn-in'' period of typically 20--100 iterations, plot the points
+\end{enumerate}
+
+The orbit $\{x_n\}$ is dense in the attractor with probability 1, as shown in Figure~\ref{fig:sierpinski}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/sierpinski.png}
+\caption{The Sierpi\'nski triangle, a classic IFS fractal with Hausdorff dimension $\log 3 / \log 2 \approx 1.585$.}
+\label{fig:sierpinski}
+\end{figure}
+
+\begin{remark}[Historical note]
+Waclaw Sierpinski described this set in 1915 in his paper ``Sur une courbe dont tout point est un point de ramification''~\cite{sierpinski1915courbe}--but the pattern itself is much older. Cosmatesque floor mosaics from 13th-century Roman churches, such as the Basilica of San Giovanni in Laterano, contain Sierpinski-like triangular patterns carved in porphyry and gold leaf, predating Sierpinski's mathematical analysis by seven centuries. Benoit Mandelbrot later nicknamed it the ``Sierpinski gasket'' because its perforated structure reminded him of the metal gaskets used in engine seals.
+\end{remark}
+
+\section{The Orbit Trap Paradigm}
+
+Many fractals---especially those in Chapter~2---are generated by iterating a function and tracking the behavior of the orbit. The core question is: does the orbit escape to infinity, converge to a fixed point, or remain bounded?
+
+The \textbf{escape-time algorithm} is the workhorse of fractal visualization:
+\begin{enumerate}
+    \item For each point in a grid (representing pixels), treat it as either a starting point or a parameter
+    \item Iterate the function up to a maximum number of steps
+    \item If the orbit exceeds a threshold (the ``bailout''), record how many iterations it took; color the pixel accordingly
+    \item If the orbit never escapes, color the pixel as part of the set (often black)
+\end{enumerate}
+
+This paradigm underlies the Mandelbrot set, Julia sets, the Burning Ship, and countless other fractals. The simplicity of the algorithm---a single loop with an if-statement---belies the extraordinary complexity it reveals.

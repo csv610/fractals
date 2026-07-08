@@ -1,0 +1,591 @@
+\chapter{Strange Attractors and Chaotic Maps}
+
+\section{Dynamical Systems: A Brief Primer}
+
+A \textbf{dynamical system} is a rule that describes how a quantity changes over time. There are two main types:
+\begin{itemize}
+    \item \textbf{Continuous-time (flows):} described by differential equations like $\dot{x} = f(x)$, where the dot denotes time derivative $dx/dt$. The state evolves smoothly.
+    \item \textbf{Discrete-time (maps):} described by difference equations like $x_{n+1} = f(x_n)$. The state updates in discrete jumps.
+\end{itemize}
+
+The set of all possible states is called the \textbf{phase space}. For example, the Lorenz system (Section~5.2) has phase space $\R^3$ because its state is described by three numbers $(x, y, z)$.
+
+An \textbf{attractor} is a set toward which the system evolves from a wide range of initial conditions. More formally, a compact invariant set $\Lambda \subset M$ such that there exists a neighborhood $U \supset \Lambda$ with:
+
+\[
+\bigcap_{n \ge 0} f^n(U) = \Lambda
+\]
+
+A \textbf{strange attractor} is an attractor that:
+\begin{itemize}
+    \item Exhibits \textbf{sensitive dependence on initial conditions} (the ``butterfly effect''): arbitrarily close starting points diverge exponentially fast
+    \item Typically has \textbf{fractal structure} (non-integer dimension)
+    \item Is \textbf{chaotic}: aperiodic, bounded, and deterministic but unpredictable in practice
+\end{itemize}
+
+\section{Lorenz Attractor}
+
+The Lorenz system is the most famous strange attractor. Edward Lorenz derived it in 1963 as a simplified model of atmospheric convection (the movement of air heated from below).
+
+\textbf{Why this matters:} The Lorenz attractor was the first chaotic attractor ever described (1963). It introduced the "butterfly effect"---sensitive dependence on initial conditions---and proved that deterministic systems in meteorology could be unpredictable in practice. The attractor's fractal dimension ($\approx$2.06) was the first experimental confirmation that strange attractors are fractal. Warwick Tucker's 2002 computer-assisted proof that the Lorenz system genuinely supports a strange attractor was a landmark in rigorous computational mathematics.
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= \sigma(y - x) \\
+    \dot{y} &= x(\rho - z) - y \\
+    \dot{z} &= xy - \beta z
+\end{align*}
+
+\textbf{Parameters:} $\sigma = 10$, $\rho = 28$, $\beta = 8/3$ (the classic chaotic regime).
+
+\textbf{Intuition:} The variable $x$ represents the rate of convective overturning, $y$ the horizontal temperature variation, and $z$ the vertical temperature variation. The parameter $\sigma$ is the Prandtl number (ratio of viscosity to thermal diffusivity), $\rho$ is the Rayleigh number (a measure of thermal driving), and $\beta$ is an aspect ratio.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The attractor has a distinctive \textbf{butterfly-like shape} with two lobes
+    \item The orbit spirals around one lobe, then unpredictably switches to the other
+    \item The system is \textbf{dissipative}: $\nabla \cdot \mathbf{F} = -(\sigma + 1 + \beta) < 0$, meaning volumes in phase space shrink over time
+    \item Correlation dimension: $D_2 \approx 2.06$
+    \item Warwick Tucker (2002) gave a rigorous computer-assisted proof that the Lorenz system genuinely supports a strange attractor for these parameters
+\end{itemize}
+
+\textbf{Algorithm:} Integrate using the fourth-order Runge-Kutta method (RK4) with step size $dt = 0.01$. Discard an initial transient (typically 1000 steps) before plotting.
+
+The Lorenz attractor is shown in Figure~\ref{fig:lorenz}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../images/lorenz.png}
+\caption{The Lorenz strange attractor, the iconic butterfly-shaped attractor discovered by Edward Lorenz in 1963.}
+\label{fig:lorenz}
+\end{figure}
+
+\begin{remark}[Historical note]
+Edward Lorenz discovered this attractor in 1963~\cite{lorenz1963deterministic} while running a simplified weather model on a Royal McBee LGP-30 computer. He serendipitously discovered chaos when he re-entered a rounded-off number (0.506 instead of 0.506127) and found the resulting weather trajectory diverged completely within a few timesteps. His paper ``Deterministic Nonperiodic Flow'' was initially ignored by meteorologists---only 200 copies were requested in the first decade---but eventually became one of the most cited papers in the history of science.
+\end{remark}
+
+\section{R\"ossler Attractor}
+
+Otto R\"ossler discovered this attractor in 1976. It is topologically simpler than the Lorenz attractor---a single band that folds back on itself---but still chaotic.
+
+\textbf{Why this matters:} The R\"ossler attractor proves that chaos does not require complex equations. It has only one nonlinear term ($x z$) yet produces a strange attractor with fractal dimension $\approx$1.98. It was deliberately designed as the simplest possible chaotic flow, demonstrating that the essential mechanism of chaos is a single stretch-and-fold operation.
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= -y - z \\
+    \dot{y} &= x + ay \\
+    \dot{z} &= b + z(x - c)
+\end{align*}
+
+\textbf{Parameters:} $a = 0.2$, $b = 0.2$, $c = 5.7$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The attractor is a single ``folded band''---like a M\"obius strip in phase space
+    \item The $z$ equation contains a nonlinear term $zx$, which provides the folding mechanism
+    \item $D_2 \approx 1.98$
+    \item The R\"ossler attractor was designed deliberately to be the simplest possible chaotic flow
+\end{itemize}
+
+The R\"ossler attractor is illustrated in Figure~\ref{fig:rossler}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/rossler.png}
+\caption{The R\"ossler attractor, a single folded-band chaotic attractor.}
+\label{fig:rossler}
+\end{figure}
+
+\begin{remark}[Historical note]
+Otto R\"ossler designed his attractor in 1976~\cite{rossler1976equation} as a simpler alternative to the Lorenz system, with the explicit goal of creating a chaotic attractor with only one nonlinear term (the product $xz$). R\"ossler, a German biochemist turned chaos theorist, succeeded in producing a lower-dimensional attractor with a single ``folding'' lobe. The R\"ossler attractor became a standard benchmark in chaos theory because its simpler structure makes it easier to analyze mathematically than the Lorenz system.
+\end{remark}
+
+\section{Thomas Attractor}
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= \sin y - bx \\
+    \dot{y} &= \sin z - by \\
+    \dot{z} &= \sin x - bz
+\end{align*}
+
+\textbf{Parameters:} $b = 0.18$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The nonlinearity is purely \textbf{trigonometric} (sine functions)---unusual among chaotic systems, which typically use polynomials
+    \item The system has $\Z_3$ cyclic symmetry: rotating $(x, y, z)$ to $(y, z, x)$ leaves the equations unchanged
+    \item The attractor fills a roughly spherical region with intricate internal banding
+    \item The damping parameter $b$ controls the volume contraction: smaller $b$ gives more chaotic behavior
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Thomas attractor was introduced in 1984~\cite{thomas1984deterministic} by Ren\'{e} Thomas, a Belgian biologist known for his work in mathematical biology and genetic regulatory networks. The system uses a periodic sine function as its nonlinearity, which produces a strikingly symmetric attractor with a honeycomb-like structure of intertwined cycles. Thomas discovered the attractor while studying differential equations arising from models of genetic regulation with cyclic symmetry.
+\end{remark}
+
+\section{H\'enon Map}
+
+The H\'enon map is a \textbf{discrete-time} system---a map rather than a differential equation. Michel H\'enon introduced it in 1976 as a simplified model of the Lorenz system's Poincar\'e section (a cross-section of the flow).
+
+\textbf{Why this matters:} The H\'enon map is the simplest discrete strange attractor. It captures the stretching-and-folding mechanism of chaos without requiring differential equation integration, yet its cross-section is a Cantor set---connecting 1-D fractal geometry directly to 2-D chaotic dynamics. It can be iterated millions of times in seconds, making it the standard testbed for chaos theory.
+
+\textbf{System:}
+\begin{align*}
+    x_{n+1} &= 1 - a x_n^2 + y_n \\
+    y_{n+1} &= b x_n
+\end{align*}
+
+\textbf{Parameters:} $a = 1.4$, $b = 0.3$ (classic chaotic map).
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The map is \textbf{dissipative}: the Jacobian determinant is $-b = -0.3$, so areas shrink by a factor of 0.3 at each step
+    \item $\dim_H \approx 1.26$ for the classic parameters
+    \item The attractor is a \textbf{Cantor set} in the direction transverse to the curve---it has a ``fat'' curve-like structure with infinitely many layers
+    \item At $a = 1.25$, the map enters a period-7 window (a stable periodic orbit surrounded by chaos)
+    \item Unlike the differential equations above, the H\'enon map is computed by direct iteration (no integration needed)
+\end{itemize}
+
+\begin{remark}[Historical note]
+Michel H\'{e}\-non introduced his map in 1976~\cite{henon1976two} as a two-dimensional discrete-time analogue of the Lorenz system. Working at the Nice Observatory, H\'{e}\-non wanted a system that captured the stretching-and-folding mechanism of chaos but was simpler to compute. The H\'{e}\-non map was one of the earliest chaotic systems studied extensively through numerical computation, revealing that the attractor's cross-section is a Cantor-like set, not a smooth curve.
+\end{remark}
+
+\section{De Jong Attractor}
+
+Peter de Jong discovered this attractor in the 1980s. It is a map whose behavior is highly sensitive to its four parameters.
+
+\textbf{Why this matters:} The de Jong attractor demonstrates that a single trigonometric map with four parameters generates an infinite zoo of organic forms---birds, butterflies, galaxies, and abstract patterns. It is the closest fractal in this book to generative art: the attractor is the parameter, and each quadruple $(a,b,c,d)$ produces a unique ecosystem of points.
+
+\textbf{System:}
+\begin{align*}
+    x_{n+1} &= \sin(a y_n) - \cos(b x_n) \\
+    y_{n+1} &= \sin(c x_n) - \cos(d y_n)
+\end{align*}
+
+\textbf{Parameters:} $a = -2$, $b = -2$, $c = -1.2$, $d = 2$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Varying $(a, b, c, d)$ produces vastly different shapes: birds, butterflies, galaxies, and abstract patterns
+    \item The attractor is bounded and has fractal dimension between 1 and 2
+    \item At certain parameter sets, the attractor resembles \textbf{diffusion-limited aggregation} patterns (see Chapter~7)
+\end{itemize}
+
+\begin{remark}[Historical note]
+Peter de Jong, a Dutch mathematician, developed his attractor in the 1990s by applying iterated function systems with trigonometric transformations. The de Jong attractor is defined by simple sine and cosine functions but produces an extraordinary variety of forms depending on the four parameters $a, b, c, d$. Small parameter changes can transform the attractor from a circular ring to a spiraling galaxy shape to a diffuse cloud, making it a favorite in fractal art software such as Ultra Fractal.
+\end{remark}
+
+\section{Hopalong Attractor}
+
+\textbf{System:}
+\begin{align*}
+    x_{n+1} &= y_n - \operatorname{sgn}(x_n)\sqrt{|b x_n - c|} \\
+    y_{n+1} &= a - x_n
+\end{align*}
+
+Here $\operatorname{sgn}(x)$ is the sign function: $+1$ if $x > 0$, $-1$ if $x < 0$, $0$ if $x = 0$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The square root introduces a \textbf{branch cut}---a discontinuity in the derivative---creating sharp fold lines in the attractor
+    \item Named for the ``hopping'' appearance of the trajectory as it jumps between ring-like structures
+    \item Parameters $a = 5$, $b = 3$, $c = 0.5$ produce a symmetrical, ring-filled pattern
+    \item Discovered by Barry Martin in the 1980s
+\end{itemize}
+
+The Hopalong attractor is shown in Figure~\ref{fig:hopalong}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/hopalong.png}
+\caption{The Hopalong attractor, a discrete-time map with square-root nonlinearity creating sharp fold lines.}
+\label{fig:hopalong}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Hopalong attractor was discovered in 1986 by Barry Martin, a mathematician at Aston University in Birmingham, UK. He was experimenting with simple iteration formulas of the form $x_{n+1} = y_n - \text{sgn}(x_n) \cdot \sqrt{|\dots|}$ and noticed that the resulting point clouds had a peculiar ``hopping'' appearance. The attractor's name comes from this visual quality. Martin's formulas produce a range of chaotic patterns despite their startling simplicity.
+\end{remark}
+
+\section{Aizawa Attractor}
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= (z - b)x - dy \\
+    \dot{y} &= dx + (z - b)y \\
+    \dot{z} &= c + az - \frac{z^3}{3} - (x^2 + y^2)(1 + ez) + fzx^3
+\end{align*}
+
+\textbf{Parameters:} $a = 0.95$, $b = 0.7$, $c = 0.6$, $d = 3.5$, $e = 0.25$, $f = 0.1$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The $z$ equation contains a cubic term $-z^3/3$ and several cross-coupling terms
+    \item Produces a ``vortex tube'' structure---the attractor fills a cylindrical region in phase space
+    \item $D_2 \approx 2.05$
+\end{itemize}
+
+The Aizawa attractor is shown in Figure~\ref{fig:aizawa}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/aizawa.png}
+\caption{The Aizawa attractor, producing a vortex tube structure in phase space.}
+\label{fig:aizawa}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Aizawa attractor was introduced in 1982 by T. Aizawa and colleagues in the study of chaos in three-dimensional dynamical systems. It is characterized by a distinctive ``spiral'' structure with a toroidal folding mechanism. The attractor occupies a relatively unexplored region of parameter space for three-dimensional quadratic systems and exhibits a particularly clean separation between laminar flow and chaotic bursting.
+\end{remark}
+
+\section{Chen Attractor}
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= a(y - x) \\
+    \dot{y} &= (c - a)x - xz + cy \\
+    \dot{z} &= xy - bz
+\end{align*}
+
+\textbf{Parameters:} $a = 35$, $b = 3$, $c = 28$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The Chen system looks similar to Lorenz but is \textbf{topologically inequivalent}---there is no smooth coordinate transformation that turns one into the other
+    \item The key difference is the term $(c - a)x$ in the $y$-equation (Lorenz has $x\rho$ instead)
+    \item $D_2 \approx 2.07$
+    \item Discovered by Guanrong Chen in 1999
+\end{itemize}
+
+The Chen attractor is shown in Figure~\ref{fig:chen}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/chen.png}
+\caption{The Chen attractor, topologically inequivalent to the Lorenz attractor.}
+\label{fig:chen}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Chen attractor was discovered by Guanrong Chen in 1999~\cite{chen1999yet} while studying anti-control of chaos---deliberately creating chaos in otherwise stable systems. It is topologically different from the Lorenz attractor: Lorenz exhibits two symmetric scrolls, while Chen's system has a more complex dual-scroll structure with different topological entropy. Chen showed that his system is not equivalent to Lorenz via any known coordinate transformation, establishing it as a distinct chaotic system.
+\end{remark}
+
+\section{Chua Attractor}
+
+Leon Chua's circuit (1984) was the first physical system proven to have a strange attractor. Unlike the other systems in this chapter, its nonlinearity is \textbf{piecewise-linear} rather than polynomial or trigonometric, which makes rigorous mathematical analysis tractable.
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= \alpha(y - h(x)) \\
+    \dot{y} &= x - y + z \\
+    \dot{z} &= -\beta y
+\end{align*}
+
+where $h(x) = m_1 x + \frac{1}{2}(m_0 - m_1)(|x + 1| - |x - 1|)$ is a piecewise-linear function.
+
+\textbf{Parameters:} $\alpha = 15$, $\beta = 28$, $m_0 = -1.143$, $m_1 = -0.714$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The attractor has a distinctive \textbf{double-scroll} shape that looks like two interlocking spirals
+    \item The piecewise-linear nonlinearity can be realized with only resistors, capacitors, and op-amps---no multipliers needed
+    \item $D_2 \approx 2.05$
+\end{itemize}
+
+\begin{remark}[Historical note]
+Leon Chua proposed his circuit in 1983~\cite{chua1985chaotic} at the University of California, Berkeley. The Chua circuit is historically significant because it was the first physical electronic circuit proven to exhibit chaos, not just a mathematical abstraction. The circuit's key component is the Chua diode, a nonlinear resistor with a piecewise-linear $I$-$V$ characteristic. The Chua attractor has been extensively studied and is one of the few chaotic systems where rigorous mathematical proofs of chaos (via Shilnikov's theorem) have been established.
+\end{remark}
+
+\section{Dadras Attractor}
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= y - ax + byz \\
+    \dot{y} &= cy - xz + z \\
+    \dot{z} &= dxy - ez
+\end{align*}
+
+\textbf{Parameters:} $a = 3$, $b = 2.7$, $c = 1.7$, $d = 2$, $e = 9$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Contains quadratic cross-terms ($yz$, $xz$, $xy$)
+    \item Produces a ``boomerang''-shaped attractor with a characteristic bend
+    \item $D_2 \approx 2.03$
+\end{itemize}
+
+The Dadras attractor is shown in Figure~\ref{fig:dadras}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/dadras.png}
+\caption{The Dadras attractor, with characteristic boomerang shape from quadratic cross-terms.}
+\label{fig:dadras}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Dadras attractor was discovered by S. Dadras and H. R. Momeni in 2009 while exploring three-dimensional quadratic autonomous systems. It features a distinctive ``butterfly'' shape with multiple scrolls and is notable for exhibiting hyperchaos---chaotic behavior with more than one positive Lyapunov exponent---making it useful for secure communications and encryption applications.
+\end{remark}
+
+\section{Halvorsen Attractor}
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= -ax - 4y - 4z - y^2 \\
+    \dot{y} &= -ay - 4z - 4x - z^2 \\
+    \dot{z} &= -az - 4x - 4y - x^2
+\end{align*}
+
+\textbf{Parameters:} $a = 1.89$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The equations are cyclically symmetric: each coordinate equation has the same form
+    \item The quadratic terms are $y^2$, $z^2$, and $x^2$---no cross-terms
+    \item The attractor has three ``lobes'' arranged symmetrically around the origin
+    \item $D_2 \approx 2.03$
+\end{itemize}
+
+The Halvorsen attractor is shown in Figure~\ref{fig:halvorsen}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/halvorsen.png}
+\caption{The Halvorsen attractor, a cyclically symmetric chaotic system with three lobes.}
+\label{fig:halvorsen}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Halvorsen attractor was introduced in the 1980s by Arne Halvorsen, a Norwegian mathematician studying cyclic symmetric dynamical systems. Each equation in the three-dimensional system has the same form, yielding an attractor with perfect $S_3$ (six-element) symmetry. This cyclic structure makes the Halvorsen attractor particularly amenable to symmetry-based analysis of its bifurcations.
+\end{remark}
+
+\section{Sprott Attractor}
+
+J.C.\ Sprott systematically searched for the simplest possible chaotic flows---systems with only a few terms and a single quadratic nonlinearity. This attractor is one of his discoveries.
+
+\textbf{System:}
+\begin{align*}
+    \dot{x} &= y \\
+    \dot{y} &= -x + yz \\
+    \dot{z} &= a - y^2
+\end{align*}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Remarkably simple: only one quadratic nonlinearity ($yz$) and one constant ($a$)
+    \item $a = 1$ produces chaos
+    \item $D_2 \approx 2.01$
+\end{itemize}
+
+The Sprott attractor is shown in Figure~\ref{fig:sprott}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/sprott.png}
+\caption{The Sprott attractor, one of the simplest possible chaotic flows with a single quadratic nonlinearity.}
+\label{fig:sprott}
+\end{figure}
+
+\begin{remark}[Historical note]
+Julien Clinton Sprott, a physicist at the University of Wisconsin-Madison, published a systematic search for chaotic systems in 1994~\cite{sprott1994simple}. By brute-force exploring over 100,000 three-dimensional quadratic ODEs with only one or two nonlinear terms, he identified 19 distinct chaotic attractors that had been previously overlooked. The Sprott attractors (labeled Sprott A through S) are now among the most well-characterized chaotic systems, forming a ``periodic table'' of simple chaos.
+\end{remark}
+
+\section{Standard Map (Chirikov)}
+
+The Chirikov standard map is a \textbf{discrete-time} system describing a kicked rotor---a rotating particle subjected to periodic impulses. It is a paradigm of \textbf{Hamiltonian chaos} (chaos in energy-conserving systems).
+
+\textbf{Why this matters:} The standard map is the paradigmatic model of Hamiltonian chaos. It describes particle motion in accelerators, magnetic confinement fusion devices, and planetary dynamics. The critical parameter $K_c \approx 0.9716$ (where the last KAM torus breaks) is the Chirikov resonance-overlap criterion, a universal threshold for the transition from order to chaos in Hamiltonian systems. The map's mixed phase space---regular islands embedded in a chaotic sea---is the generic structure of all near-integrable Hamiltonian systems.
+
+\textbf{System:}
+\begin{align*}
+    p_{n+1} &= p_n + K \sin(\theta_n) \\
+    \theta_{n+1} &= \theta_n + p_{n+1} \pmod{2\pi}
+\end{align*}
+
+\textbf{Parameters:} $K = 1.5$ (above the threshold for global chaos).
+
+\textbf{Properties:}
+\begin{itemize}
+    \item For $K = 0$, the system is integrable (momentum $p$ is constant)
+    \item As $K$ increases, the \textbf{KAM tori} (invariant curves that confine the motion) gradually break
+    \item The critical threshold $K_c \approx 0.9716$: for $K > K_c$, the last confining torus breaks and the particle can diffuse freely in momentum
+    \item At $K = 1.5$, the phase space is a mixture of chaotic seas and isolated regular islands
+\end{itemize}
+
+The Chirikov standard map is shown in Figure~\ref{fig:standard}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/standard.png}
+\caption{The Chirikov standard map at $K = 1.5$, showing a mixed phase space of chaotic seas and regular islands.}
+\label{fig:standard}
+\end{figure}
+
+\begin{remark}[Historical note]
+The standard map, also called the Chirikov--Taylor map, was introduced by Boris Chirikov in 1969~\cite{chirikov1969research} to study particle confinement in magnetic fusion devices. The map describes the motion of a kicked rotor---a pendulum receiving periodic impulses. It exhibits the famous KAM (Kolmogorov--Arnold--Moser) transition from ordered to chaotic motion as the nonlinearity parameter $K$ increases, with the last invariant torus breaking at $K \approx 0.9716$, the Chirikov resonance-overlap criterion.
+\end{remark}
+
+\section{Arnold's Cat Map}
+
+Named after Vladimir Arnold's 1967 illustration using a cat image, this map is the classic example of a \textbf{hyperbolic dynamical system}.
+
+\textbf{Why this matters:} Arnold's cat map is the canonical Anosov diffeomorphism---it is uniformly hyperbolic at every point, making it exactly solvable. Its Lyapunov exponent, mixing rate, and topological entropy are all computable in closed form ($\lambda = \log\frac{3+\sqrt{5}}{2}$). It also has practical applications: the map's kneading operation was the basis for the first chaotic image encryption schemes.
+
+\textbf{System:}
+\[
+\begin{pmatrix} x_{n+1} \\ y_{n+1} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \begin{pmatrix} x_n \\ y_n \end{pmatrix} \pmod{1}
+\]
+
+\textbf{Properties:}
+\begin{itemize}
+    \item \textbf{Area-preserving} (the Jacobian determinant is exactly 1)
+    \item \textbf{Mixing} and \textbf{ergodic}: the orbit of almost every point eventually visits every region of the torus uniformly
+    \item The Lyapunov exponent is $\lambda = \log\frac{3 + \sqrt{5}}{2} \approx 0.962 > 0$ (chaotic)
+    \item The map is an \textbf{Anosov diffeomorphism}: it uniformly expands in one direction and contracts in another at every point
+\end{itemize}
+
+The H\'enon map attractor is shown in Figure~\ref{fig:henon}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/henon.png}
+\caption{The H\'enon map attractor for $a = 1.4$, $b = 0.3$, showing the characteristic folded curve structure.}
+\label{fig:henon}
+\end{figure}
+Arnold's cat map is illustrated in Figure~\ref{fig:arnold_cat}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/arnold_cat.png}
+\caption{Arnold's cat map, a hyperbolic toral automorphism with area-preserving chaotic dynamics.}
+\label{fig:arnold_cat}
+\end{figure}
+The De Jong attractor is shown in Figure~\ref{fig:dejong}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/dejong.png}
+\caption{The De Jong attractor with parameters $(-2, -2, -1.2, 2)$, producing a bird-like shape.}
+\label{fig:dejong}
+\end{figure}
+The Thomas attractor is shown in Figure~\ref{fig:thomas}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{../images/thomas.png}
+\caption{The Thomas attractor, a cyclically symmetric strange attractor with sinusoidal nonlinearity.}
+\label{fig:thomas}
+\end{figure}
+
+\begin{remark}[Historical note]
+Vladimir Arnold introduced the cat map in the 1960s~\cite{arnold1968ergodic} as an example of an Anosov diffeomorphism---a map with uniform hyperbolic behavior. The name comes from Arnold's use of a cat image to demonstrate the map's kneading effect. The map is area-preserving (determinant 1) and mixing, meaning any subset of the phase space is stretched and folded to become uniformly distributed. It was used as the basis for the first chaotic image encryption schemes.
+\end{remark}
+
+\section{Baker's Map}
+
+The baker's map is an idealized model of kneading dough---stretching, folding, and stacking.
+
+\textbf{Why this matters:} The baker's map is the simplest chaotic map. It is the dynamical-systems analogue of the Bernoulli shift on symbolic dynamics: every orbit corresponds to a binary expansion, and the map is exactly the shift operation. Because it is uniformly hyperbolic and exactly solvable, it serves as the theoretical model for all chaotic systems---if you understand the baker's map, you understand the essential mechanism of chaos.
+
+\textbf{System:}
+\[
+(x, y) \mapsto \begin{cases} (2x, y/2) & \text{if } x < 1/2 \\ (2x - 1, (y+1)/2) & \text{if } x \ge 1/2 \end{cases}
+\]
+
+\textbf{Properties:}
+\begin{itemize}
+    \item \textbf{Stretches} the $x$-direction by a factor of 2 and \textbf{compresses} the $y$-direction by $1/2$
+    \item Then \textbf{folds} by moving the right half on top of the left half
+    \item Area-preserving (Jacobian determinant $= 1$)
+    \item The Lyapunov exponents are $\lambda_1 = \log 2 > 0$, $\lambda_2 = -\log 2 < 0$
+\end{itemize}
+
+The baker's map is shown in Figure~\ref{fig:bakers}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/bakers.png}
+\caption{The baker's map, an idealized model of stretching and folding in chaotic dynamics.}
+\label{fig:bakers}
+\end{figure}
+The Chua attractor is shown in Figure~\ref{fig:chua}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/chua.png}
+\caption{The Chua attractor, a double-scroll chaotic attractor from a piecewise-linear electronic circuit.}
+\label{fig:chua}
+\end{figure}
+The flame fractal is shown in Figure~\ref{fig:flame}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/flame.png}
+\caption{A Flame fractal, combining IFS transformations with nonlinear variations.}
+\label{fig:flame}
+\end{figure}
+
+\begin{remark}[Historical note]
+The baker's map is named after the process of kneading dough: stretch the dough, fold it over, and repeat. Mathematically, it is one of the simplest examples of a chaotic map, exhibiting sensitive dependence on initial conditions, topological transitivity, and dense periodic orbits. The map's binary dynamics (left and right halves map to bottom and top) connect directly to the Bernoulli shift on binary sequences, making it a fundamental model in symbolic dynamics.
+\end{remark}
+
+\section{Double Pendulum}
+
+A double pendulum is a simple mechanical system that exhibits extraordinarily complex dynamics.
+
+\textbf{Why this matters:} The double pendulum is the only fractal in this chapter that exists as a physical object you can build. It demonstrates that chaos is not a mathematical abstraction---it is the default behavior of coupled nonlinear systems in the real world. Every physics student who builds a double pendulum sees fractal-like unpredictability in their data, proving that the sensitive dependence on initial conditions is a physical fact, not a mathematical curiosity.
+
+\textbf{System:} Two coupled second-order ODEs derived from the Lagrangian of two pendulums connected end-to-end:
+
+\begin{align*}
+    &(m_1 + m_2)L_1\ddot{\theta}_1 + m_2 L_2 \ddot{\theta}_2 \cos(\theta_1 - \theta_2) \\
+    &\qquad + m_2 L_2 \dot{\theta}_2^2 \sin(\theta_1 - \theta_2) + (m_1 + m_2)g\sin\theta_1 = 0 \\[4pt]
+    &m_2 L_2 \ddot{\theta}_2 + m_2 L_1 \ddot{\theta}_1 \cos(\theta_1 - \theta_2) \\
+    &\qquad - m_2 L_1 \dot{\theta}_1^2 \sin(\theta_1 - \theta_2) + m_2 g \sin\theta_2 = 0
+\end{align*}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The system has a 4-dimensional phase space $(\theta_1, \theta_2, \omega_1, \omega_2)$
+    \item The motion is \textbf{highly sensitive to initial conditions}---changing the release angle by $10^{-6}$ radians produces a completely different trajectory after a few swings
+    \item The trace of the endpoint densely fills a region of the plane
+    \item While not strictly a ``fractal attractor'' in the sense of the other systems in this chapter, the double pendulum's chaotic wandering has a fractal-like quality
+\end{itemize}
+
+The double pendulum is shown in Figure~\ref{fig:pendulum}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/pendulum.png}
+\caption{The double pendulum, a simple mechanical system exhibiting extraordinarily complex chaotic dynamics.}
+\label{fig:pendulum}
+\end{figure}
+
+\begin{remark}[Historical note]
+The double pendulum is the quintessential exhibit of chaos in classical mechanics~\cite{gleick1987chaos}. Unlike the single pendulum, which is integrable, the double pendulum's equations of motion (derived from the Euler--Lagrange equations) are non-integrable and exhibit extreme sensitivity to initial conditions. The double pendulum was studied extensively in the 1980s as a desktop demonstration of chaos, since it requires only two masses and two hinges yet produces unpredictably intricate trajectories.
+\end{remark}
+
+\section{Flame Fractal (IFS Variation)}
+
+\textbf{Definition:} A hybrid of IFS and strange attractor techniques. Multiple affine transformations are combined with nonlinear ``variations'' applied at each iteration.
+
+\textbf{Why this matters:} The flame fractal is the only fractal in this book that became a living artwork. Scott Draves' Electric Sheep project used a genetic algorithm to evolve flame fractal parameters across millions of computers, creating an ecosystem of visual forms that mate, mutate, and die. The flame fractal demonstrates that fractal geometry can serve as a substrate for artificial evolution.
+
+\textbf{Variations include:}
+\begin{itemize}
+    \item \textbf{Sinusoidal}: $(x, y) \to (\sin x, \sin y)$
+    \item \textbf{Spherical}: $(x, y) \to (x/r^2, y/r^2)$ where $r^2 = x^2 + y^2$
+    \item \textbf{Swirl}: $(x, y) \to (x \sin(r^2) - y \cos(r^2), x \cos(r^2) + y \sin(r^2))$
+    \item \textbf{Petal}: $(x, y) \to (x \cos(r) - y \sin(r), x \sin(r) + y \cos(r)) \cdot \cos(r)$
+\end{itemize}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Each iteration applies a random affine transform followed by a random variation
+    \item The density of visits to each pixel is accumulated in a histogram, then log-scaled for visualization
+    \item Produces organic, flame-like, and abstract artistic structures
+    \item The technique underlies the ``Fractal Flames'' algorithm by Scott Draves (1992)
+\end{itemize}
+
+\begin{remark}[Historical note]
+The fractal flame algorithm was introduced by Scott Draves in 1992~\cite{draves1992fractal} as an extension of standard IFS rendering. Draves added nonlinear variations (sinusoidal, spherical, swirl, etc.) to the affine transformations used in standard IFS, dramatically expanding the range of possible forms. The flame fractal evolved into the Electric Sheep project, a distributed-computing screensaver that created an evolving ecosystem of fractal animations through a genetic algorithm.
+\end{remark}

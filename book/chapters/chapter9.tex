@@ -1,0 +1,379 @@
+\chapter{Number Theory and Sequences}
+
+This chapter explores fractals that arise from number theory---the study of integers, primes, and rational numbers. These fractals are remarkable because they emerge from discrete arithmetic rather than continuous geometry.
+
+\section{Ulam Spiral}
+
+The Ulam spiral is a simple construction that reveals unexpected structure in the distribution of prime numbers.
+
+\textbf{Why this matters:} The Ulam spiral reveals that prime numbers cluster along diagonal lines corresponding to quadratic polynomials. Despite 80+ years of study, no one has proven why certain polynomials produce prime-rich diagonals — the pattern remains an open problem.
+
+\textbf{Construction:} Write the positive integers on a square spiral, starting at 1 at the center and spiraling outward:
+
+\[
+\begin{matrix}
+\ldots & 10 & 9  & 8  & 7  & \ldots \\
+11 & 2  & 1  & 6  & \ldots \\
+12 & 3  & 4  & 5  & \ldots \\
+13 & 14 & 15 & 16 & \ldots \\
+\end{matrix}
+\]
+
+Then mark the positions that are prime numbers.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Prime numbers cluster along \textbf{diagonal lines} rather than being uniformly distributed
+    \item These ``Ulam's lines'' correspond to prime-rich quadratic polynomials like $n^2 + n + 41$
+    \item The reason for these diagonal concentrations is not fully explained, though Dirichlet's theorem on arithmetic progressions (infinitely many primes in sequences $an + b$ when $\gcd(a, b) = 1$) provides a partial explanation
+    \item Discovered by Stanislaw Ulam in 1963 while doodling during a conference talk, as shown in Figure~\ref{fig:ulam_spiral}
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/ulam_spiral.png}
+\caption{The Ulam spiral, showing diagonal clustering of prime numbers.}
+\label{fig:ulam_spiral}
+\end{figure}
+
+\begin{remark}[Historical note]
+Stanis{\l}aw Ulam discovered the spiral in 1963 while doodling during a conference presentation~\cite{ulam1964distribution}. He noticed that primes tend to cluster along diagonal lines when natural numbers are arranged in a rectangular spiral. The Ulam spiral provides a striking visual illustration of an unsolved problem in number theory: do infinitely many primes lie on a single quadratic polynomial? The pattern suggests the answer is yes, but a proof remains elusive. Ulam was a Polish-American mathematician who also contributed to the Manhattan Project, the Monte Carlo method, and the design of thermonuclear weapons.
+\end{remark}
+
+\section{Cantor Set and Cantor Function}
+
+The Cantor set is one of the oldest and most instructive fractals. It was discovered by Henry Smith in 1875 and popularized by Georg Cantor in 1883.
+
+\textbf{Why this matters:} The Cantor set is the original fractal (Cantor 1883) — perfect, nowhere dense, uncountable, with Lebesgue measure zero. It is the template for every fractal set and the counterexample to every intuitive notion of `size'.
+
+\textbf{Construction:} Start with the interval $[0, 1]$. Repeatedly remove the open middle third of each remaining interval:
+
+\[
+C = \bigcap_{n=0}^\infty C_n, \quad C_0 = [0,1], \quad C_{n+1} = \frac{C_n}{3} \cup \left(\frac{2}{3} + \frac{C_n}{3}\right)
+\]
+
+After the first step: $[0, \frac{1}{3}] \cup [\frac{2}{3}, 1]$.
+After the second step: $[0, \frac{1}{9}] \cup [\frac{2}{9}, \frac{1}{3}] \cup [\frac{2}{3}, \frac{7}{9}] \cup [\frac{8}{9}, 1]$.
+Continuing infinitely produces the Cantor set.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item $\dim_H(C) = \log 2 / \log 3 \approx 0.6309$
+    \item The Cantor set is \textbf{uncountable} (has the same cardinality as $\R$) but has \textbf{Lebesgue measure zero} (total length of removed intervals is $1$)
+    \item Every point in the Cantor set can be written in ternary (base 3) using only the digits 0 and 2 (no 1's)
+\end{itemize}
+
+\textbf{Cantor function (devil's staircase):} Define $f: [0,1] \to [0,1]$ by:
+\begin{enumerate}
+    \item Write $x$ in ternary
+    \item Replace every digit 2 with 1
+    \item Interpret the result in binary
+\end{enumerate}
+
+\textbf{Properties of the Cantor function:}
+\begin{itemize}
+    \item $f$ is \textbf{continuous} and \textbf{non-decreasing}
+    \item $f$ is \textbf{constant} on each removed middle-third interval
+    \item $f$ maps the Cantor set onto $[0, 1]$
+    \item $f$ has derivative zero \textbf{almost everywhere} (despite being continuous and increasing!)
+    \item $\dim_H(\text{graph of }f) = 1$
+\end{itemize}
+
+The Cantor set and Cantor function are shown in Figure~\ref{fig:cantor}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/cantor.png}
+\caption{The middle-thirds Cantor set (top) and the Cantor function (bottom), the classic ``devil's staircase.''}
+\label{fig:cantor}
+\end{figure}
+
+\begin{remark}[Historical note]
+Georg Cantor introduced the Cantor set in 1883~\cite{cantor1883uber} as a byproduct of his work on set theory and the continuum hypothesis. The set was shocking to 19th-century mathematicians: it is uncountably infinite yet has zero length (measure zero). The Cantor function (or ``devil's staircase'') is a continuous, non-decreasing function that nevertheless has zero derivative almost everywhere, mapping the Cantor set onto the entire unit interval. Cantor's work faced fierce opposition from Leopold Kronecker, who rejected the idea of completed infinities.
+\end{remark}
+
+\section{Minkowski's Question Mark Function}
+
+Hermann Minkowski's question mark function, denoted $?(x)$, is a strange function that connects continued fractions to binary expansions.
+
+\textbf{Definition:} For a number $x$ with continued fraction expansion $x = [a_0; a_1, a_2, \ldots]$,
+
+\[
+?([a_0; a_1, a_2, \ldots]) = a_0 + 2 \sum_{k=1}^\infty \frac{(-1)^{k+1}}{2^{a_1 + \cdots + a_k}}
+\]
+
+\textbf{Why this matters:} This function is continuous and increasing yet has derivative zero almost everywhere — a singular function that maps quadratic surds to rationals. It connects three fundamental number-theoretic objects: the Farey sequence, continued fractions, and the Stern-Brocot tree.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item $?(x)$ is \textbf{continuous} and \textbf{strictly increasing}
+    \item It maps rational numbers to dyadic rationals (rationals with denominator a power of 2)
+    \item It maps quadratic irrationals (solutions of $ax^2 + bx + c = 0$ with integers $a,b,c$) to rational numbers
+    \item The function is \textbf{singular}: its derivative is zero almost everywhere
+    \item The graph has fractal structure with $\dim_H \approx 1.062$ at fine scales
+\end{itemize}
+
+Minkowski's question mark function is shown in Figure~\ref{fig:minkowski_question}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/minkowski_question.png}
+\caption{Minkowski's question mark function, a singular function connecting continued fractions to binary expansions.}
+\label{fig:minkowski_question}
+\end{figure}
+
+\begin{remark}[Historical note]
+Hermann Minkowski introduced the question mark function $?(x)$ around 1904~\cite{minkowski1904geometrie} as a continuous function that maps quadratic irrationals (solutions of $ax^2 + bx + c = 0$) to rational numbers. The function connects the continued fraction expansion of a real number to its binary expansion, acting as a singular function (derivative zero almost everywhere) like the Cantor function. The question mark has deep connections to the Farey sequence, the Stern-Brocot tree, and modular group theory.
+\end{remark}
+
+\section{Farey Sequence and Ford Circles}
+
+\textbf{Farey sequence:} The set of reduced fractions $p/q$ with $0 \le p \le q \le n$, sorted in increasing order. For example, the Farey sequence of order 5 is:
+
+\[
+\frac{0}{1}, \frac{1}{5}, \frac{1}{4}, \frac{1}{3}, \frac{2}{5}, \frac{1}{2}, \frac{3}{5}, \frac{2}{3}, \frac{3}{4}, \frac{4}{5}, \frac{1}{1}
+\]
+
+\textbf{Ford circles:} Draw a circle for each Farey fraction $p/q$ with:
+\begin{itemize}
+    \item Center at $(p/q, 1/(2q^2))$
+    \item Radius $1/(2q^2)$
+\end{itemize}
+
+\textbf{Why this matters:} Ford circles above the rationals are all mutually tangent. The total area of all Ford circles involves the Riemann zeta function: the probability two random integers are coprime is $1/\zeta(2) = 6/\pi^2$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Two Ford circles are \textbf{tangent} (touch at exactly one point) iff their corresponding fractions are \textbf{Farey neighbors}: $pq' - p'q = \pm 1$
+    \item The circles form a fractal packing of the upper half-plane
+    \item $\dim_H$ of the complement (the set of points not inside any circle) is approximately 1.3057, the same as the Apollonian gasket
+    \item The \textbf{Farey sunburst} arranges Farey pairs in polar coordinates, creating a ``burst'' of rays whose density reflects the distribution of rational numbers. Ford circles are shown in Figure~\ref{fig:ford_circles}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/ford_circles.png}
+\caption{Ford circles, a fractal packing of the upper half-plane where each circle corresponds to a rational number.}
+\label{fig:ford_circles}
+\end{figure}
+The Farey sunburst is shown in Figure~\ref{fig:farey_sunburst}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/farey_sunburst.png}
+\caption{The Farey sunburst, arranging Farey pairs in polar coordinates to reveal the distribution of rational numbers.}
+\label{fig:farey_sunburst}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Farey sequence is named after John Farey, a British geologist and amateur mathematician who published a note about the sequence in 1816. Augustin-Louis Cauchy later proved Farey's conjecture about consecutive terms: if $a/b < c/d$ are consecutive in a Farey sequence, then $bc - ad = 1$. Ford circles, introduced by Lester Ford in 1938, provide a beautiful geometric representation: each rational $p/q$ (in lowest terms) is associated with a circle of radius $1/(2q^2)$ tangent to the real line. Two Ford circles are either disjoint or tangent.
+\end{remark}
+
+\section{Stern-Brocot Tree}
+
+The Stern-Brocot tree is a binary tree that contains \emph{every} positive rational number exactly once.
+
+\textbf{Why this matters:} Every positive rational appears exactly once in the Stern-Brocot tree, generated by mediants. It connects the Euclidean algorithm to fractal geometry through the Calkin-Wilf tree.
+
+\textbf{Construction:} Start with two fractions $0/1$ (left) and $1/1$ (right). Compute the \textbf{mediant} $(a + c)/(b + d)$ of adjacent fractions $a/b$ and $c/d$, and insert it between them:
+
+\[
+\frac{0}{1}, \frac{1}{1} \to \frac{0}{1}, \mathbf{\frac{1}{2}}, \frac{1}{1} \to \frac{0}{1}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, \frac{1}{1} \to \ldots
+\]
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Every positive rational number appears exactly once
+    \item All fractions appear in \textbf{reduced form} (numerator and denominator are coprime)
+    \item The tree is intimately related to the Euclidean algorithm for computing $\gcd(a, b)$ and to continued fractions
+    \item The Calkin-Wilf tree is a variant with a different ordering of the same set of fractions
+\end{itemize}
+
+The Stern-Brocot tree is shown in Figure~\ref{fig:stern_brocot}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/stern_brocot.png}
+\caption{The Stern-Brocot tree, a binary tree containing every positive rational number exactly once.}
+\label{fig:stern_brocot}
+\end{figure}
+The Calkin-Wilf tree is shown in Figure~\ref{fig:calkin_wilf}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/calkin_wilf.png}
+\caption{The Calkin-Wilf tree, a variant of the Stern-Brocot tree with a different ordering of rationals.}
+\label{fig:calkin_wilf}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Stern-Brocot tree was discovered independently by the German mathematician Moritz Stern in 1858 and the French clockmaker Achille Brocot in 1861 (who used it to design optimal gear ratios for pendulum clocks). The tree enumerates every positive rational number exactly once in reduced form. Each rational is the mediant of its parent and neighbor: $(a + c)/(b + d)$ of two adjacent fractions $a/b$ and $c/d$. The tree is intimately connected to the Euclidean algorithm, continued fractions, and the theory of Farey sequences.
+\end{remark}
+
+\section{Fibonacci Word Fractal}
+
+The Fibonacci word is a classic example of a deterministic sequence derived from the Fibonacci recurrence.
+
+\textbf{Why this matters:} The Fibonacci word (0100101001001\ldots) is the simplest non-periodic substitution sequence. Its fractal curve has dimension $\log \phi / \log 2$ and never repeats.
+
+\textbf{Word generation:} A substitution system (similar to L-systems in Chapter~3):
+\begin{itemize}
+    \item $0 \to 01$
+    \item $1 \to 0$
+\end{itemize}
+Starting with $0$, the sequence of words is: $0$, $01$, $010$, $01001$, $01001010$, \ldots The lengths follow the Fibonacci numbers: $1, 2, 3, 5, 8, 13, \ldots$
+
+\textbf{Fractal curve:} Interpret the word as turtle graphics commands: each 0 means ``draw a line forward'', and each 1 means ``turn right $90^\circ$''.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item $\dim_H \approx 1.637$ for the infinite limit
+    \item The word has \textbf{zero entropy} (it is deterministic, not random)
+    \item The curve is self-similar with scaling factor $\phi = (1 + \sqrt{5})/2$, the golden ratio
+    \item Related to the Fibonacci quasicrystal---a one-dimensional analogue of Penrose tilings (Chapter~10)
+\end{itemize}
+
+The Fibonacci word fractal is shown in Figure~\ref{fig:fibonacci_word}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/fibonacci_word.png}
+\caption{The Fibonacci word fractal, a self-similar curve with scaling factor $\phi$ (the golden ratio).}
+\label{fig:fibonacci_word}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Fibonacci word fractal is generated from the Fibonacci word, an infinite binary sequence constructed by iterating the morphism $0 \to 01$, $1 \to 0$. This word was studied by Fran\c{c}ois M\'{e}nissier in 1770, but the fractal curve derived from it was first described in the 1990s by Fran\c{c}ois Michel Dekking. The word has connections to the golden ratio $\phi$: the limiting ratio of zeros to ones approaches $1/\phi$, and the word itself is a Sturmian word, the aperiodic word with the minimal possible complexity function.
+\end{remark}
+
+\section{Rauzy Fractal}
+
+The Rauzy fractal is generated from the Tribonacci substitution, a three-letter generalization of the Fibonacci substitution.
+
+\textbf{Why this matters:} The Rauzy fractal is a pseudo-self-similar tiling of the plane that is not an IFS attractor. It is the 2-D projection of a 3-D substitution dynamical system.
+
+\textbf{Substitution rules:}
+\begin{itemize}
+    \item $0 \to 01$
+    \item $1 \to 02$
+    \item $2 \to 0$
+\end{itemize}
+
+The word is interpreted as turtle graphics: $0$ = move forward, $1$ = turn $+120^\circ$, $2$ = turn $-120^\circ$.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The limit curve \textbf{tiles the plane} with three-fold symmetry
+    \item $\dim_H = 2$: the curve is space-filling
+    \item The fractal boundary has dimension $\approx 1.7$
+    \item Related to the \textbf{Tribonacci constant} $\theta \approx 1.8393$, the real root of $x^3 - x^2 - x - 1 = 0$
+\end{itemize}
+
+The Rauzy fractal is shown in Figure~\ref{fig:rauzy}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/rauzy.png}
+\caption{The Rauzy fractal, generated by the Tribonacci substitution with three-fold rotational symmetry.}
+\label{fig:rauzy}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Rauzy fractal was introduced by G\'{e}rard Rauzy in 1982~\cite{rauzy1982nombres} as a geometric representation of the Tribonacci substitution ($1 \to 12$, $2 \to 13$, $3 \to 1$). It is a compact self-similar set in the plane with fractal boundary, analogous to how the Cantor set represents the Fibonacci substitution. The Rauzy fractal has a non-integer Hausdorff dimension of approximately 1.093 and is closely related to the study of numeration systems based on the Tribonacci sequence.
+\end{remark}
+
+\section{Euclid's Orchard}
+
+\textbf{Why this matters:} The visible lattice points (coprime $(x,y)$) have density $1/\zeta(2)$. The orchard reveals that the probability of coprimality is a fractal property.
+
+\textbf{Construction:} Plot integer lattice points $(a, b)$ in the first quadrant and mark those with $\gcd(a, b) = 1$ as ``visible''---they represent tree trunks in a grid orchard. Points with $\gcd > 1$ are ``hidden'' behind trees closer to the origin.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The probability that two random integers are coprime is $6/\pi^2 \approx 0.6079$ (this follows from Euler's product formula for the Riemann zeta function: $1/\zeta(2) = 6/\pi^2$)
+    \item The pattern of visible points reveals the multiplicative structure of integers
+    \item Lines of ``hidden'' points correspond to numbers sharing a common prime factor
+\end{itemize}
+
+Euclid's orchard is shown in Figure~\ref{fig:euclids_orchard}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/euclids_orchard.png}
+\caption{Euclid's orchard, visualizing integer lattice points with $\gcd(a,b) = 1$ visible.}
+\label{fig:euclids_orchard}
+\end{figure}
+
+\begin{remark}[Historical note]
+Euclid's orchard is a visualization of visible lattice points: those points $(x, y)$ in $\mathbb{Z}^2$ whose coordinates are coprime ($\gcd(x, y) = 1$). The probability that two randomly chosen integers are coprime is $6/\pi^2 \approx 0.6079$, a result known since Ces\`{a}ro in 1881. When viewed from the origin with vertical poles of unit height, the pattern of visible versus hidden poles forms a fractal-like structure. The orchard connects to Minkowski's question mark function, Ford circles, and the Riemann hypothesis through properties of the M\"{o}bius function.
+\end{remark}
+
+\section{Gaussian Prime Spiral}
+
+\textbf{Gaussian integers} are complex numbers $a + bi$ where $a, b \in \Z$. A Gaussian integer is a \textbf{Gaussian prime} if:
+\begin{itemize}
+    \item $a, b \ne 0$ and $a^2 + b^2$ is an ordinary prime number; or
+    \item $a = 0$ (or $b = 0$) and $|a|$ (or $|b|$) is a prime congruent to $3 \pmod 4$
+\end{itemize}
+
+\textbf{Why this matters:} Gaussian primes $(a+bi)$ follow intricate spiral patterns when sorted by norm. Their distribution encodes unsolved problems about primitive roots.
+
+The Gaussian prime spiral visits Gaussian integers in a spiral path (like the Ulam spiral but in the complex plane) and marks the Gaussian primes.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Gaussian primes have density $O(x / \sqrt{\log x})$ within radius $x$ of the origin
+    \item They cluster along the real and imaginary axes and exhibit diagonal banding patterns
+    \item The distribution is related to the Riemann zeta function for Gaussian integers (Dedekind zeta function of $\Q(i)$)
+\end{itemize}
+
+The Gaussian prime spiral is shown in Figure~\ref{fig:gaussian_prime_spiral}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{../images/gaussian_prime_spiral.png}
+\caption{Gaussian prime spiral, showing the distribution of Gaussian primes in the complex plane.}
+\label{fig:gaussian_prime_spiral}
+\end{figure}
+
+\begin{remark}[Historical note]
+Gaussian primes extend the concept of prime numbers to the Gaussian integers $\mathbb{Z}[i]$, the ring of complex numbers with integer real and imaginary parts. Unlike ordinary primes, Gaussian primes have a striking geometric structure: they form a cross-shaped pattern along the real and imaginary axes and scattered points throughout the plane. The spiral visualization (ordering Gaussian integers by their norm and connecting successive primes) was popularized in the late 1990s and reveals unexpected diagonal alignments whose mathematical explanation relates to Heegner numbers and class field theory.
+\end{remark}
+
+\section{Thue-Morse Fractal}
+
+The Thue-Morse sequence is a binary sequence with remarkable combinatorial properties.
+
+\textbf{Definition:} Let $t_n$ be the parity of the number of 1's in the binary representation of $n$:
+
+\[
+t_n = \operatorname{popcount}(n) \bmod 2
+\]
+
+The sequence begins: $0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, \ldots$
+
+\textbf{Why this matters:} The Thue-Morse sequence is overlap-free and cube-free (Thue 1912). It appears in chess draw rules, Boulez's musical compositions, and the Prouhet-Tarry-Escott problem.
+
+\textbf{Fractal curve:} Interpret the sequence as turtle graphics commands: each $0$ means ``move forward'', and each $1$ means ``turn right $90^\circ$''. The resulting path traces a fractal curve.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The Thue-Morse sequence is \textbf{cube-free}: it contains no substring of the form $xxx$ (three consecutive identical blocks)
+    \item It is \textbf{overlap-free}: it contains no substring $axaxa$ where $a$ is a single symbol
+    \item The associated fractal curve never self-intersects
+    \item $\dim_H = 2$ (space-filling) in the limit
+    \item The sequence was independently discovered by several mathematicians including Axel Thue (1912) and Marston Morse (1921)
+\end{itemize}
+
+The Thue-Morse fractal curve is shown in Figure~\ref{fig:thue_morse}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/thue_morse.png}
+\caption{The Thue-Morse fractal curve, generated by interpreting the Thue-Morse sequence as turtle graphics commands.}
+\label{fig:thue_morse}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Thue-Morse sequence was discovered by Eug\`{e}ne Prouhet in 1851 (in the context of number theory), rediscovered by Axel Thue in 1906~\cite{thue1906uber} (in combinatorial word theory), and independently discovered by Marston Morse in 1921~\cite{morse1921recurrent} (in differential geometry). The sequence is cube-free---it contains no triple repeats of any substring---making it a central example in combinatorics on words. The Thue-Morse fractal is the Koch-like curve generated by treating the sequence as a turn-left/turn-right instruction set.
+\end{remark}

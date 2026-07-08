@@ -1,0 +1,113 @@
+\chapter{Cellular Automata}
+
+\section{What is a Cellular Automaton?}
+
+A \textbf{cellular automaton (CA)} is a discrete dynamical system consisting of a regular grid of cells. Each cell has a finite set of possible states, and all cells update simultaneously according to a local rule that depends only on the states of nearby cells.
+
+Formally:
+\[
+s_i^{t+1} = \phi(\{s_{i+\delta}^{t}\}_{\delta \in N})
+\]
+
+where $N$ is the neighborhood (the set of cells that influence the update), and $\phi$ is the update rule---a function from the neighborhood configuration to a single new state.
+
+Despite their simplicity, cellular automata can produce remarkably complex behavior, including chaos, patterns, and even universal computation.
+
+\begin{remark}[Historical note]
+Cellular automata were conceived by Stanis{\l}aw Ulam and John von Neumann~\cite{vonneumann1966theory} in the 1940s at Los Alamos National Laboratory. Ulam suggested using a lattice of simple automata to model the self-reproduction problem, which became the centerpiece of von Neumann's theory of universal computation and construction. The term ``cellular automaton'' itself was coined by von Neumann. Ulam's work on lattice dynamics during this period also led to the development of the Monte Carlo method.
+\end{remark}
+
+\section{Elementary Cellular Automata}
+
+The simplest non-trivial cellular automata are \textbf{elementary CA}: one-dimensional, two-state (states 0 and 1), with a radius-1 neighborhood (each cell looks at itself and its immediate left and right neighbors):
+
+\[
+s_i^{t+1} = f(s_{i-1}^t, s_i^t, s_{i+1}^t)
+\]
+
+Since there are $2^3 = 8$ possible neighborhood patterns, and each can map to either state 0 or 1, there are $2^8 = 256$ possible rules. These are numbered by the \textbf{Wolfram code}: write the binary output bits (in order of neighborhood $111, 110, \ldots, 000$) and interpret them as a binary number.
+
+\textbf{Why this matters:} Rule 110 is Turing-complete, proving that computation can emerge from simple local rules with no central control. Rule 30 is used as a pseudo-random number generator in Mathematica. Wolfram's four classes provide the first universal classification of all possible cellular automaton behavior.
+
+\textbf{Implemented rules:}
+
+\begin{itemize}
+    \item \textbf{Rule 30:}
+    \[
+    s_i^{t+1} = s_{i-1}^t \oplus (s_i^t \lor s_{i+1}^t)
+    \]
+    where $\oplus$ is XOR and $\lor$ is OR. Rule 30 produces \textbf{chaotic}, aperiodic behavior and has been used as a pseudorandom number generator in Mathematica.
+
+    \item \textbf{Rule 90:}
+    \[
+    s_i^{t+1} = s_{i-1}^t \oplus s_{i+1}^t
+    \]
+    This is equivalent to XOR of the two neighbors. Starting from a single 1, Rule 90 generates a pattern that is exactly the Sierpi\'nski triangle (binomial coefficients modulo 2).
+
+    \item \textbf{Rule 110:}
+    \[
+    s_i^{t+1} = (s_i^t \land \lnot s_{i+1}^t) \lor (\lnot s_{i-1}^t \land s_i^t \land \lnot s_{i+1}^t) \lor (\lnot s_{i-1}^t \land \lnot s_i^t \land s_{i+1}^t)
+    \]
+    Matthew Cook proved in 2004 that Rule 110 is \textbf{Turing complete}---it can simulate any computer algorithm, given an appropriate initial configuration. This is remarkable for such a simple rule.
+
+    \item \textbf{Rule 150:}
+    \[
+    s_i^{t+1} = s_{i-1}^t \oplus s_i^t \oplus s_{i+1}^t
+    \]
+    XOR of all three cells. Produces a chaotically evolving pattern with linear superposition properties.
+\end{itemize}
+
+\textbf{Wolfram's four classes of CA behavior:}
+\begin{itemize}
+    \item \textbf{Class 1}: evolves to a uniform fixed state (Rule 250)
+    \item \textbf{Class 2}: evolves to periodic, separated patterns (Rule 184)
+    \item \textbf{Class 3}: produces chaotic, aperiodic patterns (Rule 30)
+    \item \textbf{Class 4}: produces complex, long-lived structures capable of computation (Rule 110)
+\end{itemize}
+
+Elementary cellular automaton Rule 30 is shown in Figure~\ref{fig:ca_rule30}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../images/ca_rule30.png}
+\caption{Elementary cellular automaton Rule 30, producing chaotic, aperiodic patterns from a single seed cell.}
+\label{fig:ca_rule30}
+\end{figure}
+
+\begin{remark}[Historical note]
+Stephen Wolfram published his systematic study of elementary cellular automata (ECAs) in 1983~\cite{wolfram2002new}, classifying all 256 rules into four complexity classes. The most famous ECA, Rule 110, was proven Turing-complete by Wolfram's assistant Matthew Cook in 2004~\cite{cook2004universality}---a result that Wolfram had long suspected but that Cook finally proved as part of his work on Wolfram's \textit{A New Kind of Science} (2002). Rule 110 requires only nearest-neighbor interactions and a binary state space, yet it can simulate any Turing machine.
+\end{remark}
+
+\section{Langton's Ant}
+
+Langton's ant is a 2D cellular automaton with a single ``ant'' traversing a grid of black and white cells.
+
+\textbf{Why this matters:} A single deterministic agent on an infinite grid produces emergent fractal highways after ~10,000 steps. Langton's lambda parameter predicts the transition to chaotic behavior, providing a measurable phase transition for emergent complexity.
+
+\textbf{Rules:}
+\begin{itemize}
+    \item If the ant is on a \textbf{white} cell: turn right $90^\circ$, flip the cell to black, move forward one step
+    \item If the ant is on a \textbf{black} cell: turn left $90^\circ$, flip the cell to white, move forward one step
+\end{itemize}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item For the first $\sim$10,000 steps, the ant's path appears \textbf{chaotic}, building an increasingly messy pattern
+    \item Then, the ant \textbf{spontaneously} builds a ``highway''---a repeating diagonal structure that extends to infinity
+    \item This emergent highway-building behavior is \textbf{universal}: it occurs for almost all starting configurations
+    \item The trail has $\dim_H \to 2$ in the limit
+    \item Discovered by Chris Langton in 1986 as an example of \textbf{emergent complexity} from simple rules
+\end{itemize}
+
+Langton's ant is shown in Figure~\ref{fig:langtons_ant}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/ca_langtons_ant.png}
+\caption{Langton's ant after approximately 12,000 steps, showing the characteristic diagonal highway.}
+\label{fig:langtons_ant}
+\end{figure}
+
+\begin{remark}[Historical note]
+Langton's ant was invented by Christopher Langton in 1986~\cite{langton1986studying} while he was a graduate student at the University of Michigan. Langton was studying the boundary between order and chaos in artificial life systems, and the ant's behavior---simple rules producing complex, emergent organization---perfectly illustrated his concept of the ``edge of chaos.'' After thousands of seemingly random steps, the ant suddenly constructs a ``highway'' extending infinitely. This emergent behavior has never been fully explained analytically.
+\end{remark}

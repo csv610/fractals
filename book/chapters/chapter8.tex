@@ -1,0 +1,191 @@
+\chapter{Physics-Based Models}
+
+This chapter explores fractals that arise from physical processes: forest fires, chemical reactions, magnetism, flow through porous media, and avalanches. These models produce fractal patterns not by design but as an \emph{emergent property} of the underlying physics.
+
+\section{Forest Fire Model}
+
+\textbf{Definition:} A cellular automaton model of forest fire propagation on a grid with three cell states:
+\begin{itemize}
+    \item \textbf{Empty} (0): no tree; can be regrown
+    \item \textbf{Tree} (1): a healthy tree
+    \item \textbf{Burning} (2): a tree on fire (in some implementations this is treated as Tree + Fire flag)
+\end{itemize}
+
+\textbf{Why this matters:} The forest fire model demonstrates self-organized criticality without parameter tuning --- the system naturally evolves to a critical state where fire sizes follow a power law. It proves that fractals can emerge from dynamics alone, not just from geometric construction.
+
+\textbf{Update rules at each time step:}
+\begin{itemize}
+    \item Burning trees become empty (fire consumes them completely)
+    \item Empty cells may regrow into trees with probability $p_{\text{growth}}$
+    \item Trees catch fire either if a neighbor is burning (fire spreads) or spontaneously with probability $p_{\text{lightning}}$
+\end{itemize}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The system \textbf{self-organizes} to a \textbf{critical state}---a phenomenon called \textbf{self-organized criticality (SOC)}
+    \item At the critical state, the distribution of fire cluster sizes follows a \textbf{power law}: $P(\text{size}) \propto \text{size}^{-\tau}$
+    \item The critical exponents depend on the ratio $p_{\text{growth}}/p_{\text{lightning}}$
+    \item The model explains why real forest fires, earthquakes, and avalanches all have power-law size distributions
+\end{itemize}
+
+The forest fire model at the self-organized critical state is shown in Figure~\ref{fig:forest_fire}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/forest_fire.png}
+\caption{Forest fire model at the self-organized critical state, showing power-law distributed cluster sizes.}
+\label{fig:forest_fire}
+\end{figure}
+
+\begin{remark}[Historical note]
+The forest fire model was introduced in 1992 by Henning Flyvbjerg, Kim Sneppen, and Per Bak~\cite{flyvbjerg1992self} as a prototypical example of self-organized criticality (SOC). The model mimics the spreading of fire through a forest using a simple cellular automaton with three states: empty, tree, and burning. The system naturally evolves to a critical state where fire sizes follow a power-law distribution, reminiscent of the famous 1/f noise ubiquitous in natural systems. Per Bak had introduced the concept of SOC five years earlier with the sandpile model.
+\end{remark}
+
+\section{Gray-Scott Reaction-Diffusion}
+
+Reaction-diffusion systems describe how chemical concentrations evolve when both chemical reactions and diffusion occur. They are responsible for many biological patterns---animal coat patterns, skin pigmentation, and chemical waves.
+
+\textbf{Why this matters:} Gray-Scott is Turing's 1952 mechanism for morphogenesis in action. Two chemicals diffusing and reacting produce spots, stripes, and labyrinth patterns --- the same patterns seen on animal coats and fish skins.
+
+\textbf{System:} Two chemicals $u$ and $v$ interact and diffuse:
+
+\begin{align*}
+    \frac{\partial u}{\partial t} &= D_u \nabla^2 u - uv^2 + F(1 - u) \\
+    \frac{\partial v}{\partial t} &= D_v \nabla^2 v + uv^2 - (F + k)v
+\end{align*}
+
+\textbf{Parameters:} $D_u = 0.16$, $D_v = 0.08$, $F = 0.035$, $k = 0.065$.
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item $u$ is a ``substrate'' that is replenished at rate $F$ and consumed by the reaction $uv^2$
+    \item $v$ is an ``activator'' that catalyzes its own production via $uv^2$ and decays at rate $F + k$
+    \item Diffusion spreads both chemicals, with $v$ diffusing more slowly ($D_v < D_u$)
+\end{itemize}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item Different $(F, k)$ regimes produce diverse patterns: \textbf{spots}, \textbf{stripes}, \textbf{labyrinths}, and \textbf{traveling waves}
+    \item The model exhibits the \textbf{Turing instability}: a homogeneous state (uniform concentrations) becomes unstable due to the difference in diffusion rates, and patterns emerge spontaneously
+    \item The characteristic wavelength is set by the diffusion ratio $\sqrt{D_v/D_u}$
+    \item The simulation uses explicit finite differences with periodic boundary conditions
+\end{itemize}
+
+The Gray-Scott reaction-diffusion patterns are shown in Figure~\ref{fig:gray_scott}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/gray_scott.png}
+\caption{Gray-Scott reaction-diffusion system showing spontaneous pattern formation via Turing instability.}
+\label{fig:gray_scott}
+\end{figure}
+
+\begin{remark}[Historical note]
+The Gray-Scott model was developed by Peter Gray and Stephen Scott~\cite{gray1988chemical} at the University of Leeds in the 1980s to describe the chlorite-iodide-malonic acid (CIMA) chemical reaction. The model coupled two partial differential equations---one for an activator and one for an inhibitor---and produced an astonishing variety of patterns: spots, stripes, spirals, and labyrinthine structures. In 1991, John Pearson published spectacular computer simulations of the model, revealing that simple equations could produce patterns resembling zebra stripes, giraffe spots, and leopon patterns.
+\end{remark}
+
+\section{Ising Model (Metropolis Algorithm)}
+
+The Ising model is the simplest model of ferromagnetism---it explains how microscopic magnetic spins align to produce macroscopic magnetization.
+
+\textbf{Definition:} A lattice of spins $\sigma_i$, each taking values $\pm 1$ (up or down). The energy of a configuration is given by the Hamiltonian:
+
+\[
+\mathcal{H} = -J \sum_{\langle i,j \rangle} \sigma_i \sigma_j
+\]
+
+where the sum runs over all neighboring pairs, and $J > 0$ is the coupling constant (favoring aligned spins).
+
+\textbf{Why this matters:} The Ising model is the standard model of ferromagnetism. At the critical temperature $T_c$, spin clusters become fractal with dimension $D = 91/48$ in 2-D, and the partition function is \#P-complete to compute.
+
+The \textbf{Metropolis algorithm} simulates the equilibrium behavior:
+\begin{enumerate}
+    \item Pick a random spin and propose flipping it ($\sigma_i \to -\sigma_i$)
+    \item Compute the energy change $\Delta E$
+    \item If $\Delta E < 0$ (flip lowers energy), accept the flip
+    \item If $\Delta E > 0$, accept with probability $e^{-\beta \Delta E}$ where $\beta = 1/(k_B T)$
+\end{enumerate}
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The 2D Ising model undergoes a \textbf{second-order phase transition} at temperature $T_c = 2.269J/k_B$ (exact result due to Onsager, 1944)
+    \item Below $T_c$: the system is \textbf{ferromagnetic} (spins spontaneously align, producing net magnetization)
+    \item Above $T_c$: the system is \textbf{paramagnetic} (spins are disordered, zero net magnetization)
+    \item At $T_c$, the \textbf{correlation length} $\xi$ diverges: $\xi \sim |T - T_c|^{-\nu}$, and the spin configuration becomes fractal-like
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Ising model was invented by Ernst Ising in 1920~\cite{ising1925beitrag} as his doctoral dissertation at the University of Hamburg. Originally proposed by Wilhelm Lenz as a model of ferromagnetism, Ising solved the one-dimensional case and found it does not exhibit a phase transition. The two-dimensional case was solved analytically by Lars Onsager in 1944 in one of the most celebrated results in statistical mechanics, showing that the model does undergo a phase transition at finite temperature. The Metropolis algorithm for simulating the model was published in 1953 by Nicholas Metropolis, Arianna Rosenbluth, Marshall Rosenbluth, Augusta Teller, and Edward Teller~\cite{metropolis1953equation}.
+\end{remark}
+
+\section{Percolation}
+
+Percolation models the flow of fluid through a porous medium. Imagine a stone with random pores: does water soak through from top to bottom?
+
+\textbf{Definition:} Each site on a lattice is occupied (porous) with probability $p$ and blocked with probability $1 - p$. Clusters are connected components of occupied sites.
+
+\textbf{Why this matters:} Percolation is the simplest model of a continuous phase transition. At the critical probability $p_c$, the spanning cluster is self-similar and its fractal dimension $D = 91/48$ in 2-D is universal across many systems (forest fires, epidemics, electrical breakdown).
+
+\textbf{Properties:}
+\begin{itemize}
+    \item There is a \textbf{critical probability} $p_c$: for $p > p_c$, a single cluster spans the entire lattice (percolation occurs)
+    \item For the 2D square lattice, $p_c \approx 0.5927$
+    \item Near $p_c$, the cluster size distribution follows a power law: $P(\text{size}) \propto \text{size}^{-187/91}$
+    \item $\dim_H$ of the percolation cluster at $p_c$ is $91/48 \approx 1.896$
+    \item \textbf{Universality:} The critical exponents depend only on the spatial dimension, not on the details of the lattice (square, triangular, hexagonal all give the same exponents in 2D)
+\end{itemize}
+
+\begin{remark}[Historical note]
+Percolation theory was introduced by John Hammersley in 1957 while studying the spread of disease through a population and the flow of fluids through porous media. The central concept of percolation theory is the critical threshold $p_c$: the density at which a connected cluster spans the entire system for the first time. For the standard square lattice, bond percolation has $p_c = 0.5$ (exactly), while site percolation has $p_c \approx 0.5927$ (known only numerically). Percolation is one of the few models in statistical physics with exact solutions in certain cases.
+\end{remark}
+
+\section{Sandpile Model (Abelian Sandpile)}
+
+The sandpile model, proposed by Bak, Tang, and Wiesenfeld in 1987, is the paradigmatic example of \textbf{self-organized criticality} (a system that naturally evolves to a critical state without any parameter tuning).
+
+\textbf{Definition:} Grains of sand are added randomly to a grid. Each cell has a height (number of grains). When a cell's height reaches 4, it \textbf{topples}:
+\begin{itemize}
+    \item The toppling cell loses 4 grains
+    \item Each of the four neighboring cells gains 1 grain
+    \item This may cause neighboring cells to reach height 4 and topple as well, creating an \textbf{avalanche}
+\end{itemize}
+
+\textbf{Why this matters:} The Bak-Tang-Wiesenfeld sandpile is the original model of self-organized criticality. Avalanche sizes follow a power law with no parameter tuning --- the system drives itself to criticality.
+
+\textbf{Properties:}
+\begin{itemize}
+    \item The system evolves to a \textbf{critical state} where the distribution of avalanche sizes follows a \textbf{power law}
+    \item The model is \textbf{Abelian}: the final state after an avalanche is independent of the order in which cells topple. This is a deep and surprising mathematical property.
+    \item The height distribution has fractal structure
+    \item $\dim_H$ of the 2D sandpile's pattern is approximately 2
+    \item The model has connections to the $q \to 0$ limit of the Potts model in statistical mechanics
+\end{itemize}
+
+\begin{remark}[Historical note]
+The Abelian sandpile model was introduced in 1987 by Per Bak, Chao Tang, and Kurt Wiesenfeld~\cite{bak1987self} as the prototypical example of self-organized criticality (SOC). The model shows how a simple system of adding grains of sand to a pile naturally evolves to a critical state where avalanches of all sizes occur, following a power-law distribution. The model is ``Abelian'' because the order in which unstable sites topple does not affect the final stable configuration, a deep mathematical property that connects the sandpile to the theory of chip-firing games and the sandpile group.
+\end{remark}
+
+The Ising model spin configuration is shown in Figure~\ref{fig:ising}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/ising.png}
+\caption{Ising model spin configuration below the critical temperature, showing spontaneous magnetization.}
+\label{fig:ising}
+\end{figure}
+The percolation cluster at the critical probability is shown in Figure~\ref{fig:percolation}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/percolation.png}
+\caption{Percolation cluster at the critical probability $p_c \approx 0.5927$, showing the fractal structure.}
+\label{fig:percolation}
+\end{figure}
+The sandpile model configuration at the critical state is shown in Figure~\ref{fig:sandpile}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../images/sandpile.png}
+\caption{Sandpile model configuration at the self-organized critical state, with power-law avalanche sizes.}
+\label{fig:sandpile}
+\end{figure}
