@@ -67,11 +67,11 @@ The Koch tetrahedron is a 3D generalization of the Koch curve (Chapter~3).
 
 \textbf{Why this matters:} A 3-D extension of the Koch construction where the face area is fractal while the volume converges.
 
-\textbf{Construction:} Start with a regular tetrahedron (a 4-sided pyramid with equilateral triangles as faces). On each face, subdivide the triangular face into 4 smaller triangles and erect a smaller tetrahedron on the central triangle. Each iteration multiplies the number of faces by 8.
+\textbf{Construction:} Start with a regular tetrahedron (a 4-sided pyramid with equilateral triangles as faces). On each face, subdivide the triangular face into 4 smaller triangles and erect a smaller tetrahedron on the central triangle. Each iteration multiplies the number of faces by 4.
 
 \textbf{Properties:}
 \begin{itemize}
-    \item $\dim_H = \log 8 / \log 2 = 3$: in the limit, the surface fills 3D space
+    \item $\dim_H = \log 4 / \log 2 = 2$: in the limit the surface is a fractal surface of dimension $2$ embedded in 3D space
     \item The surface area becomes infinite
     \item The tetrahedron is the 3D analogue of the Koch snowflake
 \end{itemize}
@@ -81,7 +81,7 @@ The Koch tetrahedron is shown in Figure~\ref{fig:koch_tetrahedron}.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{../images/koch_tetrahedron.png}
-\caption{The Koch tetrahedron, a 3D generalization of the Koch curve with Hausdorff dimension 3.}
+\caption{The Koch tetrahedron, a 3D generalization of the Koch curve with Hausdorff dimension 2.}
 \label{fig:koch_tetrahedron}
 \end{figure}
 
@@ -113,7 +113,7 @@ The Sierpi\'nski pyramid is shown in Figure~\ref{fig:sierpinski_pyramid}.
 \end{figure}
 
 \begin{remark}[Historical note]
-The Sierpi\'{n}ski pyramid is the 3D analogue of the Sierpi\'{n}ski triangle~\cite{sierpinski1915courbe}, constructed by repeatedly removing the central octahedron from a tetrahedron. It predates the Sierpi\'{n}ski tetrahedron in some formulations and has Hausdorff dimension 2 (same as the Koch tetrahedron). The pyramid structure appears naturally in the study of iterated function systems in 3D.
+The Sierpi\'{n}ski pyramid is the 3D analogue of the Sierpi\'{n}ski triangle~\cite{sierpinski1915courbe}. Constructed by retaining $5$ sub-pyramids scaled by $1/2$, it has Hausdorff dimension $\log 5 / \log 2 \approx 2.3219$, higher than the tetrahedral (Tetrix) form which has dimension $2$. The structure appears naturally in the study of iterated function systems in 3D.
 \end{remark}
 
 \section{Sierpi\'nski Tetrahedron (Tetrix)}
