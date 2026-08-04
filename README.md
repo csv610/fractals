@@ -1,95 +1,212 @@
+<div align="center">
+
 # AIFractals
 
-A comprehensive, well-typed Python library of fractal algorithms — 103 implementations across 11 categories. Built for exploration, education, and reference.
+**A comprehensive Python library of 103 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
-## Installation
+*Built for exploration, education, and reference.*
+
+[![CI](https://img.shields.io/github/actions/workflow/status/csv610/AIFractals/ci.yml?branch=main&label=CI)](https://github.com/csv610/AIFractals/actions)
+[![Python](https://img.shields.io/pypi/pyversions/aifractals)](https://pypi.org/project/aifractals/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+</div>
+
+---
+
+## Overview
+
+AIFractals is a well-typed, fully documented Python package that implements over 100 fractal algorithms spanning escape-time fractals, strange attractors, L-systems, iterated function systems, cellular automata, stochastic methods, physics-based simulations, number-theoretic constructions, geometric tilings, 3D fractals, and classical function-based curves.
+
+The project ships with:
+
+- **An installable Python package** (`src/aifractals/`) with a clean public API
+- **A command-line interface** for rendering fractals without writing code
+- **Analysis utilities** for fractal dimension estimation and Lyapunov exponents
+- **A LaTeX textbook** (`book/`) covering the mathematical foundations of all 11 categories
+- **A fractal encyclopedia** (`FRACTALS.md`) with history, applications, and facts for every implementation
+
+---
+
+## Quick Start
+
+### Installation
 
 ```bash
+git clone https://github.com/csv610/AIFractals.git
+cd AIFractals
 pip install -e ".[dev]"
 ```
 
-## Usage
+Requires **Python >= 3.12** and depends on NumPy and Matplotlib.
 
-### As a library
+### Generate a fractal in three lines
 
 ```python
-import numpy as np
-from aifractals.fractals import escape_time, attractors
+from aifractals.fractals import escape_time
 
-# Compute the Mandelbrot set
 img = escape_time.mandelbrot(h=1000, w=1500, max_iter=256)
-
-# Generate the Lorenz attractor
-xs, ys, zs = attractors.lorenz(sigma=10, rho=28, beta=8/3, dt=0.01, n_steps=10000)
 ```
 
-### CLI
+### Render from the command line
 
 ```bash
-# List available fractals
-python -m aifractals
-
-# Render all fractals
-python -m aifractals all
-
-# Render a single category
-python -m aifractals escape_time
-
-# Render a specific fractal
-python -m aifractals mandelbrot
+python -m aifractals                # list all fractals
+python -m aifractals mandelbrot     # render a specific fractal
+python -m aifractals escape_time    # render an entire category
+python -m aifractals all            # render every fractal
 ```
 
-### Original standalone scripts
-
-The original standalone scripts remain in `fractals/` and work as before:
-
-```bash
-python fractals/escape_time/mandelbrot.py
-python run.py all
-```
+---
 
 ## Fractal Categories
 
-| Category | Count | Description |
-|---|---|---|
-| `escape_time` | 16 | Mandelbrot, Julia, Burning Ship, Newton, etc. |
-| `attractors` | 17 | Lorenz, Rossler, Henon, de Jong, Flame, etc. |
-| `lsystems` | 14 | Dragon, Koch, Hilbert, Gosper, etc. |
-| `ifs` | 11 | Barnsley Fern, Sierpinski, Apollonian, etc. |
-| `number_theory` | 13 | Cantor, Ulam Spiral, Ford Circles, etc. |
-| `cellular_automata` | 5 | Game of Life, Langton's Ant, Rule 30, etc. |
-| `stochastic` | 5 | Plasma, DLA, Fractional Brownian Motion, etc. |
-| `physics` | 5 | Sandpile, Gray-Scott, Ising Model, etc. |
-| `tilings_geometric` | 7 | Penrose, Sierpinski Carpet, Hexaflake, etc. |
-| `3d` | 6 | Menger Sponge, Koch Tetrahedron, etc. |
-| `classic` | 4 | Weierstrass, Blancmange, Logistic Map, etc. |
+| Category | Module | Count | Notable Examples |
+|---|---|---|---|
+| Escape Time | `escape_time` | 15 | Mandelbrot, Julia, Burning Ship, Newton, Buddhabrot |
+| Attractors | `attractors` | 29 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
+| L-Systems | `lsystems` | 15 | Dragon Curve, Koch Snowflake, Hilbert, Peano |
+| IFS | `ifs` | 11 | Barnsley Fern, Sierpinski Triangle, Apollonian Gasket |
+| Number Theory | `number_theory` | 14 | Cantor Set, Ulam Spiral, Ford Circles, Stern-Brocot |
+| Cellular Automata | `cellular_automata` | 6 | Game of Life, Langton's Ant, Rule 30 |
+| Stochastic | `stochastic` | 5 | DLA, Fractional Brownian Motion, Plasma |
+| Physics | `physics` | 5 | Sandpile, Gray-Scott, Ising Model |
+| Tilings & Geometric | `tilings_geometric` | 8 | Penrose, Sierpinski Carpet, Hexaflake |
+| 3D | `threed` | 6 | Menger Sponge, Koch Tetrahedron, Sierpinski Pyramid |
+| Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
+
+**Total: 103 implementations**
+
+---
+
+## Library API
+
+```python
+from aifractals.fractals import escape_time, attractors, lsystems, ifs
+from aifractals.utils import analysis, colormaps
+
+# Escape-time fractals return 2D NumPy arrays
+img = escape_time.julia(c=-0.7 + 0.27015j, h=800, w=800, max_iter=256)
+
+# Attractors return (x, y, z) coordinate arrays
+xs, ys, zs = attractors.rossler(a=0.2, b=0.2, c=5.7, n_steps=50000)
+
+# L-systems and IFS return coordinate sequences
+coords = lsystems.koch_snowflake(order=5)
+coords = ifs.barnsley_fern(n_points=100000)
+
+# Analysis utilities
+dim = analysis.box_counting_dimension(points)
+lyap = analysis.lyapunov_exponent(time_series)
+```
+
+### Utilities
+
+| Module | Description |
+|---|---|
+| `utils.render` | 8 plotting helpers: escape-time, curve, 3D scatter, grid, voxels, and more |
+| `utils.colormaps` | Piecewise-linear, logarithmic, cyclic, and histogram-equalized color maps |
+| `utils.analysis` | Box-counting dimension, correlation dimension, Lyapunov exponent estimation |
+
+---
+
+## High-Quality Rendering
+
+For publication-quality output:
+
+```bash
+python render_hq.py
+```
+
+Produces 18 high-resolution images at **300 DPI** (up to 6000 x 4000 px) in the `images/hq/` directory.
+
+---
 
 ## Testing
 
 ```bash
-pytest                          # all tests
-pytest -m "not slow"            # fast tests only
-pytest tests/test_fractals.py   # single file
+pytest                            # run all tests
+pytest -m "not slow"              # skip slow tests
+pytest tests/test_fractals.py     # single file
+pytest --cov=aifractals           # with coverage
 ```
+
+The test suite covers all 11 modules with 65+ tests validating outputs, shapes, and edge cases.
+
+---
 
 ## Project Structure
 
 ```
-src/aifractals/                 # Installable package
-├── fractals/                   # Fractal implementations
-│   ├── escape_time.py
-│   ├── attractors.py
-│   └── ...
-├── utils/
-│   └── render.py               # Shared rendering helpers
-├── cli.py                      # Command-line interface
-└── __main__.py                 # python -m entry point
-fractals/                       # Original standalone scripts
-images/                         # Generated output
-tests/                          # Test suite
-FRACTALS.md                     # Fractal encyclopedia
+AIFractals/
+├── src/aifractals/                # Installable package (src layout)
+│   ├── fractals/                  # 11 implementation modules
+│   │   ├── escape_time.py         #   15 escape-time fractals
+│   │   ├── attractors.py          #   29 chaotic attractors and maps
+│   │   ├── lsystems.py            #   15 L-system curves
+│   │   ├── ifs.py                 #   11 iterated function systems
+│   │   ├── number_theory.py       #   14 number-theoretic fractals
+│   │   ├── cellular_automata.py   #    6 cellular automata
+│   │   ├── stochastic.py          #    5 stochastic fractals
+│   │   ├── physics.py             #    5 physics-based models
+│   │   ├── tilings_geometric.py   #    8 tilings and geometric fractals
+│   │   ├── threed.py              #    6 three-dimensional fractals
+│   │   └── classic.py             #    5 classical function-based curves
+│   ├── utils/
+│   │   ├── render.py              # Shared plotting functions
+│   │   ├── colormaps.py           # Color mapping utilities
+│   │   └── analysis.py            # Fractal dimension and Lyapunov tools
+│   ├── cli.py                     # Command-line interface
+│   └── __main__.py                # python -m entry point
+├── fractals/                      # Original standalone scripts (116 files)
+├── book/                          # LaTeX textbook (13 chapters + appendices)
+├── tests/                         # Test suite
+├── FRACTALS.md                    # Encyclopedia of every implementation
+├── FractalBook.md                 # Full book content in Markdown
+├── render_hq.py                   # High-quality image renderer
+├── run.py                         # Legacy standalone script runner
+└── pyproject.toml                 # Build config and tool settings
 ```
+
+---
+
+## The Textbook
+
+The `book/` directory contains a complete graduate-level LaTeX textbook:
+
+> *Fractals: From Mathematical Foundations to Computational Practice*
+
+**13 chapters** covering Hausdorff dimension, complex dynamics, L-systems formal language theory, iterated function systems, strange attractors, cellular automata, stochastic fractals, physics-based models, number theory, tilings, 3D constructions, classical functions, and numerical methods. Includes a glossary of 48 terms and a bibliography of 50+ authoritative references (Mandelbrot, Falconer, Barnsley, Milnor, and others).
+
+```bash
+cd book
+pdflatex aifractals && bibtex aifractals && pdflatex aifractals && pdflatex aifractals
+```
+
+The compiled PDF is available at `book/aifractals.pdf`.
+
+---
+
+## Continuous Integration
+
+CI runs on every push and pull request to `main`:
+
+- **Linting** with Ruff (line length 120, comprehensive rule set)
+- **Testing** with pytest across Python 3.12, 3.13, and 3.14
+
+---
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+ruff check src/          # lint
+ruff format src/         # format
+pytest                   # test
+```
+
+---
 
 ## License
 
-MIT
+[MIT](LICENSE)
