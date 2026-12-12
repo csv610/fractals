@@ -2,11 +2,11 @@
 
 # AIFractals
 
-**A comprehensive Python library of 103 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
+**A comprehensive Python library of 119 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
 *Built for exploration, education, and reference.*
 
-[![CI](https://img.shields.io/github/actions/workflow/status/csv610/AIFractals/ci.yml?branch=main&label=CI)](https://github.com/csv610/AIFractals/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/csv610/fractal_book/ci.yml?branch=main&label=CI)](https://github.com/csv610/fractal_book/actions)
 [![Python](https://img.shields.io/pypi/pyversions/aifractals)](https://pypi.org/project/aifractals/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -33,8 +33,8 @@ The project ships with:
 ### Installation
 
 ```bash
-git clone https://github.com/csv610/AIFractals.git
-cd AIFractals
+git clone https://github.com/csv610/fractal_book.git
+cd fractal_book
 pip install -e ".[dev]"
 ```
 
@@ -64,7 +64,7 @@ python -m aifractals all            # render every fractal
 | Category | Module | Count | Notable Examples |
 |---|---|---|---|
 | Escape Time | `escape_time` | 15 | Mandelbrot, Julia, Burning Ship, Newton, Buddhabrot |
-| Attractors | `attractors` | 29 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
+| Attractors | `attractors` | 30 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
 | L-Systems | `lsystems` | 15 | Dragon Curve, Koch Snowflake, Hilbert, Peano |
 | IFS | `ifs` | 11 | Barnsley Fern, Sierpinski Triangle, Apollonian Gasket |
 | Number Theory | `number_theory` | 14 | Cantor Set, Ulam Spiral, Ford Circles, Stern-Brocot |
@@ -75,7 +75,7 @@ python -m aifractals all            # render every fractal
 | 3D | `threed` | 6 | Menger Sponge, Koch Tetrahedron, Sierpinski Pyramid |
 | Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
 
-**Total: 103 implementations**
+**Total: 119 implementations**
 
 ---
 
@@ -84,6 +84,7 @@ python -m aifractals all            # render every fractal
 ```python
 from aifractals.fractals import escape_time, attractors, lsystems, ifs
 from aifractals.utils import analysis, colormaps
+import numpy as np
 
 # Escape-time fractals return 2D NumPy arrays
 img = escape_time.julia(c=-0.7 + 0.27015j, h=800, w=800, max_iter=256)
@@ -96,7 +97,9 @@ coords = lsystems.koch_snowflake(order=5)
 coords = ifs.barnsley_fern(n_points=100000)
 
 # Analysis utilities
-dim = analysis.box_counting_dimension(points)
+points = np.random.default_rng(0).random((1000, 2))
+epsilons, counts, dim = analysis.box_counting(points)
+time_series = np.sin(np.linspace(0, 100, 1000))
 lyap = analysis.lyapunov_exponent(time_series)
 ```
 
@@ -131,7 +134,7 @@ pytest tests/test_fractals.py     # single file
 pytest --cov=aifractals           # with coverage
 ```
 
-The test suite covers all 11 modules with 65+ tests validating outputs, shapes, and edge cases.
+The test suite contains 78 test functions covering outputs, shapes, and edge cases across the fractal modules.
 
 ---
 
@@ -183,7 +186,7 @@ cd book
 pdflatex aifractals && bibtex aifractals && pdflatex aifractals && pdflatex aifractals
 ```
 
-The compiled PDF is available at `book/aifractals.pdf`.
+The compiled PDF is written to `book/aifractals.pdf` by the commands above. It is a generated build artifact and is not included in the repository.
 
 ---
 
