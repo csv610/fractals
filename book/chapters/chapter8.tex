@@ -11,7 +11,7 @@ This chapter explores fractals that arise from physical processes: forest fires,
     \item \textbf{Burning} (2): a tree on fire (in some implementations this is treated as Tree + Fire flag)
 \end{itemize}
 
-\textbf{Why this matters:} The forest fire model demonstrates self-organized criticality without parameter tuning --- the system naturally evolves to a critical state where fire sizes follow a power law. It proves that fractals can emerge from dynamics alone, not just from geometric construction.
+\textbf{Why this matters:} Forest-fire automata illustrate how local growth, ignition, and spreading can produce broad fire-size distributions. Whether a particular forest-fire model reaches self-organized criticality depends on its driving limit, time-scale separation, boundary conditions, and finite-size behavior; a power-law-looking plot is not by itself proof of SOC.
 
 \textbf{Update rules at each time step:}
 \begin{itemize}
@@ -22,10 +22,10 @@ This chapter explores fractals that arise from physical processes: forest fires,
 
 \textbf{Properties:}
 \begin{itemize}
-    \item The system \textbf{self-organizes} to a \textbf{critical state}---a phenomenon called \textbf{self-organized criticality (SOC)}
+    \item In specified slow-growth/fast-fire limits, some versions approach a critical or scale-free regime; the result is model-dependent
     \item At the critical state, the distribution of fire cluster sizes follows a \textbf{power law}: $P(\text{size}) \propto \text{size}^{-\tau}$
     \item The critical exponents depend on the ratio $p_{\text{growth}}/p_{\text{lightning}}$
-    \item The model explains why real forest fires, earthquakes, and avalanches all have power-law size distributions
+    \item The model is a simplified comparison model, not an explanation that real fires, earthquakes, and avalanches share one mechanism
 \end{itemize}
 
 The forest fire model at the self-organized critical state is shown in Figure~\ref{fig:forest_fire}.
@@ -45,7 +45,7 @@ The forest fire model was introduced in 1992 by Henning Flyvbjerg, Kim Sneppen, 
 
 Reaction-diffusion systems describe how chemical concentrations evolve when both chemical reactions and diffusion occur. They are responsible for many biological patterns---animal coat patterns, skin pigmentation, and chemical waves.
 
-\textbf{Why this matters:} Gray-Scott is Turing's 1952 mechanism for morphogenesis in action. Two chemicals diffusing and reacting produce spots, stripes, and labyrinth patterns --- the same patterns seen on animal coats and fish skins.
+\textbf{Why this matters:} Gray--Scott is a reaction--diffusion model in which nonlinear reaction and unequal diffusion can destabilize homogeneous states and produce spots, stripes, and labyrinths. It is related to the broader reaction--diffusion idea proposed by Turing, but it is not identical to Turing's original chemical model or a direct proof of animal-pattern formation.
 
 \textbf{System:} Two chemicals $u$ and $v$ interact and diffuse:
 
@@ -67,7 +67,7 @@ Reaction-diffusion systems describe how chemical concentrations evolve when both
 \begin{itemize}
     \item Different $(F, k)$ regimes produce diverse patterns: \textbf{spots}, \textbf{stripes}, \textbf{labyrinths}, and \textbf{traveling waves}
     \item The model exhibits the \textbf{Turing instability}: a homogeneous state (uniform concentrations) becomes unstable due to the difference in diffusion rates, and patterns emerge spontaneously
-    \item The characteristic wavelength is set by the diffusion ratio $\sqrt{D_v/D_u}$
+    \item The characteristic wavelength depends on the linear stability spectrum and therefore on diffusion, feed, kill, and reaction parameters; it is not determined by the diffusion ratio alone
     \item The simulation uses explicit finite differences with periodic boundary conditions
 \end{itemize}
 
@@ -96,7 +96,7 @@ The Ising model is the simplest model of ferromagnetism---it explains how micros
 
 where the sum runs over all neighboring pairs, and $J > 0$ is the coupling constant (favoring aligned spins).
 
-\textbf{Why this matters:} The Ising model is the standard model of ferromagnetism. At the critical temperature $T_c$, spin clusters become fractal with dimension $D = 91/48$ in 2-D, and the partition function is \#P-complete to compute.
+\textbf{Why this matters:} The Ising model is a standard model of ferromagnetism. At its critical temperature, several cluster and interface objects have nontrivial scaling dimensions; the value depends on whether one studies geometric spin clusters, Fortuin--Kasteleyn clusters, hulls, or external perimeters. Complexity-theoretic statements about the partition function are optional advanced material, not needed to understand the Metropolis algorithm.
 
 The \textbf{Metropolis algorithm} simulates the equilibrium behavior:
 \begin{enumerate}
@@ -124,15 +124,15 @@ Percolation models the flow of fluid through a porous medium. Imagine a stone wi
 
 \textbf{Definition:} Each site on a lattice is occupied (porous) with probability $p$ and blocked with probability $1 - p$. Clusters are connected components of occupied sites.
 
-\textbf{Why this matters:} Percolation is the simplest model of a continuous phase transition. At the critical probability $p_c$, the spanning cluster is self-similar and its fractal dimension $D = 91/48$ in 2-D is universal across many systems (forest fires, epidemics, electrical breakdown).
+\textbf{Why this matters:} Percolation is a simple model of a continuous phase transition. At criticality, the incipient infinite cluster and related objects display scale-dependent geometry. In two-dimensional independent percolation, the incipient-cluster dimension is $91/48$; this does not mean every finite spanning cluster or every physical system has that dimension.
 
 \textbf{Properties:}
 \begin{itemize}
     \item There is a \textbf{critical probability} $p_c$: for $p > p_c$, a single cluster spans the entire lattice (percolation occurs)
     \item For the 2D square lattice, $p_c \approx 0.5927$
     \item Near $p_c$, the cluster size distribution follows a power law: $P(\text{size}) \propto \text{size}^{-187/91}$
-    \item $\dim_H$ of the percolation cluster at $p_c$ is $91/48 \approx 1.896$
-    \item \textbf{Universality:} The critical exponents depend only on the spatial dimension, not on the details of the lattice (square, triangular, hexagonal all give the same exponents in 2D)
+    \item For two-dimensional independent percolation, the incipient infinite cluster has dimension $91/48 \approx 1.896$; finite clusters and other cluster observables have different dimensions
+    \item \textbf{Universality:} Within the same percolation universality class, critical exponents can be independent of lattice details; the threshold and finite-size geometry still depend on the model
 \end{itemize}
 
 \begin{remark}[Historical note]
@@ -154,10 +154,9 @@ The sandpile model, proposed by Bak, Tang, and Wiesenfeld in 1987, is the paradi
 
 \textbf{Properties:}
 \begin{itemize}
-    \item The system evolves to a \textbf{critical state} where the distribution of avalanche sizes follows a \textbf{power law}
+    \item With an open boundary or sink providing dissipation, the driven system approaches a stationary regime with broad avalanche statistics; the exponent and finite-size scaling must be measured
     \item The model is \textbf{Abelian}: the final state after an avalanche is independent of the order in which cells topple. This is a deep and surprising mathematical property.
-    \item The height distribution has fractal structure
-    \item $\dim_H$ of the 2D sandpile's pattern is approximately 2
+    \item A dimension claim must identify the object being measured: avalanche clusters, waves, level sets, or a rendered height image
     \item The model has connections to the $q \to 0$ limit of the Potts model in statistical mechanics
 \end{itemize}
 
@@ -186,6 +185,6 @@ The sandpile model configuration at the critical state is shown in Figure~\ref{f
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.7\textwidth]{../images/sandpile.png}
-\caption{Sandpile model configuration at the self-organized critical state, with power-law avalanche sizes.}
+\caption{Sandpile model configuration in a driven dissipative regime; avalanche statistics require finite-size and boundary analysis.}
 \label{fig:sandpile}
 \end{figure}

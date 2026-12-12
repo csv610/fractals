@@ -6,7 +6,7 @@ This chapter explores fractals defined by recursive geometric constructions---pa
 
 The Sierpi\'nski carpet is the 2D analogue of the Cantor set (see Chapter~9).
 
-\textbf{Why this matters:} The Sierpinski carpet is a 2-D Cantor set with dimension $\approx$1.893. It is universal: every 1-D planar curve is homeomorphic to a subset of the carpet.
+\textbf{Why this matters:} The Sierpi\'nski carpet is a planar analogue of the Cantor construction with dimension $\approx1.893$. It has a universal embedding property for a specified class of one-dimensional compact spaces; this does not make it a plane-filling curve.
 
 \textbf{Construction:} Start with a unit square. Divide it into a $3 \times 3$ grid and remove the central sub-square. Repeat on each of the remaining 8 squares:
 
@@ -20,13 +20,13 @@ where $v_i$ are the coordinates of the sub-squares that remain.
 \begin{itemize}
     \item $\dim_H = \log 8 / \log 3 \approx 1.8928$
     \item The carpet has \textbf{Lebesgue measure zero} (its area is 0)
-    \item \textbf{Universality:} Any 1-dimensional set in $\R^2$ can be homeomorphically embedded in the Sierpi\'nski carpet (Whyburn, 1958). This makes it a ``universal plane-filling curve.''
+    \item \textbf{Universality:} State the exact compactness, planarity, and topological-dimension hypotheses for the universal embedding theorem; embedding is not the same as filling the plane
     \item The carpet is \textbf{connected} and \textbf{locally connected}
     \item Generalizes to 3D as the \textbf{Menger sponge} (Chapter~11)
 \end{itemize}
 
 \begin{remark}[Historical note]
-Sierpi\'{n}ski carpet was introduced by Wac{\l}aw Sierpi\'{n}ski in 1915~\cite{sierpinski1915courbe} as a two-dimensional analogue of the Cantor set. Unlike the Sierpi\'{n}ski triangle (also 1915), the carpet removes a central square rather than a central triangle, and its Hausdorff dimension is $\log 8 / \log 3 \approx 1.8928$. The carpet is a universal plane curve: any compact metric space of topological dimension 1 can be embedded as a subset of the Sierpi\'{n}ski carpet, a theorem proved by R. D. Anderson in 1958.
+Sierpi\'{n}ski carpet was introduced by Wac{\l}aw Sierpi\'{n}ski in 1915~\cite{sierpinski1915courbe} as a two-dimensional analogue of the Cantor set. Unlike the Sierpi\'{n}ski triangle (also 1915), the carpet removes a central square rather than a central triangle, and its Hausdorff dimension is $\log 8 / \log 3 \approx 1.8928$. It has a universal embedding property for an appropriately specified class of compact one-dimensional planar spaces; state the exact theorem and hypotheses rather than calling it a plane-filling curve.
 \end{remark}
 
 The Sierpi\'nski carpet is shown in Figure~\ref{fig:sierpinski_carpet}.
@@ -73,7 +73,7 @@ The hexaflake is a self-similar fractal based on a hexagonal lattice, first syst
 \textbf{Properties:}
 \begin{itemize}
     \item $\dim_H = \log 5 / \log 3 \approx 1.465$
-    \item The fractal is a 2D analogue of the \textbf{Cantor dust} (the Cartesian product of two Cantor sets)
+    \item The plus-shaped construction is connected and self-similar; it is not the Cartesian-product Cantor dust
     \item It is connected but has zero area
     \item The box-counting dimension equals the Hausdorff dimension
 \end{itemize}
@@ -93,13 +93,13 @@ The Vicsek fractal was introduced by the Hungarian physicist Tam\'{a}s Vicsek in
 
 \section{H-Fractal (H-Tree)}
 
-\textbf{Why this matters:} The H-fractal has Hausdorff dimension 2 (space-filling) and is used in microwave antenna design — each branch acts as a dipole, creating a multi-band antenna.
+\textbf{Why this matters:} The standard H-tree has similarity dimension 2 and is a useful example of a branching set whose dimension can reach the ambient planar dimension. Dimension 2 does not mean that the branches fill area. H-shaped fractal geometries have also been studied in antenna design, but an application claim needs its own engineering assumptions.
 
-\textbf{Construction:} Draw the letter ``H'' (two vertical lines connected by a horizontal bar). At the four endpoints of the H, draw a smaller H scaled by $1/\sqrt{2}$. Repeat recursively.
+\textbf{Construction:} Draw the letter ``H'' (two vertical lines connected by a horizontal bar). At the four endpoints of the H, draw smaller H's using the chosen branch scale (the standard H-tree uses a scale consistent with its endpoint geometry, commonly $1/2$). Repeat recursively and state the overlap convention.
 
 \textbf{Properties:}
 \begin{itemize}
-    \item $\dim_H = 2$: the H-fractal is space-filling in the limit
+    \item The standard H-tree has similarity dimension 2, but dimension 2 does not mean that the tree is a space-filling surjection or has interior
     \item The bounding shape approaches a filled square
     \item The H-fractal is a self-similar tree---every subtree is a scaled copy of the whole
 \end{itemize}
@@ -109,26 +109,26 @@ The H-fractal is shown in Figure~\ref{fig:h_fractal}.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{../images/h_fractal.png}
-\caption{The H-fractal (H-tree), a space-filling tree structure with branching at right angles.}
+\caption{The H-fractal (H-tree), a recursively branching structure with right-angle symmetry.}
 \label{fig:h_fractal}
 \end{figure}
 
 \begin{remark}[Historical note]
-The H-fractal derives its name from the letter H: a vertical line with two horizontal branches, each of which sprouts smaller H's at their ends. It was popularized in the 1980s as a textbook example of a self-similar fractal with dimension 2 (the branches fill area in the limit). The H-tree appears in the design of microwave antennas---each branch acts as a dipole, and the fractal structure creates a multi-band antenna that operates at multiple frequencies simultaneously.
+The H-fractal derives its name from the letter H: a vertical line with two horizontal branches, each of which sprouts smaller H's at their ends. It is a textbook example of a self-similar branching set with dimension 2. Antenna applications are possible for related H-shaped geometries, but the electromagnetic behavior depends on scale, material, feed, and boundary conditions.
 \end{remark}
 
 \section{T-Square}
 
-\textbf{Why this matters:} The interior of the T-square has dimension 2, but its boundary is a fractal with $\dim_H \approx 1.5$. This shows that interior and boundary dimensions are independent.
+\textbf{Why this matters:} T-square constructions illustrate how recursive placement and overlap can affect area and boundary geometry. The dimension of the limiting set and of its boundary must be computed for one precise T-square definition.
 
-\textbf{Construction:} Start with a centered square. At each of the four corners, add a new square scaled by $1/2$. Repeat recursively on each new square.
+\textbf{Construction:} Start with a square and add smaller squares at its corners according to the T-square rule. The exact placement and overlap must be specified; this is not the same as retaining all four quadrants of a square.
 
 \textbf{Properties:}
 \begin{itemize}
-    \item $\dim_H = \log 4 / \log 2 = 2$ (space-filling)
-    \item The limiting shape is a filled square (the entire bounding box)
-    \item The \emph{boundary} of the union of all squares is a fractal with $\dim_H \approx 1.5$
-    \item The T-square is generated by the IFS:
+    \item The dimension of the limiting set follows from the actual placement and overlap rules
+    \item The limiting set and its area depend on the precise placement rule; do not identify it with the filled square without a proof
+    \item The boundary dimension is a separate quantity and should be stated only with a definition and derivation
+    \item The following four-map IFS is the ordinary four-quadrant decomposition of a square, not a definition of the T-square:
     \[
     \begin{aligned}
     f_1(x) &= (x/2, y/2), &
@@ -144,12 +144,12 @@ The T-square fractal is shown in Figure~\ref{fig:t_square}.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{../images/t_square.png}
-\caption{The T-square fractal, a space-filling construction where squares are added at the corners of squares recursively.}
+\caption{The T-square fractal, a recursively placed square construction.}
 \label{fig:t_square}
 \end{figure}
 
 \begin{remark}[Historical note]
-The T-square fractal is formed by recursively adding squares at each corner of a larger square, creating a filled cross-like pattern. Despite its Sierpi\'{n}ski-like construction, the T-square has Hausdorff dimension 2: the removed central regions shrink so rapidly that the limit set has positive area. The fractal derives its name from the drafting tool (the T-square) used by architects and engineers.
+The T-square name is used for several related recursive square constructions. The source must specify the placement rule before making claims about area, interior, or boundary dimension. A finite drawing that looks cross-like is not enough to determine the limiting set.
 \end{remark}
 
 \section{Penrose Tiling}
@@ -192,7 +192,7 @@ All the tilings above live in Euclidean geometry. \textbf{Hyperbolic tilings} li
 
 \textbf{Why this matters:} Unlike Euclidean geometry's five regular tilings, the hyperbolic plane admits infinitely many. The Poincaré disk model visualizes infinite area within a finite circle.
 
-\textbf{Construction:} The $\{p, q\}$ tiling has $p$ regular $q$-gons meeting at each vertex. In Euclidean geometry, this requires $(p-2)(q-2) = 4$ (only five solutions: the Platonic solids and their planar analogues). In hyperbolic geometry:
+\textbf{Construction:} The $\{p, q\}$ tiling has regular $p$-gons with $q$ meeting at each vertex. In the Euclidean plane, regular tilings satisfy $1/p+1/q=1/2$, giving three possibilities. In hyperbolic geometry:
 
 \[
 \frac{1}{p} + \frac{1}{q} < \frac{1}{2}

@@ -27,7 +27,7 @@ s_i^{t+1} = f(s_{i-1}^t, s_i^t, s_{i+1}^t)
 
 Since there are $2^3 = 8$ possible neighborhood patterns, and each can map to either state 0 or 1, there are $2^8 = 256$ possible rules. These are numbered by the \textbf{Wolfram code}: write the binary output bits (in order of neighborhood $111, 110, \ldots, 000$) and interpret them as a binary number.
 
-\textbf{Why this matters:} Rule 110 is Turing-complete, proving that computation can emerge from simple local rules with no central control. Rule 30 is used as a pseudo-random number generator in Mathematica. Wolfram's four classes provide the first universal classification of all possible cellular automaton behavior.
+\textbf{Why this matters:} Rule 110 is Turing-complete, showing that computation can emerge from simple local rules with no central control. Rule 30 has been used as a pseudorandom-looking generator, but visual irregularity is not a proof of statistical randomness. Wolfram's four classes are a useful heuristic classification, not a universal theorem.
 
 \textbf{Implemented rules:}
 
@@ -82,7 +82,7 @@ Stephen Wolfram published his systematic study of elementary cellular automata (
 
 Langton's ant is a 2D cellular automaton with a single ``ant'' traversing a grid of black and white cells.
 
-\textbf{Why this matters:} A single deterministic agent on an infinite grid produces emergent fractal highways after ~10,000 steps. Langton's lambda parameter predicts the transition to chaotic behavior, providing a measurable phase transition for emergent complexity.
+\textbf{Why this matters:} A single deterministic agent on a blank infinite grid eventually produces a striking repeating highway after a long apparently irregular transient. This is an example of emergent behavior; it is not a general phase-transition theorem, and Langton's lambda parameter belongs to a broader family of cellular automata rather than to the standard ant itself.
 
 \textbf{Rules:}
 \begin{itemize}
@@ -94,8 +94,8 @@ Langton's ant is a 2D cellular automaton with a single ``ant'' traversing a grid
 \begin{itemize}
     \item For the first $\sim$10,000 steps, the ant's path appears \textbf{chaotic}, building an increasingly messy pattern
     \item Then, the ant \textbf{spontaneously} builds a ``highway''---a repeating diagonal structure that extends to infinity
-    \item This emergent highway-building behavior is \textbf{universal}: it occurs for almost all starting configurations
-    \item The trail has $\dim_H \to 2$ in the limit
+    \item The highway statement concerns the standard blank-grid initial condition; behavior from arbitrary initial configurations is a separate question
+    \item A finite lattice trail is a finite combinatorial object, so a Hausdorff-dimension claim requires a separately defined limiting set
     \item Discovered by Chris Langton in 1986 as an example of \textbf{emergent complexity} from simple rules
 \end{itemize}
 
@@ -109,5 +109,5 @@ Langton's ant is shown in Figure~\ref{fig:langtons_ant}.
 \end{figure}
 
 \begin{remark}[Historical note]
-Langton's ant was invented by Christopher Langton in 1986~\cite{langton1986studying} while he was a graduate student at the University of Michigan. Langton was studying the boundary between order and chaos in artificial life systems, and the ant's behavior---simple rules producing complex, emergent organization---perfectly illustrated his concept of the ``edge of chaos.'' After thousands of seemingly random steps, the ant suddenly constructs a ``highway'' extending infinitely. This emergent behavior has never been fully explained analytically.
+Langton's ant was invented by Christopher Langton in 1986~\cite{langton1986studying} while he was a graduate student at the University of Michigan. Langton was studying the boundary between order and chaos in artificial life systems, and the ant's behavior---simple rules producing complex, emergent organization---illustrated that theme. On the blank grid, after a long apparently irregular transient, the ant constructs a repeating highway. This statement is tied to that initial condition and should not be generalized to arbitrary configurations.
 \end{remark}

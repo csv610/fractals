@@ -146,8 +146,8 @@ Hermann Minkowski introduced the question mark function $?(x)$ around 1904 as a 
 \begin{itemize}
     \item Two Ford circles are \textbf{tangent} (touch at exactly one point) iff their corresponding fractions are \textbf{Farey neighbors}: $pq' - p'q = \pm 1$
     \item The circles form a fractal packing of the upper half-plane
-    \item $\dim_H$ of the complement (the set of points not inside any circle) is approximately 1.3057, the same as the Apollonian gasket
-    \item The \textbf{Farey sunburst} arranges Farey pairs in polar coordinates, creating a ``burst'' of rays whose density reflects the distribution of rational numbers. Ford circles are shown in Figure~\ref{fig:ford_circles}.
+    \item The Ford-circle packing should not be assigned the Apollonian gasket dimension: these are different constructions with different limit sets
+    \item A Farey sunburst is a separate visualization of rational data in polar coordinates; it should not be identified with the Ford-circle packing. Ford circles are shown in Figure~\ref{fig:ford_circles}.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -214,7 +214,7 @@ The Stern-Brocot tree was discovered independently by the German mathematician M
 
 The Fibonacci word is a classic example of a deterministic sequence derived from the Fibonacci recurrence.
 
-\textbf{Why this matters:} The Fibonacci word (0100101001001\ldots) is the simplest non-periodic substitution sequence. Its fractal curve has dimension $\log \phi / \log 2$ and never repeats.
+\textbf{Why this matters:} The Fibonacci word (0100101001001\ldots) is a simple non-periodic substitution sequence. A turtle curve obtained from it depends on the chosen geometric interpretation; its dimension must be measured or derived for that precise construction rather than inferred from word-growth alone.
 
 \textbf{Word generation:} A substitution system (similar to L-systems in Chapter~3):
 \begin{itemize}
@@ -227,7 +227,7 @@ Starting with $0$, the sequence of words is: $0$, $01$, $010$, $01001$, $0100101
 
 \textbf{Properties:}
 \begin{itemize}
-    \item $\dim_H \approx 1.637$ for the infinite limit
+    \item The word has well-defined substitution growth, but no universal Hausdorff dimension follows until the associated geometric curve and scaling are specified
     \item The word has \textbf{zero entropy} (it is deterministic, not random)
     \item The curve is self-similar with scaling factor $\phi = (1 + \sqrt{5})/2$, the golden ratio
     \item Related to the Fibonacci quasicrystal---a one-dimensional analogue of Penrose tilings (Chapter~10)
@@ -250,7 +250,7 @@ The Fibonacci word fractal is generated from the Fibonacci word, an infinite bin
 
 The Rauzy fractal is generated from the Tribonacci substitution, a three-letter generalization of the Fibonacci substitution.
 
-\textbf{Why this matters:} The Rauzy fractal is a pseudo-self-similar tiling of the plane that is not an IFS attractor. It is the 2-D projection of a 3-D substitution dynamical system.
+\textbf{Why this matters:} The Rauzy fractal is a planar object associated with the Tribonacci substitution and a projection/conjugacy construction. It is not defined by the turtle walk alone; the substitution, algebraic conjugates, projection, and boundary must be specified.
 
 \textbf{Substitution rules:}
 \begin{itemize}
@@ -264,7 +264,7 @@ The word is interpreted as turtle graphics: $0$ = move forward, $1$ = turn $+120
 \textbf{Properties:}
 \begin{itemize}
     \item The limit curve \textbf{tiles the plane} with three-fold symmetry
-    \item The Rauzy fractal is a non-IFS self-similar set of dimension $2$ whose boundary has Hausdorff dimension $\approx 1.093$
+    \item The Rauzy fractal has a planar self-affine description in the standard construction; state dimension and boundary estimates only with their precise hypotheses and source
     \item Related to the \textbf{Tribonacci constant} $\theta \approx 1.8393$, the real root of $x^3 - x^2 - x - 1 = 0$
 \end{itemize}
 
@@ -283,7 +283,7 @@ The Rauzy fractal was introduced by G\'{e}rard Rauzy in 1982~\cite{rauzy1982nomb
 
 \section{Euclid's Orchard}
 
-\textbf{Why this matters:} The visible lattice points (coprime $(x,y)$) have density $1/\zeta(2)$. The orchard reveals that the probability of coprimality is a fractal property.
+\textbf{Why this matters:} The visible lattice points (coprime $(x,y)$) have natural density $1/\zeta(2)$ in large rectangular samples. The orchard gives a geometric way to connect a simple arithmetic condition with a density calculation; it should not be called a fractal property without first defining a limiting geometric set.
 
 \textbf{Construction:} Plot integer lattice points $(a, b)$ in the first quadrant and mark those with $\gcd(a, b) = 1$ as ``visible''---they represent tree trunks in a grid orchard. Points with $\gcd > 1$ are ``hidden'' behind trees closer to the origin.
 
@@ -321,7 +321,7 @@ The Gaussian prime spiral visits Gaussian integers in a spiral path (like the Ul
 
 \textbf{Properties:}
 \begin{itemize}
-    \item Gaussian primes have density $O(x / \sqrt{\log x})$ within radius $x$ of the origin
+    \item State Gaussian-prime asymptotics using a counting function and a specified norm; a count within radius $x$ is not the same thing as a density
     \item They cluster along the real and imaginary axes and exhibit diagonal banding patterns
     \item The distribution is related to the Riemann zeta function for Gaussian integers (Dedekind zeta function of $\Q(i)$)
 \end{itemize}
@@ -359,8 +359,7 @@ The sequence begins: $0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, \ldots$
 \begin{itemize}
     \item The Thue-Morse sequence is \textbf{cube-free}: it contains no substring of the form $xxx$ (three consecutive identical blocks)
     \item It is \textbf{overlap-free}: it contains no substring $axaxa$ where $a$ is a single symbol
-    \item The associated fractal curve never self-intersects
-    \item $\dim_H = 2$ (space-filling) in the limit
+    \item A turtle path derived from the sequence needs a complete turn convention and a proof before self-avoidance or space-filling claims can be made
     \item The sequence was independently discovered by several mathematicians including Axel Thue (1912) and Marston Morse (1921)
 \end{itemize}
 

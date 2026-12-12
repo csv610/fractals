@@ -20,9 +20,11 @@ where $(\delta_x, \delta_y)$ is a Gaussian random displacement perpendicular to 
 \text{std}(\delta) \propto (\text{segment length})^H
 \]
 
+The formula below describes a scaling choice in a midpoint-displacement model; it does not by itself make the output fractional Brownian motion. The resulting dimension depends on the covariance structure and on whether a graph, a sampled polyline, or another set is being measured.
+
 \textbf{Properties:}
 \begin{itemize}
-    \item $\dim_H = 2 - H$ where $H \in (0, 1)$
+    \item For fractional Brownian motion graphs, $\dim_H = 2-H$ almost surely; use this formula for that process, not automatically for every midpoint-displacement curve
     \item $H = 0.5$: the curve resembles standard Brownian motion (independent random increments)
     \item $H > 0.5$ (low roughness): smoother, more persistent curves ($\dim_H \to 1$)
     \item $H < 0.5$ (high roughness): jagged, anti-persistent curves ($\dim_H \to 2$)
@@ -47,7 +49,7 @@ The midpoint displacement algorithm was popularized by Benoit Mandelbrot~\cite{m
 
 DLA is the canonical model of \textbf{irreversible aggregation}, proposed by Witten and Sander in 1981. It models processes where particles diffuse randomly and stick upon contact with a growing cluster.
 
-\textbf{Why this matters:} DLA is the universal model of fractal growth. Random walks sticking to a cluster produce dendritic structures seen in electrodeposition, lightning, bacterial colonies, and viscous fingering --- all follow the same fractal statistics.
+\textbf{Why this matters:} DLA is a canonical model of diffusion-controlled growth. It produces dendritic structures resembling some electrodeposition, soot, and crystal-growth patterns; resemblance does not imply that all such systems share identical statistics.
 
 \textbf{Algorithm:}
 \begin{enumerate}
@@ -63,7 +65,7 @@ DLA is the canonical model of \textbf{irreversible aggregation}, proposed by Wit
     \item $\dim_H \approx 1.71$ in 2D (smaller than the random percolation cluster at $p_c$, whose dimension is $91/48 \approx 1.896$)
     \item The cluster has a characteristic \textbf{branching, dendritic pattern}
     \item DLA is the canonical model for electrodeposition, viscous fingering, and certain types of crystal growth
-    \item The cluster is \textbf{scale-invariant}: its statistical properties are the same at different magnifications
+    \item The cluster can show approximate statistical scaling over a finite range; finite-size effects and the lattice or continuum model matter
 \end{itemize}
 
 A DLA cluster is shown in Figure~\ref{fig:dla}.
@@ -126,7 +128,7 @@ Standard Brownian motion (the random motion of particles suspended in a fluid) h
 
 \textbf{Why this matters:} Fractional Brownian motion is the continuous-time stochastic process that unifies all fractal terrain models. The Hurst exponent $H$ determines whether increments are positively correlated ($H>0.5$, persistent) or negatively correlated ($H<0.5$, anti-persistent), modeling everything from stock prices to tree rings.
 
-\textbf{Algorithm (spectral method):} The most efficient way to generate fBm is to randomize the Fourier amplitudes:
+\textbf{Algorithm (spectral sketch):} A spectral method can generate an approximation to fBm by randomizing Fourier amplitudes, but it must enforce conjugate symmetry, normalize the spectrum, handle the zero mode, and specify whether the spectrum describes the process or its increments:
 
 \[
 X(t) = \sum_{k} c_k \omega_k, \quad c_k \propto |k|^{-(H+1/2)}
@@ -140,7 +142,7 @@ where $\omega_k$ are independent Gaussian random variables (complex, with unit v
     \item $H > 0.5$: \textbf{persistent} (trend-reinforcing). If the process moved up last step, it tends to keep moving up. Smoother paths.
     \item $H < 0.5$: \textbf{anti-persistent} (mean-reverting). If the process moved up, it tends to move back down. Rougher paths.
     \item $\dim_H(\text{graph}) = 2 - H$
-    \item fBm is the \emph{only} Gaussian process with stationary increments (up to a scaling factor)
+    \item fBm is the unique centered Gaussian process with stationary increments, self-similarity of index $H$, and the usual normalization (up to scale)
 \end{itemize}
 
 Fractional Brownian motion paths are shown in Figure~\ref{fig:fractional_brownian}.
@@ -158,9 +160,9 @@ Fractional Brownian motion (fBm) was developed by Benoit Mandelbrot and John Van
 
 \section{Plasma Fractal (Diamond-Square)}
 
-The diamond-square algorithm generates \textbf{isotropic fractal surfaces}---height maps that look the same in every direction. It is widely used for terrain generation in computer graphics.
+The diamond-square algorithm generates random height maps. Its grid and boundary treatment can introduce directional artifacts, so isotropy is an empirical property to test rather than an automatic guarantee.
 
-\textbf{Why this matters:} This is the standard terrain algorithm in every game engine. Midpoint displacement on a grid with random perturbations produces realistic landscapes in $O(n^2)$ time.
+\textbf{Why this matters:} Diamond-square is a simple terrain-generation algorithm. It produces plausible landscapes for suitable parameters, but it is one model among many and its visual realism does not establish a mathematical dimension.
 
 \textbf{Algorithm:} Start with a square grid; assign random heights to the four corners. Then recursively refine:
 
@@ -177,7 +179,7 @@ At each level, the random displacement is drawn from a Gaussian distribution who
 
 \textbf{Properties:}
 \begin{itemize}
-    \item The roughness parameter $H$ controls the fractal dimension: $\dim_H(\text{surface}) = 3 - H$ (for a 2D height map embedded in 3D)
+    \item For a suitable self-affine random surface model, a graph dimension may be related to a Hurst exponent by $3-H$; this relation is not guaranteed by the diamond-square steps alone
     \item The algorithm runs in $O(N^2)$ for an $N \times N$ grid
     \item Produces surfaces that are statistically isotropic---no preferred direction
     \item Commonly used to generate mountains, clouds, and planetary terrain

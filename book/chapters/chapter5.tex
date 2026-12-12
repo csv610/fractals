@@ -27,7 +27,7 @@ A \textbf{strange attractor} is an attractor that:
 
 The Lorenz system is the most famous strange attractor. Edward Lorenz derived it in 1963 as a simplified model of atmospheric convection (the movement of air heated from below).
 
-\textbf{Why this matters:} The Lorenz attractor was the first chaotic attractor ever described (1963). It introduced the "butterfly effect"---sensitive dependence on initial conditions---and proved that deterministic systems in meteorology could be unpredictable in practice. The attractor's fractal dimension ($\approx$2.06) was the first experimental confirmation that strange attractors are fractal. Warwick Tucker's 2002 computer-assisted proof that the Lorenz system genuinely supports a strange attractor was a landmark in rigorous computational mathematics.
+\textbf{Why this matters:} Lorenz's 1963 model made sensitive dependence on initial conditions vivid and showed how a deterministic model can be unpredictable in practice. Its numerical attractor has estimated fractal dimension near $2.06$. Tucker's computer-assisted analysis established rigorous dynamical properties for the classical parameter regime; this is stronger than evidence from a finite plot, but it does not make every numerical estimate a theorem.
 
 \textbf{System:}
 \begin{align*}
@@ -46,7 +46,7 @@ The Lorenz system is the most famous strange attractor. Edward Lorenz derived it
     \item The orbit spirals around one lobe, then unpredictably switches to the other
     \item The system is \textbf{dissipative}: $\nabla \cdot \mathbf{F} = -(\sigma + 1 + \beta) < 0$, meaning volumes in phase space shrink over time
     \item Correlation dimension: $D_2 \approx 2.06$
-    \item Warwick Tucker (2002) gave a rigorous computer-assisted proof that the Lorenz system genuinely supports a strange attractor for these parameters
+    \item Tucker gave a rigorous computer-assisted analysis of the Lorenz system~\cite{tucker2002rigorous}; distinguish such a proof from a finite numerical plot
 \end{itemize}
 
 \textbf{Algorithm:} Integrate using the fourth-order Runge-Kutta method (RK4) with step size $dt = 0.01$. Discard an initial transient (typically 1000 steps) before plotting.
@@ -393,7 +393,7 @@ Julien Clinton Sprott, a physicist at the University of Wisconsin-Madison, publi
 
 The Chirikov standard map is a \textbf{discrete-time} system describing a kicked rotor---a rotating particle subjected to periodic impulses. It is a paradigm of \textbf{Hamiltonian chaos} (chaos in energy-conserving systems).
 
-\textbf{Why this matters:} The standard map is the paradigmatic model of Hamiltonian chaos. It describes particle motion in accelerators, magnetic confinement fusion devices, and planetary dynamics. The critical parameter $K_c \approx 0.9716$ (where the last KAM torus breaks) is the Chirikov resonance-overlap criterion, a universal threshold for the transition from order to chaos in Hamiltonian systems. The map's mixed phase space---regular islands embedded in a chaotic sea---is the generic structure of all near-integrable Hamiltonian systems.
+\textbf{Why this matters:} The standard map is a paradigmatic model of Hamiltonian chaos. It describes a kicked rotor and serves as a comparison model for several physical systems. In the usual normalization, $K\approx0.9716$ refers to the breakup of a particular last invariant circle, not a universal threshold at which every orbit becomes chaotic. Mixed phase space is a common feature of near-integrable Hamiltonian systems.
 
 \textbf{System:}
 \begin{align*}
@@ -407,7 +407,7 @@ The Chirikov standard map is a \textbf{discrete-time} system describing a kicked
 \begin{itemize}
     \item For $K = 0$, the system is integrable (momentum $p$ is constant)
     \item As $K$ increases, the \textbf{KAM tori} (invariant curves that confine the motion) gradually break
-    \item The critical threshold $K_c \approx 0.9716$: for $K > K_c$, the last confining torus breaks and the particle can diffuse freely in momentum
+    \item Near $K_c \approx 0.9716$, a particular last invariant circle is expected to break; this does not imply that every orbit is chaotic or that all momentum diffusion is unbounded
     \item At $K = 1.5$, the phase space is a mixture of chaotic seas and isolated regular islands
 \end{itemize}
 
@@ -589,3 +589,11 @@ The double pendulum is the quintessential exhibit of chaos in classical mechanic
 \begin{remark}[Historical note]
 The fractal flame algorithm was introduced by Scott Draves in 1992~\cite{draves1992fractal} as an extension of standard IFS rendering. Draves added nonlinear variations (sinusoidal, spherical, swirl, etc.) to the affine transformations used in standard IFS, dramatically expanding the range of possible forms. The flame fractal evolved into the Electric Sheep project, a distributed-computing screensaver that created an evolving ecosystem of fractal animations through a genetic algorithm.
 \end{remark}
+
+\section*{Study guide}
+\begin{enumerate}
+    \item For one flow and one map, identify the phase space, state variables, invariant object, and numerical update.
+    \item Compute the divergence of the Lorenz vector field and explain what volume contraction does and does not prove.
+    \item Compare a finite-time trajectory with a long-time attractor estimate; identify transient and discretization errors.
+    \item Explain why a positive Lyapunov exponent is evidence for instability but is not a complete definition of chaos.
+\end{enumerate}

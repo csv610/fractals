@@ -6,7 +6,7 @@ This chapter extends the fractal constructions of previous chapters into three d
 
 The Menger sponge is the 3D analogue of the Sierpi\'nski carpet (Chapter~10), described by Karl Menger in 1926.
 
-\textbf{Why this matters:} The Menger sponge has infinite surface area and zero volume, with dimension $\approx$2.727. It is the universal 1-D curve: every 1-D compact metric space embeds in it.
+\textbf{Why this matters:} The Menger sponge has zero volume and an unbounded limiting surface-area measure, with dimension $\approx2.727$. It is a universal curve in a precise topological sense: every compact metrizable one-dimensional continuum embeds in a suitable copy of the Menger curve.
 
 \textbf{Construction:} Start with a solid cube. Divide it into $3 \times 3 \times 3 = 27$ sub-cubes. Remove the center cube on each face and the central cube of the whole structure, leaving 20 cubes. Repeat on each remaining cube.
 
@@ -29,7 +29,7 @@ The Menger sponge is shown in Figure~\ref{fig:menger_sponge}.
 \end{figure}
 
 \begin{remark}[Historical note]
-Karl Menger introduced the sponge in 1926~\cite{menger1926allgemeine} as a three-dimensional analogue of the Sierpi\'{n}ski carpet. It was the first published example of a universal curve---a topological space that contains a homeomorphic copy of every compact 1-dimensional metric space. The Menger sponge has zero volume but infinite surface area, with Hausdorff dimension $\log 20 / \log 3 \approx 2.7268$. In 2014, a team of researchers from The University of Cambridge 3D-printed a Menger sponge and used it to demonstrate the fractal's topological properties.
+Karl Menger introduced the sponge in 1926~\cite{menger1926allgemeine} as a three-dimensional analogue of the Sierpi\'{n}ski carpet. It is a universal curve in a precise topological sense: a suitable Menger curve contains homeomorphic copies of compact one-dimensional continua. The Menger sponge has zero volume and an unbounded limiting surface-area measure, with Hausdorff dimension $\log 20 / \log 3 \approx 2.7268$. Keep engineering demonstrations separate from the mathematical construction.
 \end{remark}
 
 \section{Cantor Cheese}
@@ -44,7 +44,7 @@ The Cantor cheese is a 3D generalization of the Cantor set, but it produces a to
 \begin{itemize}
     \item $\dim_H = \log 8 / \log 3 \approx 1.8928$
     \item The Cantor cheese has zero volume
-    \item Unlike the Menger sponge, it is \textbf{totally disconnected} (every point is isolated from every other point)
+    \item Unlike the Menger sponge, it is \textbf{totally disconnected}; this means that no connected subset contains two distinct points, not that the points are isolated
     \item It is the Cartesian product of three Cantor sets: $C \times C \times C$
 \end{itemize}
 
@@ -86,7 +86,7 @@ The Koch tetrahedron is shown in Figure~\ref{fig:koch_tetrahedron}.
 \end{figure}
 
 \begin{remark}[Historical note]
-The Koch tetrahedron is a 3D generalization of the Koch snowflake~\cite{koch1904courbe}, constructed by attaching smaller tetrahedra to each face of a tetrahedron recursively. Unlike the 2D Koch snowflake which has infinite perimeter bounding finite area, the Koch tetrahedron has infinite surface area bounding zero volume. Its Hausdorff dimension is $\log 4 / \log 2 = 2$, making it a fractal surface despite embedding in 3D space.
+The Koch tetrahedron name is used for more than one 3-D analogue. Before assigning a dimension, specify the retained pieces, scale, overlaps, and whether “surface” means the boundary of a solid or the union of triangular faces. The volume and surface conclusions depend on that choice.
 \end{remark}
 
 \section{Sierpi\'nski Pyramid}
@@ -118,14 +118,14 @@ The Sierpi\'{n}ski pyramid is the 3D analogue of the Sierpi\'{n}ski triangle~\ci
 
 \section{Sierpi\'nski Tetrahedron (Tetrix)}
 
-\textbf{Why this matters:} The 3-D Sierpi\'nski triangle with four self-similar pieces scaled by 1/2. Its dimension is 2 — at the third iteration it already covers more surface area than a human lung.
+\textbf{Why this matters:} The 3-D Sierpi\'nski tetrahedron has four self-similar pieces scaled by $1/2$, so its similarity dimension is $2$. Dimension 2 should not be confused with physical surface area or with an anatomical comparison.
 
 \textbf{Construction:} Start with a regular tetrahedron. Divide it into 4 smaller tetrahedra at the corners, scaled by $1/2$, plus an inverted central octahedron. Remove the octahedron and repeat on the 4 corner tetrahedra.
 
 \textbf{Properties:}
 \begin{itemize}
     \item $\dim_H = \log 4 / \log 2 = 2$
-    \item Remarkably, this 3D object has \textbf{integer Hausdorff dimension 2}---it is topologically a surface, but a highly irregular one
+    \item Remarkably, this 3D object has \textbf{Hausdorff dimension 2}; that does not make it topologically a surface or a 2-manifold
     \item The surface area is infinite
     \item The Tetrix is a classic example of a fractal with integer dimension that is \emph{not} a manifold
 \end{itemize}
@@ -140,19 +140,19 @@ The Sierpi\'nski tetrahedron is shown in Figure~\ref{fig:sierpinski_tetrahedron}
 \end{figure}
 
 \begin{remark}[Historical note]
-The Sierpi\'{n}ski tetrahedron, also called the Tetrix, is formed by replacing each tetrahedron with four smaller tetrahedra at the vertices, leaving an empty octahedral void at the center. Its Hausdorff dimension is $\log 4 / \log 2 = 2$, again dimension 2. The structure is a 3D fractal with a particularly elegant symmetry group (the rotational symmetries of the tetrahedron). Unlike the Menger sponge, which has voids at every scale, the Tetrix is a connected surface with no interior.
+The Sierpi\'{n}ski tetrahedron, also called the Tetrix, is formed by replacing each tetrahedron with four smaller tetrahedra at the vertices, leaving an empty octahedral void at the center. Under the standard separation geometry its Hausdorff dimension is $\log4/\log2=2$. It is connected but is not a 2-manifold or an ordinary surface, and it has no interior as a solid.
 \end{remark}
 
 \section{Hexaflake 3D}
 
 \textbf{Why this matters:} The 3-D hexagonal variant of the hexaflake.
 
-\textbf{Construction:} The 3D generalization of the hexaflake (Chapter~10). Starting from a hexagonal prism (a hexagon extruded into a third dimension), the central region is removed recursively using the same 6-around-1 pattern scaled by $1/3$.
+\textbf{Construction:} Specify one 3-D model before assigning a dimension. For example, a direct product of the planar hexaflake with an interval has a different dimension from a construction that subdivides a hexagonal prism into a 3-D six-around-one pattern. These are distinct objects.
 
 \textbf{Properties:}
 \begin{itemize}
     \item Less symmetric than the cubic fractals (Menger sponge, Cantor cheese) but reflects hexagonal crystal symmetry
-    \item $\dim_H = \log 7 / \log 3 \approx 1.7712$ in the primary plane, with additional fractal structure in the third dimension
+    \item The planar hexaflake has dimension $\log 7 / \log3$; a genuine 3-D extension requires its own retained-piece count and scale before a dimension is stated
 \end{itemize}
 
 The 3D hexaflake is shown in Figure~\ref{fig:hexaflake_3d}.
@@ -165,5 +165,5 @@ The 3D hexaflake is shown in Figure~\ref{fig:hexaflake_3d}.
 \end{figure}
 
 \begin{remark}[Historical note]
-The 3D hexaflake generalizes the 2D hexaflake into three dimensions, using a hexagonal prism as the base shape. Each prism is subdivided into 27 smaller prisms (3 along each axis), and a subset is retained to preserve the six-fold rotational symmetry of the original. The structure has a fractal dimension between 2 and 3 and demonstrates how planar fractal patterns can be extended to volumetric representations.
+The 3D hexaflake generalizes the 2D hexaflake into three dimensions, but the retained prisms and their scale must be stated explicitly. Different extensions can have different dimensions; the planar value does not determine the volumetric value.
 \end{remark}

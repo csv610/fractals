@@ -16,27 +16,27 @@ K(f) = \{z \in \C : \{f^n(z)\}_{n \ge 0} \text{ is bounded}\}
 
 That is, the set of starting points whose orbits do not diverge to infinity. The \textbf{Julia set} $J(f)$ is the boundary of $K(f)$---the set where the dynamics changes from stable to chaotic. Points in $J(f)$ exhibit \textbf{sensitive dependence on initial conditions}: arbitrarily close starting points have dramatically different orbits.
 
-The \textbf{Mandelbrot set} is a ``map'' of all possible Julia sets for the specific family $f_c(z) = z^2 + c$. It answers the question: for which values of $c$ is the corresponding Julia set connected (a single piece) rather than a totally disconnected Cantor dust?
+The \textbf{Mandelbrot set} is the connectedness locus for the quadratic family $f_c(z)=z^2+c$. It records which parameters have a connected filled Julia set; it does not contain the Julia sets themselves, but it provides a parameter-space guide to them.
 
 \[
 \M = \{c \in \C : J(f_c) \text{ is connected}\} = \{c \in \C : \{f_c^n(0)\}_{n \ge 0} \text{ is bounded}\}
 \]
 
-The remarkable fact is that these two definitions are equivalent. Moreover, the second definition gives a simple algorithm: start at $z_0 = 0$ (the critical point of $z^2 + c$) and iterate; if the orbit stays bounded, $c$ is in $\M$.
+The remarkable fact is that these two definitions are equivalent for this family. The second definition gives a simple algorithm: start at $z_0=0$ (the critical point of $z^2+c$) and iterate. A finite computation can certify escape, but failure to escape by a cutoff is only numerical evidence of membership.
 
 \section{Mandelbrot Set}
 
 \textbf{Definition:} $\M = \{c \in \C : |f_c^n(0)| \not\to \infty\}$ where $f_c(z) = z^2 + c$.
 
-\textbf{Why this matters:} The Mandelbrot set is the Rosetta stone of complex dynamics. Every point $c$ in the M-set encodes a connected Julia set; every point outside it encodes a disconnected Cantor dust. The boundary $\partial \M$ is the phase transition between stability and chaos for the entire quadratic family $z^2 + c$, and its Hausdorff dimension 2 means it is as "rough" as a surface despite being topologically 1-D. It is also the object that popularized fractals to the public.
+\textbf{Why this matters:} The Mandelbrot set is a central parameter-space object in complex dynamics. A parameter in $\M$ has a connected filled Julia set, while a parameter outside it has a disconnected Julia set. Its boundary separates different dynamical regimes, but it should not be identified simply with a universal stability/chaos phase transition. The boundary has Hausdorff dimension 2, despite lying in the plane.
 
 \textbf{Algorithm:} For each pixel $c$ in the complex plane, iterate $z_{n+1} = z_n^2 + c$ starting from $z_0 = 0$. If $|z_n|$ exceeds the bailout radius $R = 2$, the point escapes to infinity and is colored by the iteration count. Points that remain bounded after \texttt{max\_iter} iterations are colored as part of the set (typically black).
 
 \textbf{Key properties:}
 \begin{itemize}
     \item $\M$ is \textbf{connected} (proved by Douady and Hubbard, 1982)
-    \item $\M$ is \textbf{simply connected} (also by Douady and Hubbard, 1982)
-    \item The boundary $\partial\M$ has Hausdorff dimension 2 (Shishikura, 1998), meaning it is as ``rough'' as a surface despite being a 1-dimensional curve in the topological sense
+    \item The complement of $\M$ is a simply connected domain; $\M$ itself is a compact set, so “simply connected” must not be used for it as if it were an open domain
+    \item The boundary $\partial\M$ has Hausdorff dimension 2~\cite{shishikura1998hausdorff}, despite lying in the plane; this is not a statement that it is a topological 2-manifold
     \item The \textbf{MLC conjecture}---whether the boundary is locally connected---remains one of the most important open problems in complex dynamics
 \end{itemize}
 
@@ -52,7 +52,9 @@ The first known image of the Mandelbrot set was drawn by hand in 1978 by Robert 
 \end{itemize}
 
 \textbf{Why the bailout $|z| > 2$ works:}
-If $|c| \le 2$ (which describes the entire Mandelbrot set), and $|z_n| > 2$, then one can prove $|z_{n+1}| > |z_n|$, so the orbit diverges monotonically. Points with $|c| > 2$ always escape immediately.
+If $|c| \le 2$ and $|z_n|>2$, then
+\[ |z_{n+1}| \ge |z_n|^2-|c| > |z_n|, \]
+so the orbit escapes. The condition $|c|>2$ certifies that the critical orbit escapes because $z_1=c$; it does not mean that every arbitrary starting point escapes immediately.
 
 \textbf{Numerical considerations:}
 \begin{itemize}
@@ -71,7 +73,7 @@ If $|c| \le 2$ (which describes the entire Mandelbrot set), and $|z_n| > 2$, the
 
 \textbf{Definition:} For a fixed $c \in \C$, the Julia set $J(f_c)$ is the boundary of the set of points whose orbits remain bounded under $f_c(z) = z^2 + c$.
 
-\textbf{Why this matters:} Julia sets provide the universal classification of holomorphic dynamics. The Fatou--Julia dichotomy states that the plane splits into two regions: the Fatou set (stable, where nearby orbits stay together) and the Julia set (chaotic, where nearby orbits diverge). The nature of the Julia set depends entirely on the parameter $c$: connected for $c$ inside $\M$, a Cantor dust for $c$ outside. This makes Julia sets the "microscope" through which every point in the Mandelbrot set can be examined.
+\textbf{Why this matters:} Julia sets provide a central classification tool in holomorphic dynamics. The Fatou--Julia dichotomy separates the plane into the Fatou set, where the iterates form a normal family, and the Julia set, where the dynamics is unstable in a precise complex-analytic sense. For the quadratic family, the filled Julia set is connected exactly when $c\in\M$; when $c\notin\M$, the Julia set is a totally disconnected Cantor set. Julia sets therefore provide a useful way to examine parameters in and near $\M$.
 
 \textbf{Algorithm:} Identical to the Mandelbrot algorithm, but the role of the variables is reversed:
 \begin{itemize}
@@ -171,10 +173,10 @@ The Tricorn was introduced by John Milnor around 1989 as an example of an anti-h
 
 \section{Biomorph}
 
-\textbf{Definition:} An escape-time fractal where the divergence condition is checked separately on the real and imaginary parts:
+\textbf{Definition:} A biomorph is a rendering family in which escape is tested using coordinate-wise conditions rather than only the Euclidean modulus. One possible convention is:
 
 \[
-\text{diverged if } |\Re(z)| > T \text{ and } |\Im(z)| > T
+\text{diverged if } |\Re(z)| > T \text{ or } |\Im(z)| > T
 \]
 
 rather than the usual $|z| > R$.
@@ -271,7 +273,7 @@ The \textbf{Lyapunov exponent} measures how quickly nearby trajectories diverge:
 \]
 
 \begin{remark}
-The Lyapunov exponent is positive when the dynamics are chaotic (sensitive to initial conditions) and negative when the dynamics are stable (nearby trajectories converge).
+In the usual one-dimensional settings, a positive exponent is evidence of exponential instability, while a negative exponent often indicates attraction to a stable orbit. Neither sign alone is a complete definition of chaos; the sequence, transient, average length, and invariant measure matter.
 \end{remark}
 
 \textbf{Parameterization:} The $x$-axis of the image controls one growth rate ($A$), the $y$-axis controls the other ($B$), and the binary sequence determines which rate is used at each time step. The pixel value indicates $\lambda$: positive (chaotic) regions appear bright, negative (stable) regions appear dark.
@@ -348,7 +350,7 @@ m(r) = \begin{cases} 4 & \text{if } r < r_{\min} \\ 1/r^2 & \text{if } r_{\min} 
 \textbf{Properties:}
 \begin{itemize}
     \item The Mandelbox contains a rich variety of structures: Mandelbrot-like bulbs, box-like crystalline shapes, and ``Klein bottle'' features
-    \item The Hausdorff dimension is approximately 2.5 for the standard parameter set
+    \item Dimension estimates for the Mandelbox depend on the exact fold parameters and on the set being measured; do not treat $2.5$ as a universal standard value
     \item The \texttt{scale} parameter $s$ controls the overall zoom and detail level
 \end{itemize}
 
@@ -404,7 +406,7 @@ z_{n+1} = z_n^k + c, \qquad k \ge 2
 
 The classic Mandelbrot set is the case $k = 2$.
 
-\textbf{Why this matters:} The Multibrot set shows how the Mandelbrot set's shape depends on the degree $k$ of the polynomial. For $k = 2$, the connectedness locus is a cardioid; for $k = 3$, a three-lobed shape; and for higher $k$, a $k$-lobed star. The set remains connected for all $k \ge 2$ (proved by Douady and Hubbard), and studying the $k \to \infty$ limit reveals the role of the degree in determining the geometry of the Julia set.
+\textbf{Why this matters:} The Multibrot set shows how the connectedness locus changes with the degree $k$ of the polynomial. For $k=2$ it is the full Mandelbrot set: its main hyperbolic component is a cardioid, but the set also has infinitely many attached components. Higher powers produce increasing rotational symmetry. The detailed geometry should not be reduced to a single cardioid or star.
 
 \textbf{Properties:}
 \begin{itemize}
@@ -441,8 +443,8 @@ Each point in the complex plane is colored by \emph{which} of the three cube roo
 \textbf{Properties:}
 \begin{itemize}
     \item The boundary between the three basins of attraction has intricate fractal structure
-    \item Every point on the boundary actually converges to \emph{all three} roots simultaneously (the boundary is the Julia set for the rational map $N(z) = z - p(z)/p'(z)$)
-    \item The three basins are each connected and dense in $\C$
+    \item Boundary points are exceptional for Newton iteration and need not converge to any root; the boundary is the Julia set of the rational Newton map $N(z) = z - p(z)/p'(z)$
+    \item The basins are open and their boundaries are interwoven; claims about connectedness or density require a separate theorem and should not be inferred from a finite rendering
     \item The Hausdorff dimension of the boundary is numerically estimated at approximately 1.45 (a rigorous value has not been established)
 \end{itemize}
 
@@ -496,7 +498,7 @@ The Nova fractal was introduced by Paul Derbyshire, a programmer and fractal art
 q^2 = (x^2 - y^2 - z^2 - w^2) + 2xy\,i + 2xz\,j + 2xw\,k
 \]
 
-\textbf{Why this matters:} Quaternion Julia sets extend complex dynamics into four dimensions. While complex numbers embed naturally in $\mathbb{R}^2$, quaternions provide the only normed division algebra in $\mathbb{R}^4$. The 2-D slices reveal structures---toroidal, knotted, and linked---that have no analogue in standard 2-D Julia sets, proving that the topology of Julia sets depends on the dimensionality of the underlying algebra.
+\textbf{Why this matters:} Quaternion Julia constructions extend familiar iteration into a four-real-dimensional algebra. Their 2-D slices can show structures not visible in a complex slice, but a slice is a rendering of a chosen 4-D set; it does not by itself prove a general theorem about Julia-set topology.
 
 \textbf{Algorithm:} Fix two of the four dimensions (the ``slice plane''), and vary the remaining two across the image. Typical choices fix $z = 0$ and $w = \text{constant}$, revealing a 2D Julia set embedded in the full 4D space.
 
@@ -524,3 +526,11 @@ Quaternions were discovered by Sir William Rowan Hamilton in 1843 after a decade
 \caption{A 2D slice of a quaternion Julia set, revealing structure in the 4D quaternion parameter space.}
 \label{fig:quaternion_julia}
 \end{figure}
+
+\section*{Study guide}
+\begin{enumerate}
+    \item Prove the quadratic bailout inequality and identify exactly where $|c|\le2$ is used.
+    \item Explain the difference between varying $c$ in the Mandelbrot set and varying $z_0$ for a Julia set.
+    \item For a fixed $c$, classify a few hand-computed orbits as escaping, periodic, convergent, or unresolved at a finite cutoff.
+    \item Choose one rendering variant and state which claims are dynamical theorems and which depend on the coloring or bailout rule.
+\end{enumerate}
