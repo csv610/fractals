@@ -1,6 +1,6 @@
 # Fractals — Encyclopedia of Every Implementation
 
-> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 129 implementations.
+> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 137 implementations.
 
 ---
 
@@ -117,6 +117,32 @@
 - Each basin is an open set, but their boundaries are identical — the Julia set of the Newton map.
 
 **Importance:** Newton fractals bridge numerical analysis and fractal geometry. They vividly demonstrate that even a simple, deterministic algorithm (Newton's method) can produce chaotic boundary behavior, and they are a key tool for understanding the global convergence properties of numerical methods.
+
+The library's `newton_fractal` renders the basins of $z^3-1$ and labels nonconvergent pixels 0.
+
+### Halley Fractal
+`halley_fractal` applies Halley's update to $z^3-1$ and colors each starting point by its limiting cube root. The update uses the first two derivatives, so its basin geometry differs from Newton's.
+
+### Householder Fractal
+`householder_fractal` renders the basins produced by the third-order Householder method for $z^3-1$. This method uses derivatives through order three and has fourth-order local convergence at simple roots.
+
+### Schröder-Method Fractal
+`schroder_fractal` applies Schröder's iteration to $z^3-1$. It is another derivative-based root method whose global basin boundaries provide a visual comparison with Newton and Halley.
+
+### Chebyshev-Method Fractal
+`chebyshev_fractal` uses Chebyshev's cubic-convergence iteration for $z^3-1$. The extra second-derivative correction changes which root attracts many initial points.
+
+### Laguerre-Method Fractal
+`laguerre_fractal` applies Laguerre's polynomial root iteration to the cubic. At each step, it chooses the sign producing the larger-magnitude denominator to reduce cancellation.
+
+### Secant-Method Fractal Construction
+`secant_fractal` applies the two-state secant method to $z^3-1$. Each pixel supplies one initial value, and a fixed small complex offset supplies the second; changing that offset would change the basin picture.
+
+### Relaxed Newton Fractal
+`relaxed_newton_fractal` scales the Newton correction by $\lambda$, defaulting to $0.8$. Values between 0 and 2 are accepted and alter the convergence basins and speed.
+
+### Newton Fractal for a Transcendental Function
+`transcendental_newton_fractal` supports Newton's method on $\sin z=0$, $\cos z=0$, and $e^z-1=0$. The viewing rectangle controls which root labels appear; label 0 denotes nonconvergence.
 
 ---
 
@@ -280,6 +306,8 @@
 - The parameter c controls the "disruption" of the Newton update — small values give Newton-like shapes, large values give chaotic patterns.
 
 **Importance:** The Nova fractal demonstrates that adding a small perturbation to a classic numerical algorithm can produce entirely new fractal landscapes, enriching our understanding of numerical method dynamics.
+
+The implementation is exposed as `nova_fractal` in the escape-time module and CLI.
 
 ---
 
@@ -2040,4 +2068,4 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 
 ---
 
-*Generated from the AIFractals project — 129 fractal implementations organized across 11 categories.*
+*Generated from the AIFractals project — 137 fractal implementations organized across 11 categories.*

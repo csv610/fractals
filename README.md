@@ -2,7 +2,7 @@
 
 # AIFractals
 
-**A comprehensive Python library of 129 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
+**A comprehensive Python library of 137 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
 *Built for exploration, education, and reference.*
 
@@ -66,7 +66,7 @@ Rendered images are saved under `~/.aifractals/images` by default. Set
 
 | Category | Module | Count | Notable Examples |
 |---|---|---|---|
-| Escape Time | `escape_time` | 15 | Mandelbrot, Julia, Burning Ship, Newton, Buddhabrot |
+| Escape Time | `escape_time` | 23 | Mandelbrot, Julia, Newton-method basins, Nova, transcendental Newton |
 | Attractors | `attractors` | 30 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
 | L-Systems | `lsystems` | 18 | Dragon variants, Koch, Wunderlich, Z-order |
 | IFS | `ifs` | 12 | Barnsley Fern, Twin Dragon, Sierpinski Triangle, Apollonian Gasket |
@@ -78,7 +78,7 @@ Rendered images are saved under `~/.aifractals/images` by default. Set
 | 3D | `threed` | 6 | Menger Sponge, Koch Tetrahedron, Sierpinski Pyramid |
 | Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
 
-**Total: 129 implementations**
+**Total: 137 implementations**
 
 ---
 

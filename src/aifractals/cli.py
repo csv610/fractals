@@ -131,7 +131,15 @@ def _register_escape_time() -> None:
         ("mandelbulb_slice", (-1.5, 1.5, -1.5, 1.5), "inferno"),
         ("multibrot", (-1.5, 1.5, -1.5, 1.5), "inferno"),
         ("newton_fractal", (-2, 2, -2, 2), None),
+        ("halley_fractal", (-2, 2, -2, 2), None),
         ("nova_fractal", (-2, 2, -2, 2), "viridis"),
+        ("householder_fractal", (-2, 2, -2, 2), None),
+        ("schroder_fractal", (-2, 2, -2, 2), None),
+        ("chebyshev_fractal", (-2, 2, -2, 2), None),
+        ("laguerre_fractal", (-2, 2, -2, 2), None),
+        ("secant_fractal", (-2, 2, -2, 2), None),
+        ("relaxed_newton_fractal", (-2, 2, -2, 2), None),
+        ("transcendental_newton_fractal", (-7, 7, -2, 2), None),
         ("quaternion_julia_slice", (-1.5, 1.5, -1.5, 1.5), "inferno"),
     ]:
         fn = getattr(escape_time, name, None)

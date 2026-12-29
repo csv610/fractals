@@ -490,6 +490,68 @@ The Nova fractal was introduced by Paul Derbyshire, a programmer and fractal art
 \label{fig:nova}
 \end{figure}
 
+\section{Root-Method Basin Variants}
+
+The following renderings apply different root-finding updates to the same polynomial $f(z)=z^3-1$. Each pixel starts from its complex coordinate and is colored by the root it reaches; label zero in the library output denotes a point that did not converge within the iteration limit. These are dynamical basin plots, so changing the iteration changes the basin boundaries even though the target roots stay fixed.
+
+\subsection{Halley Fractal}
+
+Halley's method uses
+\[
+z_{n+1}=z_n-\frac{2f(z_n)f'(z_n)}{2f'(z_n)^2-f(z_n)f''(z_n)}.
+\]
+
+\subsection{Householder Fractal}
+
+The implemented third-order Householder method has fourth-order local convergence at a simple root:
+\[
+z_{n+1}=z_n-\frac{6ff'^2-3f^2f''}{6f'^3-6ff'f''+f^2f'''},
+\]
+where derivatives are evaluated at $z_n$.
+
+\subsection{Schröder-Method Fractal}
+
+The Schröder update used here is
+\[
+z_{n+1}=z_n-\frac{f(z_n)f'(z_n)}{f'(z_n)^2-f(z_n)f''(z_n)}.
+\]
+
+\subsection{Chebyshev-Method Fractal}
+
+Chebyshev's method uses
+\[
+z_{n+1}=z_n-\frac{f}{f'}-\frac{f^2f''}{2f'^3},
+\]
+with all quantities evaluated at $z_n$.
+
+\subsection{Laguerre-Method Fractal}
+
+For degree $n=3$, define $G=f'/f$ and $H=G^2-f''/f$. Laguerre's update is
+\[
+z_{n+1}=z_n-\frac{3}{G\pm\sqrt{2(3H-G^2)}}.
+\]
+The implementation chooses the sign that gives the larger-magnitude denominator.
+
+\subsection{Secant-Method Fractal Construction}
+
+The secant update is
+\[
+z_{n+1}=z_n-f(z_n)\frac{z_n-z_{n-1}}{f(z_n)-f(z_{n-1})}.
+\]
+Because this method has two state values, each plane point is paired with a second starting value offset by a small fixed complex amount.
+
+\subsection{Relaxed Newton Fractal}
+
+Relaxed Newton scales the Newton step by $\lambda$:
+\[
+z_{n+1}=z_n-\lambda\frac{f(z_n)}{f'(z_n)},\qquad 0<\lambda<2.
+\]
+The implementation defaults to $\lambda=0.8$.
+
+\subsection{Newton Fractal for a Transcendental Function}
+
+For $f(z)=\sin z$, Newton's update is $z_{n+1}=z_n-\tan(z_n)$. The implementation also supports $f(z)=\cos z$ and $f(z)=e^z-1$. Their respective roots are $n\pi$, $\pi/2+n\pi$, and $2n\pi i$; the selected viewport determines which root basins are labeled.
+
 \section{Quaternion Julia Slice}
 
 \textbf{Definition:} The Julia set for the quaternion map $q \to q^2 + c$, rendered as a 2D slice through the 4D quaternion space. A quaternion $q = x + yi + zj + wk$ has four real components. The square of a quaternion is:

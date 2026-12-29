@@ -488,47 +488,197 @@ def nebulabrot(
     return rgb
 
 
-def newton_fractal(
-    h: int = 800,
-    w: int = 1000,
-    max_iter: int = 50,
-    x_min: float = -2,
-    x_max: float = 2,
-    y_min: float = -2,
-    y_max: float = 2,
+_CUBIC_ROOTS = np.exp(2j * np.pi * np.arange(3) / 3)
+
+
+def _cubic_method_step(method: str, z: np.ndarray, previous: np.ndarray, relaxation: float) -> np.ndarray:
+    value = z**3 - 1
+    first = 3 * z**2
+    second = 6 * z
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        if method == "newton":
+            return value / first
+        if method == "relaxed_newton":
+            return relaxation * value / first
+        if method == "halley":
+            return 2 * value * first / (2 * first**2 - value * second)
+        if method == "chebyshev":
+            return value / first + (value / first) ** 2 * second / (2 * first)
+        if method == "schroder":
+            return value * first / (first**2 - value * second)
+        if method == "householder":
+            numerator = 6 * value * first**2 - 3 * value**2 * second
+            denominator = 6 * first**3 - 6 * value * first * second + value**2 * 6
+            return numerator / denominator
+        if method == "laguerre":
+            radical = np.sqrt(2 * (2 * first**2 - 3 * value * second))
+            plus = first + radical
+            minus = first - radical
+            denominator = np.where(np.abs(plus) >= np.abs(minus), plus, minus)
+            return 3 * value / denominator
+        if method == "secant":
+            return value * (z - previous) / (value - (previous**3 - 1))
+    raise ValueError(f"Unknown root-finding method: {method}")
+
+
+def _root_basin(
+    method: str,
+    h: int,
+    w: int,
+    max_iter: int,
+    x_min: float,
+    x_max: float,
+    y_min: float,
+    y_max: float,
+    relaxation: float = 1.0,
+    tolerance: float = 1e-8,
 ) -> np.ndarray:
-    """Generate Newton's fractal.
-
-    Args:
-        h: Height of the output image in pixels.
-        w: Width of the output image in pixels.
-        max_iter: Maximum number of iterations per point.
-        x_min: Minimum x bound of the complex plane.
-        x_max: Maximum x bound of the complex plane.
-        y_min: Minimum y bound of the complex plane.
-        y_max: Maximum y bound of the complex plane.
-
-    Returns:
-        2D array of root indices indicating convergence basin for each pixel.
-    """
-
+    """Render the convergence basins for a method applied to ``z**3 - 1``."""
     x = np.linspace(x_min, x_max, w)
     y = np.linspace(y_min, y_max, h)
-    X, Y = np.meshgrid(x, y)
-    Z = X + 1j * Y
+    Z = (x[None, :] + 1j * y[:, None]).astype(np.complex128)
+    active = np.ones(Z.shape, dtype=bool)
+    previous = Z + (1e-4 + 1e-4j)
 
-    roots = np.array([1, -0.5 + 0.866j, -0.5 - 0.866j])
-    idx = np.zeros(Z.shape, dtype=int)
+    for _ in range(max_iter):
+        safe = active & (np.abs(Z**3 - 1) > tolerance)
+        step = _cubic_method_step(method, Z, previous, relaxation)
+        candidate = Z - step
+        finite = np.isfinite(candidate.real) & np.isfinite(candidate.imag)
+        if method == "secant":
+            previous = np.where(safe, Z, previous)
+        Z = np.where(safe & finite, candidate, Z)
+        active &= finite & (np.abs(Z**3 - 1) > tolerance)
+        if not np.any(active):
+            break
 
-    for i in range(max_iter):
-        Z = Z - (Z**3 - 1) / (3 * Z**2)
-        Z[np.isnan(Z)] = 0
+    distances = np.abs(Z[..., None] - _CUBIC_ROOTS)
+    nearest = np.argmin(distances, axis=-1) + 1
+    converged = np.min(distances, axis=-1) <= max(tolerance * 10, 1e-6)
+    return np.where(converged, nearest, 0).astype(np.int8)
 
-    for k, r in enumerate(roots):
-        mask = np.abs(Z - r) < 0.01
-        idx[mask] = k + 1
 
-    return idx
+def _root_fractal(method: str, h: int, w: int, max_iter: int, x_min: float,
+                  x_max: float, y_min: float, y_max: float, **kwargs: float) -> np.ndarray:
+    return _root_basin(method, h, w, max_iter, x_min, x_max, y_min, y_max, **kwargs)
+
+
+def newton_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate Newton basins for ``z**3 - 1``; zero marks nonconvergence."""
+    return _root_fractal("newton", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def halley_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate Halley-method basins for ``z**3 - 1``."""
+    return _root_fractal("halley", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def householder_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate fourth-order Householder-method basins for ``z**3 - 1``."""
+    return _root_fractal("householder", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def schroder_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate Schröder-method basins for ``z**3 - 1``."""
+    return _root_fractal("schroder", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def chebyshev_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate Chebyshev-method basins for ``z**3 - 1``."""
+    return _root_fractal("chebyshev", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def laguerre_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate Laguerre-method basins for the cubic ``z**3 - 1``."""
+    return _root_fractal("laguerre", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def secant_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+) -> np.ndarray:
+    """Generate a secant-method basin construction using a fixed small seed offset."""
+    return _root_fractal("secant", h, w, max_iter, x_min, x_max, y_min, y_max)
+
+
+def relaxed_newton_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2,
+    relaxation: float = 0.8,
+) -> np.ndarray:
+    """Generate relaxed-Newton basins; ``relaxation`` scales each Newton step."""
+    if not 0 < relaxation < 2:
+        raise ValueError("relaxation must be between 0 and 2")
+    return _root_fractal("relaxed_newton", h, w, max_iter, x_min, x_max, y_min, y_max,
+                         relaxation=relaxation)
+
+
+def transcendental_newton_fractal(
+    h: int = 800, w: int = 1000, max_iter: int = 50,
+    x_min: float = -7, x_max: float = 7, y_min: float = -2, y_max: float = 2,
+    tolerance: float = 1e-8,
+    function: str = "sin",
+) -> np.ndarray:
+    """Render Newton basins for a transcendental function's zero set.
+
+    ``function`` may be ``"sin"`` (roots ``n*pi``), ``"cos"`` (roots
+    ``pi/2+n*pi``), or ``"exp_minus_one"`` (roots ``2*pi*i*n``).
+    """
+    if function not in {"sin", "cos", "exp_minus_one"}:
+        raise ValueError("function must be 'sin', 'cos', or 'exp_minus_one'")
+    x = np.linspace(x_min, x_max, w)
+    y = np.linspace(y_min, y_max, h)
+    Z = x[None, :] + 1j * y[:, None]
+    for _ in range(max_iter):
+        with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+            if function == "sin":
+                correction = np.tan(Z)
+            elif function == "cos":
+                correction = -1 / np.tan(Z)
+            else:
+                correction = 1 - np.exp(-Z)
+            candidate = Z - correction
+        finite = np.isfinite(candidate.real) & np.isfinite(candidate.imag)
+        Z = np.where(finite, candidate, Z)
+        if not np.any(finite):
+            break
+    if function == "sin":
+        root_index = np.rint(Z.real / np.pi).astype(np.int64)
+        roots = root_index * np.pi
+        first_root = int(np.ceil(x_min / np.pi))
+        last_root = int(np.floor(x_max / np.pi))
+        converged = (np.abs(Z - roots) < tolerance) & (root_index >= first_root) & (root_index <= last_root)
+    elif function == "cos":
+        root_index = np.rint(Z.real / np.pi - 0.5).astype(np.int64)
+        roots = (root_index + 0.5) * np.pi
+        first_root = int(np.ceil(x_min / np.pi - 0.5))
+        last_root = int(np.floor(x_max / np.pi - 0.5))
+        converged = (np.abs(Z - roots) < tolerance) & (root_index >= first_root) & (root_index <= last_root)
+    else:
+        root_index = np.rint(Z.imag / (2 * np.pi)).astype(np.int64)
+        roots = 2j * np.pi * root_index
+        first_root = int(np.ceil(y_min / (2 * np.pi)))
+        last_root = int(np.floor(y_max / (2 * np.pi)))
+        converged = (np.abs(Z - roots) < tolerance) & (root_index >= first_root) & (root_index <= last_root)
+    return np.where(converged, root_index - first_root + 1, 0).astype(np.int16)
 
 
 def nova_fractal(

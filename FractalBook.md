@@ -318,7 +318,53 @@ This blends Newton's method with a Mandelbrot-like parameter space.
 - The parameter space closely mirrors the Mandelbrot set
 - Convergence is detected when $|z_{n+1} - z_n| < \varepsilon$; the threshold $\varepsilon = 10^{-6}$ is a good default
 
-### 2.16 Quaternion Julia Slice
+### 2.16 Halley Fractal
+
+For $f(z)=z^3-1$, Halley's method iterates
+$$z_{n+1}=z_n-\frac{2f(z_n)f'(z_n)}{2f'(z_n)^2-f(z_n)f''(z_n)}.$$
+The implementation colors points by the cube root reached; label 0 means the orbit did not converge within the iteration limit.
+
+### 2.17 Householder Fractal
+
+The implemented third-order Householder method (quartic local convergence at simple roots) uses
+$$z_{n+1}=z_n-\frac{6ff'^2-3f^2f''}{6f'^3-6ff'f''+f^2f'''}, \qquad f(z)=z^3-1.$$
+
+### 2.18 Schröder-Method Fractal
+
+The Schröder iteration used here is
+$$z_{n+1}=z_n-\frac{f(z_n)f'(z_n)}{f'(z_n)^2-f(z_n)f''(z_n)}, \qquad f(z)=z^3-1.$$
+
+### 2.19 Chebyshev-Method Fractal
+
+Chebyshev's iteration is
+$$z_{n+1}=z_n-\frac{f}{f'}-\frac{f^2f''}{2f'^3}, \qquad f(z)=z^3-1,$$
+with derivatives evaluated at $z_n$. The convergence basins differ from Newton's even though the roots are the same.
+
+### 2.20 Laguerre-Method Fractal
+
+For a polynomial of degree $n=3$, let $G=f'/f$ and $H=G^2-f''/f$. Laguerre's update is
+$$z_{n+1}=z_n-\frac{3}{G\pm\sqrt{2(3H-G^2)}}.$$
+The sign with the larger-magnitude denominator is selected for numerical stability.
+
+### 2.21 Secant-Method Fractal Construction
+
+The secant method uses two starting values:
+$$z_{n+1}=z_n-f(z_n)\frac{z_n-z_{n-1}}{f(z_n)-f(z_{n-1})}, \qquad f(z)=z^3-1.$$
+To turn the two-state method into a plane construction, the implementation initializes the second value with a small fixed complex offset from each grid point.
+
+### 2.22 Relaxed Newton Fractal
+
+Relaxed Newton scales the usual step by a real factor $\lambda$:
+$$z_{n+1}=z_n-\lambda\frac{f(z_n)}{f'(z_n)}, \qquad 0<\lambda<2.$$
+The default $\lambda=0.8$ changes the basin geometry and convergence speed.
+
+### 2.23 Newton Fractal for a Transcendental Function
+
+For $f(z)=\sin z$, Newton's method simplifies to
+$$z_{n+1}=z_n-\tan(z_n).$$
+Its roots are $n\pi$ for integer $n$. The implementation also supports $\cos z=0$ and $e^z-1=0$; the rendered bounds determine which roots receive basin labels. Pixels that fail to converge are labeled 0.
+
+### 2.24 Quaternion Julia Slice
 
 **Definition:** The Julia set for the quaternion map $q \to q^2 + c$, rendered as a 2D slice through the 4D quaternion space. A quaternion $q = x + yi + zj + wk$ squares as:
 
