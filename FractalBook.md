@@ -145,6 +145,8 @@ $$\mathcal{M} = \{c \in \mathbb{C} : J(f_c) \text{ is connected}\} = \{c \in \ma
 - For $c$ with $|c| > 2$, the Julia set is a Cantor set and $K(f_c)$ has zero area
 - Inverse iteration (shooting from repelling fixed points) can render Julia sets more efficiently but requires careful root selection
 
+The quadratic Julia set for $c=i$ is also exposed directly as `fractal_dendrite(h, w, max_iter, ...)`, using the same escape-time calculation as `julia`.
+
 ### 2.4 Burning Ship
 
 **Definition:** A variation of the Mandelbrot set using the map:
@@ -258,6 +260,8 @@ where $r = \|v\|$.
 
 **Properties:**
 - The Mandelbox contains Mandelbrot-like structures, box-like fractals, and "Klein bottle" features
+
+`mandelbox_volume(res, max_iter, scale, bound)` returns a 3D voxel approximation for the selected map parameters. `amazing_box_volume` is provided as the named scale-$-1.5$ variant; its voxels are an iteration-limited approximation, not an exact boundary mesh.
 - $\dim_H$ is approximately 2.5 for the standard parameter set
 - The `scale` parameter controls the overall zoom of the fractal detail
 
@@ -271,6 +275,8 @@ before adding the constant $c$. The 2D slice fixes $z = z_{\text{slice}}$ and it
 
 **Properties:**
 - Power $n = 8$ produces the classic "mandelbulb" shape
+
+`mandelbulb_volume(res, power, max_iter, bound)` returns a 3D occupancy mask for a finite grid, while `mandelbulb_slice` remains the 2D view.
 - Lower powers ($n = 2, 3$) produce different axial symmetries
 - The iteration requires careful handling of $\arccos$ to avoid numerical errors
 - The slice plane passes through the main "bulb" structure
@@ -374,6 +380,12 @@ $$q^2 = (x^2 - y^2 - z^2 - w^2) + 2xy\,i + 2xz\,j + 2xw\,k$$
 
 **Parameters:**
 - `c`: the quaternion Julia parameter
+
+`quaternion_julia_3d_slice(res, max_iter, w_slice, c, bound)` fixes one quaternion coordinate and returns a 3D voxel slice; `quaternion_julia_slice` provides a 2D slice.
+
+### 2.25 Bicomplex Mandelbrot Slice
+
+Bicomplex numbers use commuting imaginary units $i^2=j^2=-1$ and basis $1,i,j,ij$. For components $(a,b,c,d)$, squaring gives $(a^2-b^2-c^2+d^2,\;2ab-2cd,\;2ac-2bd,\;2ad+2bc)$. `bicomplex_mandelbrot_slice` iterates $z\leftarrow z^2+c$ from zero in a 2D parameter slice of the 4D bicomplex parameter space and returns escape counts.
 - `slice_dim`: which dimension is sliced (`'w'` by default)
 - `slice_val`: the fixed value for that dimension
 
@@ -599,6 +611,10 @@ The chaos game algorithm renders the attractor of an IFS without explicitly comp
 
 The orbit is dense in the attractor almost surely.
 
+#### General Affine IFS Attractor
+
+`general_affine_ifs_attractor(maps, n_points, probabilities, burn_in, rng, initial)` samples a planar affine IFS. Each map is stored as a $2\times3$ array $[[a,b,t_x],[c,d,t_y]]$ and applies $(x,y)\mapsto(ax+by+t_x,cx+dy+t_y)$. Use contractive maps for the standard IFS attractor setting. The CLI demonstrates it with three Sierpiński maps.
+
 ### 4.2 Barnsley Fern
 
 **Maps (probabilities in parentheses):**
@@ -612,6 +628,8 @@ $$f_4(x, y) = (-0.15x + 0.28y, 0.26x + 0.24y + 0.44) \quad (p = 0.06)$$
 - $\dim_H \approx 1.85$
 - The probabilities are chosen to produce uniform point density
 - Discovered by Michael Barnsley, who proved the collage theorem underlying fractal image compression
+
+The same four-map IFS is also available under the descriptive name `black_spleenwort_fern`; it represents the Barnsley fern / black spleenwort construction.
 
 ### 4.3 Sierpiński Triangle
 
@@ -653,6 +671,8 @@ $$\text{angle}_{k+1} = \text{angle}_k \pm \theta$$
 - `ratio`: length scaling factor (tree: 0.7, canopy: 0.72)
 
 **Note:** The fractal canopy applies random perturbations ($\pm 10^\circ$ to spread, $\pm 0.05$ to ratio) at each branch, making it a *stochastic* IFS.
+
+`binary_fractal_tree` names the deterministic two-child construction explicitly. `ternary_fractal_tree` uses three children at each node, at offsets $-\theta$, $0$, and $+\theta$. `cactus_fractal` is a stylized recursive cactus drawing with a vertical trunk and paired arms; this is a geometric construction rather than a uniquely standardized cactus fractal.
 
 ### 4.6 Chaos Game Polygon
 
@@ -1435,6 +1455,8 @@ $$f_1(x) = (x/2, y/2), \quad f_2(x) = (x/2 + 1/2, y/2), \quad f_3(x) = (x/2, y/2
 - Has zero volume
 - Unlike the Menger sponge, it is totally disconnected
 
+`cantor_cube(order)` is the named 3D Cantor dust alias for this same corner-cube construction.
+
 ### 11.3 Koch Tetrahedron
 
 **Definition:** A 3D generalization of the Koch curve. Starting from a regular tetrahedron, each face is subdivided and a smaller tetrahedron is erected on the central triangle.
@@ -1472,6 +1494,30 @@ $$f_1(x) = (x/2, y/2), \quad f_2(x) = (x/2 + 1/2, y/2), \quad f_3(x) = (x/2, y/2
 **Properties:**
 - Less symmetric than the cubic fractals but reflects hexagonal crystal symmetry
 - The 3D hexaflake has $\dim_H = \log 7 / \log 3 \approx 1.7712$ in its primary plane, with fractal structure in the third dimension
+
+### 11.7 Jerusalem Cube
+
+Each cube is replaced by eight corner cubes of side ratio $r=\sqrt2-1$ and twelve edge cubes of side ratio $r^2$. `jerusalem_cube(order)` returns the recursive cube origins and side lengths. This construction uses an irrational scale, unlike the integer-grid Menger sponge.
+
+### 11.8 Three-Dimensional Vicsek Fractal
+
+Subdivide a cube into $3^3$ cells and keep the center cell plus the six face-center cells. `vicsek_fractal_3d(order)` returns the resulting Boolean voxel mask.
+
+### 11.9 Three-Dimensional Koch Surface
+
+`koch_surface(order)` exposes the package's tetrahedral Koch construction as its triangular face mesh. The 3D Koch surface name covers multiple possible constructions; this API uses the stated tetrahedral variant.
+
+### 11.10 Kaleidoscopic IFS
+
+`kaleidoscopic_ifs(n_points, scale, rng)` samples a six-map affine IFS whose translations lie on the positive and negative coordinate axes. This compact implementation gives an octahedrally symmetric KIFS-style point cloud.
+
+### 11.11 Three-Dimensional Apollonian Sphere Packing
+
+`apollonian_sphere_packing(levels)` starts from four equal mutually tangent spheres inside a unit enclosing sphere, then inserts spheres into tetrahedral gaps using the three-dimensional Soddy–Gossett curvature relation. It returns center coordinates and signed radii; the enclosing sphere has negative radius by convention.
+
+### 11.12 Octahedral Fractal
+
+`octahedral_fractal(order)` returns centers generated by recursively placing six half-scale copies in the positive and negative coordinate directions. The output is a finite point approximation of this octahedrally symmetric construction.
 
 ---
 

@@ -37,6 +37,165 @@ def cantor_cheese(order: int = 3) -> np.ndarray:
     return voxels
 
 
+def cantor_cube(order: int = 3) -> np.ndarray:
+    """Return the 3D Cantor dust (Cantor cube), also called Cantor cheese."""
+    return cantor_cheese(order)
+
+
+def vicsek_fractal_3d(order: int = 3) -> np.ndarray:
+    """Build the 3D Vicsek cross by keeping seven of each 3-by-3-by-3 block."""
+    if order < 0:
+        raise ValueError("order must be non-negative")
+    size = 3**order
+    voxels = np.zeros((size, size, size), dtype=bool)
+    kept = [(1, 1, 1), (0, 1, 1), (2, 1, 1), (1, 0, 1), (1, 2, 1), (1, 1, 0), (1, 1, 2)]
+
+    def fill(depth: int, ox: int, oy: int, oz: int) -> None:
+        if depth == 0:
+            voxels[ox, oy, oz] = True
+            return
+        step = 3 ** (depth - 1)
+        for ix, iy, iz in kept:
+            fill(depth - 1, ox + ix * step, oy + iy * step, oz + iz * step)
+
+    fill(order, 0, 0, 0)
+    return voxels
+
+
+def jerusalem_cube(order: int = 2) -> list[tuple[float, float, float, float]]:
+    """Return cube origins and edge lengths for the recursive Jerusalem cube.
+
+    Each cube is replaced by eight corner cubes of edge ratio ``sqrt(2)-1``
+    and twelve smaller edge cubes of ratio ``(sqrt(2)-1)**2``.
+    """
+    if order < 0:
+        raise ValueError("order must be non-negative")
+    cubes = [(0.0, 0.0, 0.0, 1.0)]
+    ratio = np.sqrt(2) - 1
+    small_ratio = ratio**2
+    for _ in range(order):
+        refined = []
+        for x, y, z, size in cubes:
+            corner_size = ratio * size
+            edge_size = small_ratio * size
+            for ix in (0.0, 1 - ratio):
+                for iy in (0.0, 1 - ratio):
+                    for iz in (0.0, 1 - ratio):
+                        refined.append((x + ix * size, y + iy * size, z + iz * size, corner_size))
+            edge_start = ratio * size
+            edge_positions = (0.0, 1 - ratio)
+            for a in edge_positions:
+                for b in edge_positions:
+                    refined.extend(
+                        [
+                            (x + edge_start, y + a * size, z + b * size, edge_size),
+                            (x + a * size, y + edge_start, z + b * size, edge_size),
+                            (x + a * size, y + b * size, z + edge_start, edge_size),
+                        ]
+                    )
+        cubes = refined
+    return cubes
+
+
+def koch_surface(order: int = 3) -> list[np.ndarray]:
+    """Return the triangular faces of the package's tetrahedral Koch surface."""
+    return koch_tetrahedron(order)
+
+
+def kaleidoscopic_ifs(
+    n_points: int = 100000, scale: float = 0.42, rng: np.random.Generator | None = None
+) -> np.ndarray:
+    """Sample a six-map, octahedrally symmetric 3D affine IFS.
+
+    This is a compact point-cloud KIFS-style construction with maps centered
+    on the positive and negative coordinate axes.
+    """
+    if n_points < 0 or not 0 < scale < 0.5:
+        raise ValueError("n_points must be non-negative and scale must lie between 0 and 0.5")
+    rng = np.random.default_rng() if rng is None else rng
+    translations = np.array(
+        [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], dtype=np.float64
+    ) * (1 - scale)
+    point = np.zeros(3, dtype=np.float64)
+    points = np.empty((n_points, 3), dtype=np.float64)
+    for index in range(n_points + 20):
+        point = scale * point + translations[rng.integers(6)]
+        if index >= 20:
+            points[index - 20] = point
+    return points
+
+
+def octahedral_fractal(order: int = 5) -> np.ndarray:
+    """Return centers of recursively placed octahedral copies as an ``(n,3)`` array."""
+    if order < 0:
+        raise ValueError("order must be non-negative")
+    points = np.zeros((1, 3), dtype=np.float64)
+    directions = np.array(
+        [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], dtype=np.float64
+    )
+    for _ in range(order):
+        points = ((points[:, None, :] + directions[None, :, :]) / 2).reshape(-1, 3)
+    return points
+
+
+def apollonian_sphere_packing(levels: int = 2) -> tuple[np.ndarray, np.ndarray]:
+    """Generate sphere centers and signed radii for a 3D Apollonian packing.
+
+    The seed is four equal mutually tangent spheres inside a unit enclosing
+    sphere. Each recursive step inserts a sphere into a curvilinear tetrahedral
+    gap using the 3D Soddy–Gossett curvature relation.
+    """
+    if levels < 0:
+        raise ValueError("levels must be non-negative")
+    inner_radius = 1 / (1 + np.sqrt(6) / 2)
+    center_radius = 1 - inner_radius
+    directions = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], dtype=np.float64) / np.sqrt(3)
+    centers = [np.zeros(3)] + [center_radius * direction for direction in directions]
+    radii = [-1.0] + [inner_radius] * 4
+    gaps = []
+    for opposite in range(5):
+        boundary = tuple(i for i in range(5) if i != opposite)
+        gaps.append((boundary, opposite))
+
+    for _ in range(levels):
+        next_gaps = []
+        for boundary, opposite in gaps:
+            curvatures = np.array([1 / radii[index] for index in boundary])
+            new_curvature = 2 * np.sum(curvatures) - 1 / radii[opposite]
+            if new_curvature <= 0:
+                continue
+            new_radius = 1 / new_curvature
+            reference = boundary[0]
+            reference_center = centers[reference]
+            rows, rhs = [], []
+            for sphere_id in boundary[1:]:
+                current_center = centers[sphere_id]
+                current_radius = radii[sphere_id]
+                rows.append(2 * (current_center - reference_center))
+                rhs.append(
+                    np.dot(current_center, current_center)
+                    - np.dot(reference_center, reference_center)
+                    - current_radius**2
+                    + radii[reference]**2
+                    - 2 * new_radius * (current_radius - radii[reference])
+                )
+            try:
+                new_center = np.linalg.solve(np.asarray(rows), np.asarray(rhs))
+            except np.linalg.LinAlgError:
+                continue
+            if any(np.linalg.norm(new_center - old_center) < 1e-8 and abs(new_radius - old_radius) < 1e-8
+                   for old_center, old_radius in zip(centers, radii)):
+                continue
+            new_id = len(centers)
+            centers.append(new_center)
+            radii.append(new_radius)
+            for omitted in boundary:
+                child = tuple(sorted((set(boundary) - {omitted}) | {new_id}))
+                next_gaps.append((child, omitted))
+        gaps = next_gaps
+    return np.asarray(centers), np.asarray(radii)
+
+
 def hexaflake_3d(level: int = 3) -> np.ndarray:
     """Hexaflake 3D.
 

@@ -2,7 +2,7 @@
 
 # AIFractals
 
-**A comprehensive Python library of 137 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
+**A comprehensive Python library of 155 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
 *Built for exploration, education, and reference.*
 
@@ -66,19 +66,19 @@ Rendered images are saved under `~/.aifractals/images` by default. Set
 
 | Category | Module | Count | Notable Examples |
 |---|---|---|---|
-| Escape Time | `escape_time` | 23 | Mandelbrot, Julia, Newton-method basins, Nova, transcendental Newton |
+| Escape Time | `escape_time` | 25 | Mandelbrot, Julia, Newton-method basins, Nova, bicomplex slice |
 | Attractors | `attractors` | 30 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
 | L-Systems | `lsystems` | 18 | Dragon variants, Koch, Wunderlich, Z-order |
-| IFS | `ifs` | 12 | Barnsley Fern, Twin Dragon, Sierpinski Triangle, Apollonian Gasket |
+| IFS | `ifs` | 17 | Barnsley and black spleenwort ferns, affine IFS, binary/ternary trees, cactus |
 | Number Theory | `number_theory` | 18 | Cantor sets and dust, Ulam Spiral, Ford Circles, Stern-Brocot |
 | Cellular Automata | `cellular_automata` | 6 | Game of Life, Langton's Ant, Rule 30 |
 | Stochastic | `stochastic` | 5 | DLA, Fractional Brownian Motion, Plasma |
 | Physics | `physics` | 5 | Sandpile, Gray-Scott, Ising Model |
 | Tilings & Geometric | `tilings_geometric` | 9 | Penrose, Sierpinski Carpet, Hexaflake, Pentaflake |
-| 3D | `threed` | 6 | Menger Sponge, Koch Tetrahedron, Sierpinski Pyramid |
+| 3D | `threed` + `escape_time` | 17 | Menger and Jerusalem cubes, 3D Vicsek, Apollonian spheres, octahedral fractal |
 | Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
 
-**Total: 137 implementations**
+**Total: 155 implementations**
 
 ---
 

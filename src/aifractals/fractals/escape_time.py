@@ -171,6 +171,19 @@ def julia(
     return div
 
 
+def fractal_dendrite(
+    h: int = 800,
+    w: int = 1000,
+    max_iter: int = 256,
+    x_min: float = -2,
+    x_max: float = 2,
+    y_min: float = -2,
+    y_max: float = 2,
+) -> np.ndarray:
+    """Render the quadratic Julia dendrite for ``z**2 + i``."""
+    return julia(h, w, 1j, max_iter, x_min, x_max, y_min, y_max)
+
+
 def lyapunov(res: int = 500, seq: str = "AB", n_iter: int = 500, discard: int = 100) -> np.ndarray:
     """Generate the Lyapunov fractal.
 
@@ -299,6 +312,121 @@ def mandelbox_slice(
         div_changed = diverged & (div == max_iter)
         div[div_changed] = i
 
+    return div
+
+
+def mandelbox_volume(
+    res: int = 48, max_iter: int = 24, scale: float = 2.0, bound: float = 1.5
+) -> np.ndarray:
+    """Return a voxel mask for a 3D Mandelbox parameter-space approximation."""
+    if res < 2 or max_iter < 1 or bound <= 0:
+        raise ValueError("res must be at least 2, max_iter positive, and bound positive")
+    axis = np.linspace(-bound, bound, res)
+    cx, cy, cz = np.meshgrid(axis, axis, axis, indexing="ij")
+    zx, zy, zz = cx.copy(), cy.copy(), cz.copy()
+    active = np.ones(cx.shape, dtype=bool)
+    for _ in range(max_iter):
+        zx = np.where(zx > 1, 2 - zx, np.where(zx < -1, -2 - zx, zx))
+        zy = np.where(zy > 1, 2 - zy, np.where(zy < -1, -2 - zy, zy))
+        zz = np.where(zz > 1, 2 - zz, np.where(zz < -1, -2 - zz, zz))
+        radius_sq = zx**2 + zy**2 + zz**2
+        fold = np.where(radius_sq < 0.25, 4.0, np.where(radius_sq < 1.0, 1.0 / np.maximum(radius_sq, 1e-12), 1.0))
+        next_x, next_y, next_z = scale * fold * zx + cx, scale * fold * zy + cy, scale * fold * zz + cz
+        next_active = np.sqrt(next_x**2 + next_y**2 + next_z**2) <= 100.0
+        zx, zy, zz = np.where(active, next_x, zx), np.where(active, next_y, zy), np.where(active, next_z, zz)
+        active &= next_active
+    return active
+
+
+def amazing_box_volume(res: int = 48, max_iter: int = 24, bound: float = 1.5) -> np.ndarray:
+    """Render an Amazing Box variant using the Mandelbox map at scale ``-1.5``."""
+    return mandelbox_volume(res=res, max_iter=max_iter, scale=-1.5, bound=bound)
+
+
+def mandelbulb_volume(res: int = 48, power: int = 8, max_iter: int = 24, bound: float = 1.5) -> np.ndarray:
+    """Return a voxel mask approximating the 3D Mandelbulb parameter set."""
+    if res < 2 or power < 2 or max_iter < 1 or bound <= 0:
+        raise ValueError("res and power must be at least 2, max_iter and bound positive")
+    axis = np.linspace(-bound, bound, res)
+    cx, cy, cz = np.meshgrid(axis, axis, axis, indexing="ij")
+    zx = np.zeros_like(cx)
+    zy = np.zeros_like(cy)
+    zz = np.zeros_like(cz)
+    active = np.ones(cx.shape, dtype=bool)
+    for _ in range(max_iter):
+        radius = np.sqrt(zx**2 + zy**2 + zz**2)
+        theta = np.arccos(np.clip(np.divide(zz, radius, out=np.zeros_like(zz), where=radius > 0), -1, 1))
+        phi = np.arctan2(zy, zx)
+        radius_power = np.where(active, np.minimum(radius, 2.0) ** power, 0.0)
+        with np.errstate(over="ignore", invalid="ignore"):
+            next_x = radius_power * np.sin(power * theta) * np.cos(power * phi) + cx
+            next_y = radius_power * np.sin(power * theta) * np.sin(power * phi) + cy
+            next_z = radius_power * np.cos(power * theta) + cz
+        next_active = active & (np.sqrt(next_x**2 + next_y**2 + next_z**2) <= 2.0)
+        zx = np.where(next_active, next_x, zx)
+        zy = np.where(next_active, next_y, zy)
+        zz = np.where(next_active, next_z, zz)
+        active = next_active
+    return active
+
+
+def quaternion_julia_3d_slice(
+    res: int = 40,
+    max_iter: int = 24,
+    w_slice: float = 0.0,
+    c: tuple[float, float, float, float] = (-0.2, 0.7, 0.0, 0.0),
+    bound: float = 1.5,
+) -> np.ndarray:
+    """Return a 3D voxel slice of a quaternion Julia set at fixed fourth coordinate."""
+    if res < 2 or max_iter < 1 or bound <= 0 or len(c) != 4:
+        raise ValueError("res, max_iter, bound, or quaternion parameter is invalid")
+    axis = np.linspace(-bound, bound, res)
+    x, y, z = np.meshgrid(axis, axis, axis, indexing="ij")
+    w = np.full_like(x, w_slice)
+    ca, cb, cc, cd = c
+    active = np.ones(x.shape, dtype=bool)
+    for _ in range(max_iter):
+        a2 = x**2 - y**2 - z**2 - w**2 + ca
+        b2 = 2 * x * y + cb
+        c2 = 2 * x * z + cc
+        d2 = 2 * x * w + cd
+        norm = np.sqrt(a2**2 + b2**2 + c2**2 + d2**2)
+        active &= norm <= 2.0
+        x, y, z, w = np.where(active, a2, x), np.where(active, b2, y), np.where(active, c2, z), np.where(active, d2, w)
+    return active
+
+
+def bicomplex_mandelbrot_slice(
+    res: int = 500,
+    max_iter: int = 100,
+    x_min: float = -2,
+    x_max: float = 2,
+    y_min: float = -2,
+    y_max: float = 2,
+    j_slice: float = 0.0,
+    ij_slice: float = 0.0,
+) -> np.ndarray:
+    """Render a 2D slice of the 4D bicomplex Mandelbrot parameter set."""
+    x_axis = np.linspace(x_min, x_max, res)
+    y_axis = np.linspace(y_min, y_max, res)
+    ca, cb = np.meshgrid(x_axis, y_axis)
+    cc = np.full_like(ca, j_slice)
+    cd = np.full_like(ca, ij_slice)
+    a = np.zeros_like(ca)
+    b = np.zeros_like(cb)
+    c = np.zeros_like(cc)
+    d = np.zeros_like(cd)
+    div = np.full(ca.shape, max_iter, dtype=np.int32)
+    active = np.ones(ca.shape, dtype=bool)
+    for index in range(max_iter):
+        a2 = a**2 - b**2 - c**2 + d**2 + ca
+        b2 = 2 * (a * b - c * d) + cb
+        c2 = 2 * (a * c - b * d) + cc
+        d2 = 2 * (a * d + b * c) + cd
+        escaped = active & (np.sqrt(a2**2 + b2**2 + c2**2 + d2**2) > 2.0)
+        div[escaped & (div == max_iter)] = index
+        active &= ~escaped
+        a, b, c, d = np.where(active, a2, a), np.where(active, b2, b), np.where(active, c2, c), np.where(active, d2, d)
     return div
 
 

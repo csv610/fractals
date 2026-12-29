@@ -1,6 +1,6 @@
 # Fractals — Encyclopedia of Every Implementation
 
-> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 137 implementations.
+> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 155 implementations.
 
 ---
 
@@ -61,6 +61,9 @@
 - Julia and Fatou independently developed the theory while hospitalized for war injuries, without computers.
 
 **Importance:** Julia sets are fundamental to complex dynamics. They form the boundary between bounded and unbounded orbits and are deeply connected to the Mandelbrot set. Their study is essential for understanding dynamical systems, iteration theory, and chaos.
+
+### Fractal Dendrite
+For the quadratic Julia family $z\mapsto z^2+c$, the library's `fractal_dendrite` fixes $c=i$. This parameter gives a connected, tree-like Julia set with empty interior; the function is a named rendering wrapper around the general Julia routine.
 
 ---
 
@@ -182,6 +185,8 @@ The library's `newton_fractal` renders the basins of $z^3-1$ and labels nonconve
 
 **Importance:** The Mandelbox is a milestone in 3D fractal exploration, proving that non-trivial folding operations can produce recognizable, structural shapes. It influenced the entire 3D fractal rendering community.
 
+The package provides a 3D voxel approximation in `mandelbox_volume`; `amazing_box_volume` uses a scale of -1.5 as a named Mandelbox variant.
+
 ---
 
 ### Mandelbulb
@@ -201,6 +206,8 @@ The library's `newton_fractal` renders the basins of $z^3-1$ and labels nonconve
 - It requires ray marching with distance estimation for efficient rendering.
 
 **Importance:** The Mandelbulb inspired a global community of 3D fractal artists (the "fractal forum" movement). It demonstrated that 3D fractal exploration is a rich, viable field and sparked the development of dedicated rendering software like Mandelbulb 3D and Fragmentarium.
+
+`mandelbulb_volume` samples a bounded 3D parameter grid; `mandelbulb_slice` gives a 2D cross-section.
 
 ---
 
@@ -327,6 +334,11 @@ The implementation is exposed as `nova_fractal` in the escape-time module and CL
 - Quaternion multiplication is non-commutative (a × b ≠ b × a), adding rich complexity.
 
 **Importance:** Quaternion Julia sets were the first serious attempt at 3D+ fractals, laying the groundwork for the Mandelbulb and other modern 3D fractals.
+
+`quaternion_julia_3d_slice` fixes the fourth coordinate and returns a 3D voxel slice, while `quaternion_julia_slice` returns a 2D slice.
+
+### Bicomplex Mandelbrot Slice
+`bicomplex_mandelbrot_slice` iterates $z\mapsto z^2+c$ in the four-real-dimensional bicomplex algebra and returns escape counts for a configurable 2D parameter slice. Bicomplex units commute, unlike quaternion units; the four component update is documented in Chapter 2.
 
 ---
 
@@ -628,6 +640,9 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 
 **Importance:** The Barnsley Fern is the most famous example of the Collage Theorem and IFS theory. It demonstrated that entire natural objects could be encoded in just kilobytes of data, laying the foundation for fractal compression.
 
+### Black Spleenwort Fern
+The library's `black_spleenwort_fern` name selects the same four-map Barnsley fern IFS, whose maps were designed to resemble *Asplenium adiantum-nigrum*. It is a named botanical rendering of the Barnsley fern construction, not a second independent IFS.
+
 ---
 
 ### Sierpiński Triangle (Gasket)
@@ -699,6 +714,14 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 - The Pythagorean tree uses right triangles and squares, creating "leaves" of filled squares.
 - The tree is named after Pythagoras because the branches meet at right angles.
 - Some parameter values produce trees that overlap themselves; others produce space-filling patterns.
+
+`binary_fractal_tree` names the existing two-child branching model. `ternary_fractal_tree` adds three children at each node with headings offset by $-\theta$, $0$, and $+\theta$.
+
+### Cactus Fractal
+`cactus_fractal` builds a stylized recursive cactus from a vertical trunk and paired arms. There is no single standard construction implied by this name; the package documents the exact drawing rule used here.
+
+### General Affine IFS Attractor
+`general_affine_ifs_attractor` accepts any finite collection of planar affine maps in $2\times3$ form, optional sampling probabilities, burn-in, and a reproducible random generator. When the maps are contractions, the chaos-game orbit samples their IFS attractor.
 
 ---
 
@@ -1946,6 +1969,8 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 - The Cantor cheese is a natural 3D extension of the Cantor set.
 - Its fractal dimension can be tuned by varying the removal pattern.
 
+`cantor_cube` is the package's explicit name for this same retained-corner, 3D Cantor dust construction.
+
 ---
 
 ### Hexaflake 3D
@@ -1990,6 +2015,24 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 - The tetrahedron has fractal dimension log(4)/log(2) = 2.
 - It has zero volume.
 - The structure is surprisingly strong for its weight.
+
+### Jerusalem Cube
+`jerusalem_cube(order)` returns the finite-stage cube list for a 20-piece recursive construction: eight corner cubes scaled by $\sqrt2-1$ and twelve edge cubes scaled by $(\sqrt2-1)^2$.
+
+### Three-Dimensional Vicsek Fractal
+`vicsek_fractal_3d(order)` keeps the center voxel and six face-center voxels in each 3-by-3-by-3 subdivision, returning a Boolean volume.
+
+### Three-Dimensional Koch Surface
+`koch_surface(order)` returns the triangular mesh from the package's tetrahedral Koch variant. Other Koch-surface constructions use different face replacement rules.
+
+### Kaleidoscopic IFS
+`kaleidoscopic_ifs` samples a six-map affine system with axis-aligned translations and octahedral symmetry. This implementation returns a point-cloud construction.
+
+### Three-Dimensional Apollonian Sphere Packing
+`apollonian_sphere_packing(levels)` starts with four mutually tangent spheres inside an enclosing sphere and recursively fills tetrahedral gaps. It returns sphere centers and signed radii using the three-dimensional Soddy–Gossett relation.
+
+### Octahedral Fractal
+`octahedral_fractal(order)` returns the point centers for repeated half-scale copies placed in six axial directions.
 
 ---
 
@@ -2068,4 +2111,4 @@ Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_poin
 
 ---
 
-*Generated from the AIFractals project — 137 fractal implementations organized across 11 categories.*
+*Generated from the AIFractals project — 155 fractal implementations organized across 11 categories.*

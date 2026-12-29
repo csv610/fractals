@@ -63,6 +63,58 @@ def barnsley_fern(n: int = 100000, rng: np.random.Generator | None = None) -> tu
     return np.array(xs), np.array(ys)
 
 
+def black_spleenwort_fern(
+    n: int = 100000, rng: np.random.Generator | None = None
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return the Barnsley IFS rendering of a black spleenwort fern."""
+    return barnsley_fern(n=n, rng=rng)
+
+
+def general_affine_ifs_attractor(
+    maps: np.ndarray,
+    n_points: int = 100000,
+    probabilities: np.ndarray | None = None,
+    burn_in: int = 20,
+    rng: np.random.Generator | None = None,
+    initial: tuple[float, float] = (0.0, 0.0),
+) -> tuple[np.ndarray, np.ndarray]:
+    """Sample a planar affine IFS specified by ``(count, 2, 3)`` maps.
+
+    Each map stores ``[[a, b, tx], [c, d, ty]]`` and applies
+    ``(x, y) -> (a*x + b*y + tx, c*x + d*y + ty)``. The caller supplies
+    contractions to obtain the usual Hutchinson IFS attractor.
+    """
+    transforms = np.asarray(maps, dtype=np.float64)
+    if transforms.ndim != 3 or transforms.shape[1:] != (2, 3) or transforms.shape[0] == 0:
+        raise ValueError("maps must have shape (n_maps, 2, 3) with at least one map")
+    if not np.all(np.isfinite(transforms)):
+        raise ValueError("maps must contain only finite values")
+    if n_points < 0 or burn_in < 0:
+        raise ValueError("n_points and burn_in must be non-negative")
+    if probabilities is None:
+        weights = np.full(transforms.shape[0], 1 / transforms.shape[0])
+    else:
+        weights = np.asarray(probabilities, dtype=np.float64)
+        if weights.shape != (transforms.shape[0],) or np.any(weights < 0) or not np.all(np.isfinite(weights)):
+            raise ValueError("probabilities must be finite, non-negative, and match the map count")
+        if weights.sum() <= 0:
+            raise ValueError("probabilities must have positive sum")
+        weights = weights / weights.sum()
+
+    rng = np.random.default_rng() if rng is None else rng
+    point = np.asarray(initial, dtype=np.float64)
+    if point.shape != (2,) or not np.all(np.isfinite(point)):
+        raise ValueError("initial must contain two finite coordinates")
+    choices = rng.choice(transforms.shape[0], size=n_points + burn_in, p=weights)
+    points = np.empty((n_points, 2), dtype=np.float64)
+    for index, choice in enumerate(choices):
+        matrix = transforms[choice]
+        point = matrix[:, :2] @ point + matrix[:, 2]
+        if index >= burn_in:
+            points[index - burn_in] = point
+    return points[:, 0], points[:, 1]
+
+
 def twin_dragon(n_points: int = 150000, rng: np.random.Generator | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Sample the twin-dragon tile using its two-map iterated function system.
 
@@ -171,6 +223,76 @@ def fractal_tree(
         branch(o - 1, x2, y2, a - spread, l * ratio)
 
     branch(order, x, y, angle, length)
+    return lines
+
+
+def binary_fractal_tree(
+    order: int = 10,
+    x: float = 0,
+    y: float = 0,
+    angle: float = 90,
+    length: float = 1,
+    spread: float = 30,
+    ratio: float = 0.7,
+) -> list:
+    """Generate a binary branching tree; a named wrapper for ``fractal_tree``."""
+    return fractal_tree(order, x, y, angle, length, spread, ratio)
+
+
+def ternary_fractal_tree(
+    order: int = 8,
+    x: float = 0,
+    y: float = 0,
+    angle: float = 90,
+    length: float = 1,
+    spread: float = 30,
+    ratio: float = 0.62,
+) -> list:
+    """Generate a deterministic tree with three children at each branch."""
+    lines = []
+
+    def branch(depth: int, start_x: float, start_y: float, heading: float, size: float) -> None:
+        if depth <= 0 or size < 0.001:
+            return
+        end_x = start_x + size * np.cos(np.radians(heading))
+        end_y = start_y + size * np.sin(np.radians(heading))
+        lines.append(((start_x, start_y), (end_x, end_y)))
+        for offset in (-spread, 0, spread):
+            branch(depth - 1, end_x, end_y, heading + offset, size * ratio)
+
+    branch(order, x, y, angle, length)
+    return lines
+
+
+def cactus_fractal(
+    order: int = 5,
+    x: float = 0,
+    y: float = 0,
+    height: float = 1,
+    spread: float = 55,
+    ratio: float = 0.55,
+) -> list:
+    """Generate a stylized recursive cactus from a trunk and paired arms.
+
+    This is a geometric cactus drawing construction, not a canonical unique
+    cactus fractal. Each level adds a central stem and two upward-curving arms.
+    """
+    lines = []
+
+    def stem(start_x: float, start_y: float, heading: float, size: float, depth: int) -> None:
+        if depth <= 0 or size < 0.001:
+            return
+        end_x = start_x + size * np.cos(np.radians(heading))
+        end_y = start_y + size * np.sin(np.radians(heading))
+        lines.append(((start_x, start_y), (end_x, end_y)))
+        if depth > 1:
+            joint_x = start_x + 0.62 * (end_x - start_x)
+            joint_y = start_y + 0.62 * (end_y - start_y)
+            stem(joint_x, joint_y, heading + spread, size * ratio, depth - 1)
+            stem(joint_x, joint_y, heading - spread, size * ratio, depth - 1)
+            stem(end_x, end_y, heading, size * ratio, depth - 1)
+
+    stem(x, y, 90, height, order)
     return lines
 
 

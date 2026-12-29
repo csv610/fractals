@@ -10,6 +10,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from aifractals.fractals import (
     attractors,
@@ -31,6 +32,7 @@ from aifractals.utils.render import (
     plot_grid,
     plot_lines,
     plot_scatter,
+    plot_voxels,
     save_figure,
     setup_backend,
 )
@@ -80,7 +82,11 @@ def _make_attractor_3d(fn: Callable[..., tuple[np.ndarray, np.ndarray, np.ndarra
 
 def _make_grid(fn: Callable[..., np.ndarray], name: str, **kw: object) -> None:
     grid = fn()
-    plot_grid(grid, title=name.replace("_", " ").title(), **kw)
+    title = name.replace("_", " ").title()
+    if grid.ndim == 3:
+        plot_voxels(grid.astype(bool), title=title)
+    else:
+        plot_grid(grid, title=title, **kw)
     save_figure(_output_path(name))
     print(f"Saved {name}.png")
 
@@ -133,6 +139,8 @@ def _register_escape_time() -> None:
         ("newton_fractal", (-2, 2, -2, 2), None),
         ("halley_fractal", (-2, 2, -2, 2), None),
         ("nova_fractal", (-2, 2, -2, 2), "viridis"),
+        ("fractal_dendrite", (-2, 2, -2, 2), None),
+        ("bicomplex_mandelbrot_slice", (-2, 2, -2, 2), "inferno"),
         ("householder_fractal", (-2, 2, -2, 2), None),
         ("schroder_fractal", (-2, 2, -2, 2), None),
         ("chebyshev_fractal", (-2, 2, -2, 2), None),
@@ -177,10 +185,37 @@ def _register_lsystems() -> None:
         registry["peano_curve"] = lambda: _make_scatter(lsystems.peano_curve, "peano_curve")
 
 
+def _render_branch_tree(fn: Callable[..., list], name: str) -> None:
+    lines = fn()
+    plot_lines([(x1, y1, x2, y2) for (x1, y1), (x2, y2) in lines], name)
+    save_figure(_output_path(name.lower().replace(" ", "_")))
+    print(f"Saved {name.lower().replace(' ', '_')}.png")
+
+
+def _render_3d_points(points: np.ndarray, name: str) -> None:
+    fig = plt.figure(figsize=(10, 10))
+    ax = fig.add_subplot(111, projection="3d")
+    ax.scatter(points[:, 0], points[:, 1], points[:, 2], s=0.2, c="steelblue", alpha=0.7)
+    ax.set_title(name)
+    ax.set_box_aspect((1, 1, 1))
+    ax.axis("off")
+    save_figure(_output_path(name.lower().replace(" ", "_")))
+
+
+def _render_jerusalem_cubes(cubes: list[tuple[float, float, float, float]]) -> None:
+    ax = plt.figure(figsize=(10, 10)).add_subplot(111, projection="3d")
+    for x, y, z, size in cubes:
+        ax.bar3d(x, y, z, size, size, size, color="steelblue", alpha=0.55, linewidth=0.05)
+    ax.set_box_aspect((1, 1, 1))
+    ax.axis("off")
+    save_figure(_output_path("jerusalem_cube"))
+
+
 def _register_ifs() -> None:
     registry = FRACTAL_REGISTRY["ifs"]
     for name in [
         "barnsley_fern",
+        "black_spleenwort_fern",
         "twin_dragon",
         "apollonian_gasket",
         "ifs_coral",
@@ -207,6 +242,20 @@ def _register_ifs() -> None:
             lambda: ifs.chaos_game_polygon(n=50000, sides=5, r=0.618), "chaos_game_polygon", markersize=0.1
         )
 
+    if hasattr(ifs, "general_affine_ifs_attractor"):
+        affine_sierpinski_maps = np.array(
+            [
+                [[0.5, 0, 0], [0, 0.5, 0]],
+                [[0.5, 0, 0.5], [0, 0.5, 0]],
+                [[0.5, 0, 0.25], [0, 0.5, np.sqrt(3) / 4]],
+            ]
+        )
+        registry["general_affine_ifs_attractor"] = lambda: _make_scatter(
+            lambda: ifs.general_affine_ifs_attractor(affine_sierpinski_maps, n_points=100000),
+            "general_affine_ifs_attractor",
+            markersize=0.1,
+        )
+
     if hasattr(ifs, "fractal_tree"):
 
         def _render_fractal_tree() -> None:
@@ -216,6 +265,9 @@ def _register_ifs() -> None:
             print("Saved fractal_tree.png")
 
         registry["fractal_tree"] = _render_fractal_tree
+        registry["binary_fractal_tree"] = lambda: _render_branch_tree(ifs.binary_fractal_tree, "Binary Fractal Tree")
+        registry["ternary_fractal_tree"] = lambda: _render_branch_tree(ifs.ternary_fractal_tree, "Ternary Fractal Tree")
+        registry["cactus_fractal"] = lambda: _render_branch_tree(ifs.cactus_fractal, "Cactus Fractal")
 
     if hasattr(ifs, "fractal_canopy"):
 
@@ -458,11 +510,57 @@ def _register_tilings() -> None:
 
 def _register_3d() -> None:
     registry = FRACTAL_REGISTRY["3d"]
-
-    for name in ["menger_sponge", "cantor_cheese", "hexaflake_3d"]:
+    for name in ["menger_sponge", "cantor_cheese", "cantor_cube", "hexaflake_3d", "vicsek_fractal_3d"]:
         fn = getattr(threed, name, None)
         if fn:
-            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name.replace("_", " ").title())
+            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name)
+
+    for name in ["mandelbulb_volume", "mandelbox_volume", "amazing_box_volume", "quaternion_julia_3d_slice"]:
+        fn = getattr(escape_time, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name)
+
+    for name in ["kaleidoscopic_ifs", "octahedral_fractal"]:
+        fn = getattr(threed, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _render_3d_points(fn(), name.replace("_", " ").title())
+
+    if hasattr(threed, "jerusalem_cube"):
+        registry["jerusalem_cube"] = lambda: _render_jerusalem_cubes(threed.jerusalem_cube())
+
+    if hasattr(threed, "apollonian_sphere_packing"):
+
+        def _render_apollonian_spheres() -> None:
+            centers, radii = threed.apollonian_sphere_packing()
+            visible = radii > 0
+            fig = plt.figure(figsize=(10, 10))
+            ax = fig.add_subplot(111, projection="3d")
+            u, v = np.mgrid[0 : 2 * np.pi : 12j, 0 : np.pi : 8j]
+            for center, radius in zip(centers[visible], radii[visible]):
+                x = center[0] + radius * np.cos(u) * np.sin(v)
+                y = center[1] + radius * np.sin(u) * np.sin(v)
+                z = center[2] + radius * np.cos(v)
+                ax.plot_surface(x, y, z, color="steelblue", linewidth=0, alpha=0.45)
+            ax.set_box_aspect((1, 1, 1))
+            ax.axis("off")
+            save_figure(_output_path("apollonian_sphere_packing"))
+
+        registry["apollonian_sphere_packing"] = _render_apollonian_spheres
+
+    if hasattr(threed, "koch_surface"):
+
+        def _render_koch_surface() -> None:
+            triangles = threed.koch_surface()
+            ax = plt.figure(figsize=(10, 10)).add_subplot(111, projection="3d")
+            ax.add_collection3d(Poly3DCollection(triangles, facecolor="steelblue", edgecolor="white", linewidth=0.1))
+            ax.set_xlim(0, 1)
+            ax.set_ylim(0, 1)
+            ax.set_zlim(0, 1)
+            ax.set_box_aspect((1, 1, 1))
+            ax.axis("off")
+            save_figure(_output_path("koch_surface"))
+
+        registry["koch_surface"] = _render_koch_surface
 
 
 def _register_classic() -> None:

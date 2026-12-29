@@ -36,6 +36,8 @@ Karl Menger introduced the sponge in 1926~\cite{menger1926allgemeine} as a three
 
 The Cantor cheese is a 3D generalization of the Cantor set, but it produces a totally disconnected set rather than a connected one like the Menger sponge.
 
+The same corner-cube construction is also exposed by the API name \texttt{cantor\_cube}.
+
 \textbf{Why this matters:} A 3-D variant of the Cantor set showing recursive subtraction in volumetric space.
 
 \textbf{Construction:} Divide a cube into $3 \times 3 \times 3 = 27$ sub-cubes. Remove all sub-cubes where any coordinate is the middle position (index 1). Only the 8 corner cubes remain. Repeat.
@@ -167,3 +169,27 @@ The 3D hexaflake is shown in Figure~\ref{fig:hexaflake_3d}.
 \begin{remark}[Historical note]
 The 3D hexaflake generalizes the 2D hexaflake into three dimensions, but the retained prisms and their scale must be stated explicitly. Different extensions can have different dimensions; the planar value does not determine the volumetric value.
 \end{remark}
+
+\section{Jerusalem Cube}
+
+The Jerusalem cube uses an irrational similarity ratio $r=\sqrt2-1$. Each cube is replaced by eight corner cubes with side ratio $r$ and twelve edge cubes with side ratio $r^2$, since $2r+r^2=1$. The function \texttt{jerusalem\_cube(order)} returns the origin and edge length for each finite-stage cube. The irrational placement means the result is represented as a geometric cube list rather than an integer-grid voxel mask.
+
+\section{Three-Dimensional Vicsek Fractal}
+
+Subdivide a cube into $3\times3\times3$ cells and retain the center cell and the six face-center cells. Repeating the rule yields seven copies scaled by $1/3$ at each level. The function \texttt{vicsek\_fractal\_3d(order)} returns the finite Boolean voxel approximation.
+
+\section{Three-Dimensional Koch Surface}
+
+The term ``Koch surface'' is used for several constructions. Here \texttt{koch\_surface(order)} exposes the package's tetrahedral Koch construction as a triangular face mesh. The geometry is specified by the existing \texttt{koch\_tetrahedron} generator, so this name does not imply a unique general 3D Koch surface.
+
+\section{Kaleidoscopic IFS}
+
+The package provides a compact six-map affine IFS with translations on the positive and negative coordinate axes. Its map family has octahedral symmetry; \texttt{kaleidoscopic\_ifs(n\_points, scale, rng)} returns sampled points. This documented version is a symmetric affine point-cloud construction, not a ray-marched distance-estimator implementation.
+
+\section{Three-Dimensional Apollonian Sphere Packing}
+
+The implementation starts with four equal mutually tangent spheres inside a unit enclosing sphere. Each curvilinear tetrahedral gap receives another tangent sphere using the 3D Soddy--Gosset curvature relation. \texttt{apollonian\_sphere\_packing(levels)} returns sphere centers and signed radii; the negative radius marks the enclosing sphere in oriented-sphere convention.
+
+\section{Octahedral Fractal}
+
+The octahedral construction places six half-scale copies along the positive and negative coordinate axes. \texttt{octahedral\_fractal(order)} returns the finite-stage centers as a point array, suitable for plotting or downstream geometry construction.
