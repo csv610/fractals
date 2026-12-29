@@ -211,7 +211,7 @@ def _render_jerusalem_cubes(cubes: list[tuple[float, float, float, float]]) -> N
     save_figure(_output_path("jerusalem_cube"))
 
 
-def _register_ifs() -> None:
+def _register_ifs() -> None:  # noqa: PLR0912 - IFS renderers span several output types
     registry = FRACTAL_REGISTRY["ifs"]
     for name in [
         "barnsley_fern",
@@ -254,6 +254,23 @@ def _register_ifs() -> None:
             lambda: ifs.general_affine_ifs_attractor(affine_sierpinski_maps, n_points=100000),
             "general_affine_ifs_attractor",
             markersize=0.1,
+        )
+
+    if hasattr(ifs, "gosper_island"):
+        registry["gosper_island"] = lambda: _make_grid(ifs.gosper_island, "gosper_island", cmap="binary")
+
+    for name in ["fractal_rep_tile", "schottky_group"]:
+        fn = getattr(ifs, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_scatter(fn, name, markersize=0.1)
+
+    if hasattr(ifs, "levy_tapestry"):
+        registry["levy_tapestry"] = lambda: _make_curve(ifs.levy_tapestry, "levy_tapestry")
+
+    if hasattr(ifs, "fractal_substitution_tile"):
+        registry["fractal_substitution_tile"] = lambda: _make_grid(
+            lambda: ifs.fractal_substitution_tile({"A": ("AB", "BA"), "B": ("BA", "AB")}) == "A",
+            "fractal_substitution_tile", cmap="binary",
         )
 
     if hasattr(ifs, "fractal_tree"):
@@ -306,6 +323,9 @@ def _register_attractors() -> None:
         "rabinovich_fabrikant",
         "newton_leipnik",
         "burke_shaw",
+        "rucklidge",
+        "sprott_family",
+        "smale_williams_solenoid",
     ]:
         fn = getattr(attractors, name, None)
         if fn:
@@ -322,6 +342,7 @@ def _register_attractors() -> None:
         "tinkerbell",
         "gingerbreadman",
         "kaplan_yorke",
+        "zaslavskii_map",
         "tent_map",
         "circle_map",
         "duffing",
@@ -351,9 +372,28 @@ def _register_cellular_automata() -> None:
 
     if hasattr(cellular_automata, "ca_rule"):
         registry["ca_rule"] = lambda: _make_grid(cellular_automata.ca_rule, "ca_rule")
+        for rule in (22, 90, 150):
+            registry[f"rule_{rule}_fractal"] = lambda rule=rule: _make_grid(
+                lambda: cellular_automata.ca_rule(rule=rule), f"rule_{rule}_fractal", cmap="binary"
+            )
+
+    for name in [
+        "pascal_triangle_mod", "ulam_warburton", "fredkin_replicator", "additive_ca_2d",
+        "recursive_substitution_automaton",
+    ]:
+        fn = getattr(cellular_automata, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name, cmap="binary")
+
+    if hasattr(cellular_automata, "pascal_triangle_mod"):
+        for modulus in (2, 3, 5):
+            name = f"pascal_triangle_mod_{modulus}"
+            registry[name] = lambda modulus=modulus, name=name: _make_grid(
+                lambda: cellular_automata.pascal_triangle_mod(modulus=modulus), name, cmap="binary"
+            )
 
 
-def _register_stochastic() -> None:
+def _register_stochastic() -> None:  # noqa: PLR0912, PLR0915 - registry maps multiple rendering styles
     registry = FRACTAL_REGISTRY["stochastic"]
 
     if hasattr(stochastic, "plasma"):
@@ -363,6 +403,66 @@ def _register_stochastic() -> None:
         fn = getattr(stochastic, name, None)
         if fn:
             registry[name] = lambda fn=fn, name=name: _make_grid(fn, name)
+
+    for name in [
+        "brownian_sheet", "random_sierpinski_carpet", "critical_percolation_cluster",
+        "invasion_percolation_cluster", "fractal_percolation",
+    ]:
+        fn = getattr(stochastic, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name, cmap="binary")
+
+    for name in ["levy_flight", "random_koch_curve", "sle_curve", "multifractal_random_walk"]:
+        fn = getattr(stochastic, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_curve(fn, name)
+
+    for name in ["bedford_mcmullen_carpet", "baranski_carpet", "lalley_gatzouras_carpet"]:
+        fn = getattr(stochastic, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_scatter(fn, name, markersize=0.1)
+
+    if hasattr(stochastic, "brownian_motion"):
+        registry["brownian_motion"] = lambda: _make_curve(stochastic.brownian_motion, "brownian_motion")
+
+    if hasattr(stochastic, "random_cantor_set"):
+
+        def _render_random_cantor() -> None:
+            intervals = stochastic.random_cantor_set()
+            plot_lines([(left, 0, right, 0) for left, right in intervals], "Random Cantor Set", linewidth=1.0)
+            save_figure(_output_path("random_cantor_set"))
+            print("Saved random_cantor_set.png")
+
+        registry["random_cantor_set"] = _render_random_cantor
+
+    if hasattr(stochastic, "random_recursive_fractal"):
+        registry["random_recursive_fractal"] = lambda: _make_scatter(
+            stochastic.random_recursive_fractal, "random_recursive_fractal", markersize=0.2
+        )
+
+    if hasattr(stochastic, "random_multiplicative_cascade"):
+
+        def _render_cascade() -> None:
+            masses = stochastic.random_multiplicative_cascade()
+            plt.figure(figsize=(12, 5))
+            plt.plot(np.arange(len(masses)), masses, linewidth=0.5)
+            plt.title("Random Multiplicative Cascade")
+            save_figure(_output_path("random_multiplicative_cascade"))
+            print("Saved random_multiplicative_cascade.png")
+
+        registry["random_multiplicative_cascade"] = _render_cascade
+
+    if hasattr(stochastic, "binomial_multifractal_measure"):
+
+        def _render_binomial_measure() -> None:
+            masses = stochastic.binomial_multifractal_measure()
+            plt.figure(figsize=(12, 5))
+            plt.plot(np.arange(len(masses)), masses, linewidth=0.5)
+            plt.title("Binomial Multifractal Measure")
+            save_figure(_output_path("binomial_multifractal_measure"))
+            print("Saved binomial_multifractal_measure.png")
+
+        registry["binomial_multifractal_measure"] = _render_binomial_measure
 
     if hasattr(stochastic, "fractal_coastline"):
         registry["coastline"] = lambda: _make_curve(
@@ -593,6 +693,22 @@ def _register_classic() -> None:
             print("Saved blancmange.png")
 
         registry["blancmange"] = _render_blancmange
+
+    if hasattr(classic, "takagi"):
+
+        def _render_takagi() -> None:
+            x = np.linspace(0, 1, 10000)
+            _make_curve(lambda: (x, classic.takagi(x)), "takagi")
+
+        registry["takagi"] = _render_takagi
+
+    if hasattr(classic, "riemann_function"):
+
+        def _render_riemann_function() -> None:
+            x = np.linspace(0, 1, 10000)
+            _make_curve(lambda: (x, classic.riemann_function(x)), "riemann_function")
+
+        registry["riemann_function"] = _render_riemann_function
 
     if hasattr(classic, "bifurcation"):
 

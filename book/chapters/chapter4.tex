@@ -347,6 +347,18 @@ The Pythagoras tree is named for its use of right-angled Pythagorean triangles i
 The spiral IFS (also called the Iterated Function System with Rotations) was developed to create fractals that exhibit rotational symmetry and curling, spiral patterns not easily produced by standard affine IFS maps. By including rotations as part of the transformation set, the spiral IFS can create structures resembling ammonite shells, spiral galaxies, and other natural forms with angular periodicity. This technique was refined in the late 1980s as fractal artists sought to expand the visual vocabulary of IFS-generated images.
 \end{remark}
 
+\section{Gosper Island and Fractal Rep-Tiles}
+
+The Gosper island is constructed by joining six transformed Gosper flowsnake arcs and rasterizing the enclosed region. More generally, a rep-tile is a region that can be partitioned into smaller similar copies of itself. The \texttt{fractal\_rep\_tile} sampler accepts a family of affine contractions; its default triangular system samples a four-copy triangular rep-tile.
+
+\section{Fractal Substitution Tiles and L\'evy Tapestry}
+
+The tile-substitution routine replaces each symbol by a square block of symbols at each generation. The Lévy tapestry arranges reflected and scaled copies of the Lévy C curve in a regular grid, making a repeated two-dimensional composition from a one-dimensional recursive curve.
+
+\section{Schottky-Type Limit Set}
+
+The Schottky sampler iterates paired circle inversions while excluding immediate inverse moves. It returns a finite point approximation to a limit set. The particular circles and generators matter: different choices define different groups and different limit-set geometry.
+
 \section*{Study guide}
 \begin{enumerate}
     \item Show that each Sierpi\'nski map has Lipschitz constant $1/2$ and derive the similarity dimension.

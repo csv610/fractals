@@ -6,7 +6,7 @@
 
 ## Preface
 
-This book bridges the gap between the mathematical theory of fractals and their computational realization. The accompanying Python codebase (`aifractals`) provides verified implementations of every fractal discussed herein, forming a reproducible corpus of over 90 distinct structures spanning complex dynamics, formal languages, random processes, and physical models.
+This book bridges the gap between the mathematical theory of fractals and their computational realization. The accompanying Python codebase (`aifractals`) provides implementations of the constructions discussed herein, spanning more than 170 deterministic, stochastic, and physical fractal models.
 
 Each chapter follows a consistent structure:
 
@@ -755,6 +755,14 @@ $$f_4(x, y) = (a x + b y, -b x + a y + 1)$$
 
 ---
 
+### 4.12 Gosper Island, Rep-Tiles, and Tapestries
+
+`gosper_island` rasterizes six joined Gosper flowsnake arcs. `fractal_rep_tile` samples a four-copy triangular rep-tile by default and accepts custom affine contractions. `fractal_substitution_tile` expands a square symbolic tile substitution into a categorical raster. `levy_tapestry` arranges reflected and scaled Lévy C curves in a grid.
+
+### 4.13 Schottky Group Limit Set
+
+`schottky_group` uses four paired-circle inversions and disallows an immediate inverse move. Its finite point sequence approximates a Schottky-type limit set; generator and circle choices determine the group and the resulting geometry.
+
 ## Chapter 5: Strange Attractors and Chaotic Maps
 
 ### 5.1 Dynamical Systems Theory
@@ -1008,6 +1016,43 @@ $$m_2 L_2 \ddot{\theta}_2 + m_2 L_1 \ddot{\theta}_1 \cos(\theta_1 - \theta_2) - 
 - Produces organic, flame-like structures
 - The technique underlies the "Fractal Flames" algorithm by Scott Draves (1992)
 
+### 5.19 Rucklidge Attractor
+
+The Rucklidge flow is a three-dimensional dissipative system:
+
+$$\dot{x}=-\kappa x+\lambda y-yz,\qquad \dot{y}=x,\qquad \dot{z}=-z+y^2.$$
+
+The implementation uses the common parameters $\kappa=2$ and $\lambda=6.7$ and fourth-order Runge–Kutta integration. It returns the sampled $(x,y,z)$ trajectory.
+
+### 5.20 Sprott Family
+
+The library includes the 19 quadratic flows conventionally labeled Sprott A through S. Select a case with `sprott_family(system="B")`; `system` accepts one letter from A to S. Each case has its own vector field, so parameter and initial-condition choices affect the observed trajectory. `sprott` remains available for the separately exposed classic system.
+
+### 5.21 Smale–Williams Solenoid
+
+This geometric model iterates a solid torus by doubling the angular coordinate while contracting its cross-section:
+
+$$\theta_{n+1}=2\theta_n\pmod 1,\qquad w_{n+1}=c w_n+\rho e^{2\pi i\theta_n}.$$
+
+Here $0<c<1/2$ is the contraction and $\rho$ controls the tube offset. The implementation discards an initial burn-in and embeds the sampled torus coordinates in three dimensions. This is a geometric solenoid model, not a numerical integration of a particular flow.
+
+### 5.22 Kaplan–Yorke Map
+
+The map couples a doubling map to a contracting coordinate:
+
+$$x_{n+1}=2x_n\pmod 1,\qquad y_{n+1}=a y_n+\cos(2\pi x_n).$$
+
+The update uses the current $x_n$ in both equations. For $|a|<1$, the vertical direction contracts while the circle coordinate expands and folds.
+
+### 5.23 Zaslavskii Map
+
+The dissipative Zaslavskii map is
+
+$$x_{n+1}=\left[x_n+\nu(1+\mu y_n)+\epsilon\nu\mu\cos(2\pi x_n)\right]\pmod 1,$$
+$$y_{n+1}=e^{-r}\left[y_n+\epsilon\cos(2\pi x_n)\right],\qquad \mu=\frac{1-e^{-r}}{r}.$$
+
+It is a two-dimensional discrete map with contraction controlled by $r$ and forcing controlled by $\epsilon$ and $\nu$.
+
 ---
 
 ## Chapter 6: Cellular Automata
@@ -1051,6 +1096,14 @@ $$s_i^{t+1} = f(s_{i-1}^t, s_i^t, s_{i+1}^t)$$
 - Discovered by Chris Langton in 1986
 
 ---
+
+### 6.4 Rule 22 and Additional Elementary Rules
+
+`ca_rule` now implements every Wolfram elementary rule from 0 through 255. This includes Rule 22 alongside the existing Rule 90 and Rule 150 patterns. Rule 90 is the mod-2 Pascal triangle; `pascal_triangle_mod(rows, modulus)` also renders prime moduli such as 3 and 5.
+
+### 6.5 Replicators and Additive Automata
+
+The Ulam–Warburton automaton activates an empty site when exactly one of its four orthogonal neighbors is active. The Fredkin parity replicator uses the XOR of those neighbors. `additive_ca_2d` permits a caller-defined neighborhood over GF(2), while `recursive_substitution_automaton` repeatedly replaces active cells with a square binary block.
 
 ## Chapter 7: Stochastic Fractals
 
@@ -1127,6 +1180,30 @@ where $\omega_k$ are independent Gaussian phases.
 - The roughness parameter controls $\dim_H$: $H = 2 - \dim_H$
 - The algorithm runs in $O(N^2)$ for an $N \times N$ grid
 - Produces isotropic fractal surfaces
+
+### 7.6 Brownian Motion and Brownian Sheet
+
+`brownian_motion` samples independent Gaussian increments with variance `dt`, then cumulatively sums them. A Brownian sheet is the two-parameter Gaussian analogue; `brownian_sheet` returns a grid formed from cumulative sums in both coordinates. Both are random fields and only show scale invariance statistically.
+
+### 7.7 Lévy Flight
+
+`levy_flight` creates planar steps with uniform random directions and Pareto-tailed lengths. The stability index $\alpha\in(0,2)$ controls the heavy tail; occasional long jumps distinguish it from Brownian motion.
+
+### 7.8 Random Recursive Constructions
+
+The package includes random Cantor deletion, a randomized Koch-like curve, a random Sierpiński carpet, and a general random branching point construction. Their realizations vary between seeds, while their parameters control expected retention, branching, and scale.
+
+### 7.9 Percolation Growth and SLE
+
+The random-fractal implementations include the center-connected critical site-percolation cluster, invasion percolation, and recursive fractal percolation. The default critical site probability is approximately $0.592746$ for the square lattice. `sle_curve` approximates chordal SLE using Brownian driving increments and discrete Loewner slit maps; it is a finite-step visualization, not an exact continuum trace.
+
+### 7.10 Multiplicative Cascades and Multifractal Random Walk
+
+`random_multiplicative_cascade` repeatedly splits each interval's mass with random lognormal weights and normalizes each split to conserve total mass. `binomial_multifractal_measure` is the deterministic two-weight cascade. `multifractal_random_walk` modulates Gaussian increments by a correlated lognormal volatility field to produce a discrete multifractal-process approximation.
+
+### 7.11 Self-Affine Carpets
+
+Bedford–McMullen carpets use selected digits in a rectangular integer grid with different horizontal and vertical contraction ratios. Barański carpets allow a finite family of diagonal rectangle contractions. Lalley–Gatzouras carpets use row-dependent digit choices and stronger horizontal than vertical contraction. The implementations sample points from these constructions, so plots approximate the limiting sets.
 
 ---
 
@@ -1577,6 +1654,22 @@ where $T(x) = \min_{k \in \mathbb{Z}} |x - k|$ is the triangle wave (distance to
 - Sharkovsky's theorem: period 3 implies all periods
 
 ---
+
+### 12.5 Generalized Takagi Functions
+
+The Takagi (blancmange) construction sums scaled triangle waves. `takagi(x, scale, amplitude, n_terms)` exposes a generalized geometric series; the standard blancmange curve remains available as `blancmange`.
+
+### 12.6 Riemann's Nondifferentiable Function
+
+The implementation evaluates a finite partial sum of Riemann's trigonometric example:
+
+$$R_N(x)=\sum_{n=1}^{N}\frac{\sin(\pi n^2x)}{n^2}.$$
+
+The infinite series is continuous and nondifferentiable at every irrational argument, while it is differentiable at some rational arguments. Numerical plots use finite $N$ and therefore show an approximation to the limiting graph.
+
+### 12.7 Binomial Multifractal Measure
+
+At each dyadic split, the left and right children receive fractions $p$ and $1-p$ of their parent's mass. After $n$ levels, `binomial_multifractal_measure` returns the $2^n$ interval masses. For $p\ne1/2$, the measure has nonuniform scaling across intervals.
 
 ## Chapter 13: Numerical Methods and Performance
 

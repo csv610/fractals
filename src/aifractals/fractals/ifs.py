@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from aifractals.fractals.lsystems import gosper_curve, levy_c_curve
+
 
 def apollonian_gasket(n: int = 300000, rng: np.random.Generator | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Generate an Apollonian gasket via circle inversion.
@@ -139,6 +141,144 @@ def twin_dragon(n_points: int = 150000, rng: np.random.Generator | None = None) 
         translation = 1.0 if rng.integers(2) == 0 else -1.0
         x, y = (x - y) / 2 + translation, (x + y) / 2
         xs[index], ys[index] = x, y
+    return xs, ys
+
+
+def gosper_island(order: int = 3, resolution: int = 401) -> np.ndarray:
+    """Rasterize six joined Gosper flowsnake arcs as a filled Gosper island."""
+    if order < 0 or resolution < 2:
+        raise ValueError("order must be non-negative and resolution at least 2")
+    curve_x, curve_y = gosper_curve(order)
+    curve = np.column_stack((curve_x, curve_y))
+    start, end = curve[0], curve[-1]
+    source = end - start
+    denom = float(source @ source)
+    if denom == 0:
+        return np.zeros((resolution, resolution), dtype=bool)
+    vertices = []
+    for side in range(6):
+        angle = side * np.pi / 3
+        target_start = np.array([np.cos(angle), np.sin(angle)])
+        target_end = np.array([np.cos(angle + np.pi / 3), np.sin(angle + np.pi / 3)])
+        target = target_end - target_start
+        scale = np.linalg.norm(target) / np.linalg.norm(source)
+        source_length, target_length = np.linalg.norm(source), np.linalg.norm(target)
+        cosine = float(source @ target) / (source_length * target_length)
+        sine = float(source[0] * target[1] - source[1] * target[0]) / (source_length * target_length)
+        matrix = scale * np.array([[cosine, -sine], [sine, cosine]])
+        mapped = (curve - start) @ matrix.T + target_start
+        vertices.extend(mapped[:-1])
+    polygon = np.asarray(vertices)
+    axis = np.linspace(-1.05, 1.05, resolution)
+    xx, yy = np.meshgrid(axis, axis)
+    inside = np.zeros_like(xx, dtype=bool)
+    x0, y0 = polygon[-1]
+    for x1, y1 in polygon:
+        crossing = (y1 > yy) != (y0 > yy)
+        x_cross = (x0 - x1) * (yy - y1) / (y0 - y1 + np.finfo(float).eps) + x1
+        inside ^= crossing & (xx < x_cross)
+        x0, y0 = x1, y1
+    return inside
+
+
+def fractal_rep_tile(
+    maps: np.ndarray | None = None, n_points: int = 150000, burn_in: int = 30,
+    rng: np.random.Generator | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Sample a four-copy triangular rep-tile or a custom affine rep-tile."""
+    if maps is None:
+        maps = np.array(
+            [
+                [[0.5, 0, 0], [0, 0.5, 0]],
+                [[0.5, 0, 0.5], [0, 0.5, 0]],
+                [[0.5, 0, 0.25], [0, 0.5, np.sqrt(3) / 4]],
+                [[-0.5, 0, 0.75], [0, -0.5, np.sqrt(3) / 4]],
+            ]
+        )
+    return general_affine_ifs_attractor(maps, n_points=n_points, burn_in=burn_in, rng=rng)
+
+
+def fractal_substitution_tile(
+    substitution: dict[str, tuple[str, ...]], seed: str = "A", iterations: int = 5, tile_size: int = 1
+) -> np.ndarray:
+    """Expand a finite tile substitution system into a categorical raster.
+
+    Each symbol maps to a square tuple of strings. A source tile of symbol ``s``
+    is replaced by the matching block ``substitution[s]`` at every iteration.
+    """
+    if iterations < 0 or tile_size < 1 or len(seed) != 1 or seed not in substitution:
+        raise ValueError("invalid substitution, seed, iteration count, or tile size")
+    block_size = len(substitution[seed])
+    if block_size == 0 or any(len(row) != block_size for row in substitution[seed]):
+        raise ValueError("each substitution must be a non-empty square tuple of strings")
+    for block in substitution.values():
+        if len(block) != block_size or any(len(row) != block_size for row in block):
+            raise ValueError("all tile substitutions must share one square block size")
+        if any(symbol not in substitution for row in block for symbol in row):
+            raise ValueError("every symbol used by a substitution must have a replacement")
+    if any(len(symbol) != 1 for symbol in substitution):
+        raise ValueError("substitution symbols must be single characters")
+    raster = np.array([[seed]], dtype="U1")
+    for _ in range(iterations):
+        block_size = len(substitution[seed])
+        expanded = np.empty((raster.shape[0] * block_size, raster.shape[1] * block_size), dtype="U1")
+        for row in range(raster.shape[0]):
+            for col in range(raster.shape[1]):
+                expanded[row * block_size : (row + 1) * block_size,
+                         col * block_size : (col + 1) * block_size] = np.array(
+                    [list(symbol_row) for symbol_row in substitution[str(raster[row, col])]]
+                )
+        raster = expanded
+    return np.repeat(np.repeat(raster, tile_size, axis=0), tile_size, axis=1)
+
+
+def levy_tapestry(order: int = 5, rows: int = 3, columns: int = 3) -> tuple[np.ndarray, np.ndarray]:
+    """Arrange alternating scaled Levy C curves in a square tapestry layout."""
+    if order < 0 or rows < 1 or columns < 1:
+        raise ValueError("order must be non-negative and rows/columns positive")
+    base_x, base_y = levy_c_curve(order)
+    base_x = (base_x - np.min(base_x)) / max(np.ptp(base_x), np.finfo(float).eps)
+    base_y = (base_y - np.min(base_y)) / max(np.ptp(base_y), np.finfo(float).eps)
+    x_parts, y_parts = [], []
+    for row in range(rows):
+        for column in range(columns):
+            x = np.asarray(base_x)
+            y = np.asarray(base_y)
+            if (row + column) % 2:
+                x = x[::-1]
+                y = 1 - y[::-1]
+            x_parts.append((x + column) / columns)
+            y_parts.append((y + row) / rows)
+            x_parts.append(np.array([np.nan]))
+            y_parts.append(np.array([np.nan]))
+    return np.concatenate(x_parts), np.concatenate(y_parts)
+
+
+def schottky_group(
+    n: int = 200000, rng: np.random.Generator | None = None, radius: float = 0.28
+) -> tuple[np.ndarray, np.ndarray]:
+    """Sample a classical Schottky-type limit set from paired circle inversions."""
+    if n < 0 or not 0 < radius < 0.5:
+        raise ValueError("n must be non-negative and radius in (0, 0.5)")
+    rng = np.random.default_rng() if rng is None else rng
+    centers = np.array([[-1.0, 0.0], [1.0, 0.0], [0.0, -1.0], [0.0, 1.0]])
+    inverse = np.array([1, 0, 3, 2])
+    x, y = 0.13, 0.07
+    last = -1
+    xs = np.empty(n)
+    ys = np.empty(n)
+    for index in range(n):
+        choices = np.arange(4)
+        if last >= 0:
+            choices = choices[choices != inverse[last]]
+        generator = int(rng.choice(choices))
+        cx, cy = centers[generator]
+        target_x, target_y = centers[inverse[generator]]
+        dx, dy = x - cx, y - cy
+        distance2 = max(dx * dx + dy * dy, 1e-14)
+        x, y = target_x + radius**2 * dx / distance2, target_y + radius**2 * dy / distance2
+        xs[index], ys[index] = x, y
+        last = generator
     return xs, ys
 
 

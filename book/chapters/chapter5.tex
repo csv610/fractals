@@ -590,6 +590,48 @@ The double pendulum is the quintessential exhibit of chaos in classical mechanic
 The fractal flame algorithm was introduced by Scott Draves in 1992~\cite{draves1992fractal} as an extension of standard IFS rendering. Draves added nonlinear variations (sinusoidal, spherical, swirl, etc.) to the affine transformations used in standard IFS, dramatically expanding the range of possible forms. The flame fractal evolved into the Electric Sheep project, a distributed-computing screensaver that created an evolving ecosystem of fractal animations through a genetic algorithm.
 \end{remark}
 
+\section{Rucklidge Attractor}
+
+The Rucklidge system is a three-dimensional dissipative flow:
+\begin{align*}
+    \dot{x} &= -\kappa x + \lambda y - yz,\\
+    \dot{y} &= x,\\
+    \dot{z} &= -z + y^2.
+\end{align*}
+The implementation uses $\kappa=2$ and $\lambda=6.7$ by default and integrates the trajectory with fourth-order Runge--Kutta steps. The returned coordinates are samples of a finite numerical orbit.
+
+\section{Sprott Family}
+
+The Sprott family consists of 19 simple quadratic flows labeled A through S. The library exposes these cases through \texttt{sprott\_family(system="B")}; changing the case selects a different vector field. The classic flow already exposed by \texttt{sprott} remains available as a separate function. Sprott's systematic search showed how little algebraic complexity is needed to produce chaotic dynamics~\cite{sprott1994simple}.
+
+\section{Smale--Williams Solenoid}
+
+The Smale--Williams solenoid is a hyperbolic attractor modeled by wrapping a solid torus twice around itself while contracting its cross-section. A convenient complex cross-section description is
+\begin{align*}
+    \theta_{n+1} &= 2\theta_n \pmod 1,\\
+    w_{n+1} &= c w_n + \rho e^{2\pi i\theta_n},
+\end{align*}
+where $0<c<1/2$ is the contraction and $\rho$ sets the tube offset. The implementation samples this geometric map, discards a burn-in, and embeds the result in three-dimensional coordinates.
+
+\section{Kaplan--Yorke Map}
+
+The Kaplan--Yorke map combines expansion on the unit circle with contraction in the second coordinate:
+\begin{align*}
+    x_{n+1} &= 2x_n \pmod 1,\\
+    y_{n+1} &= a y_n + \cos(2\pi x_n).
+\end{align*}
+The forcing term uses the current $x_n$. When $|a|<1$, the vertical coordinate contracts while the horizontal coordinate repeatedly expands and folds.
+
+\section{Zaslavskii Map}
+
+The Zaslavskii map is a dissipative two-dimensional map:
+\begin{align*}
+    x_{n+1} &= \left[x_n+\nu(1+\mu y_n)+\epsilon\nu\mu\cos(2\pi x_n)\right] \pmod 1,\\
+    y_{n+1} &= e^{-r}\left[y_n+\epsilon\cos(2\pi x_n)\right],\\
+    \mu &= \frac{1-e^{-r}}{r}.
+\end{align*}
+The parameters $\epsilon$ and $\nu$ control forcing and drift, while $r$ sets the contraction rate.
+
 \section*{Study guide}
 \begin{enumerate}
     \item For one flow and one map, identify the phase space, state variables, invariant object, and numerical update.

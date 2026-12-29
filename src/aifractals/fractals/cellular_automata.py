@@ -78,31 +78,112 @@ def ca_rule(n_rows: int = 300, n_cols: int = 600, rule: int = 30) -> np.ndarray:
     Args:
         n_rows: Number of rows in the output grid.
         n_cols: Number of columns in the output grid.
-        rule: Elementary CA rule number (30, 90, 110, or 150).
+        rule: Elementary CA rule number from 0 through 255.
 
     Returns:
         2D numpy array of the cellular automaton evolution.
     """
 
-    grid = np.zeros((n_rows, n_cols), dtype=int)
+    if n_rows < 1 or n_cols < 1 or not 0 <= rule <= 255:
+        raise ValueError("grid dimensions must be positive and rule must be in [0, 255]")
+    grid = np.zeros((n_rows, n_cols), dtype=np.uint8)
     grid[0, n_cols // 2] = 1
 
     for i in range(1, n_rows):
         left = np.roll(grid[i - 1], 1)
         center = grid[i - 1]
         right = np.roll(grid[i - 1], -1)
-        if rule == 30:
-            grid[i] = left ^ (center | right)
-        elif rule == 90:
-            grid[i] = left ^ right
-        elif rule == 110:
-            grid[i] = (center & ~right) | (~left & center & ~right) | (~left & ~center & right)
-        elif rule == 150:
-            grid[i] = left ^ center ^ right
-        else:
-            grid[i] = grid[i - 1] * 0  # blank row for unknown rules
+        neighborhood = (left << 2) | (center << 1) | right
+        grid[i] = (rule >> neighborhood) & 1
 
     return grid
+
+
+def pascal_triangle_mod(rows: int = 256, modulus: int = 2) -> np.ndarray:
+    """Return Pascal's triangle modulo a prime (modulo 2 is Rule 90)."""
+    if rows < 1 or modulus < 2:
+        raise ValueError("rows must be positive and modulus at least 2")
+    for candidate in range(2, int(np.sqrt(modulus)) + 1):
+        if modulus % candidate == 0:
+            raise ValueError("modulus must be prime")
+    triangle = np.zeros((rows, rows), dtype=np.uint64)
+    triangle[0, 0] = 1
+    for row in range(1, rows):
+        triangle[row, 0] = triangle[row, row] = 1
+        triangle[row, 1:row] = (triangle[row - 1, : row - 1] + triangle[row - 1, 1:row]) % modulus
+    return triangle
+
+
+def ulam_warburton(generations: int = 7) -> np.ndarray:
+    """Generate the Ulam–Warburton automaton with the one-neighbor birth rule."""
+    if generations < 0:
+        raise ValueError("generations must be non-negative")
+    size = 2 * generations + 1
+    active = {(generations, generations)}
+    for _ in range(generations):
+        neighbor_counts: dict[tuple[int, int], int] = {}
+        for row, col in active:
+            for point in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                neighbor_counts[point] = neighbor_counts.get(point, 0) + 1
+        active |= {point for point, count in neighbor_counts.items() if count == 1}
+    grid = np.zeros((size, size), dtype=bool)
+    for row, col in active:
+        if 0 <= row < size and 0 <= col < size:
+            grid[row, col] = True
+    return grid
+
+
+def fredkin_replicator(steps: int = 7) -> np.ndarray:
+    """Evolve a single seed under the Fredkin XOR-neighborhood replicator rule."""
+    if steps < 0:
+        raise ValueError("steps must be non-negative")
+    size = 2 * steps + 1
+    state = np.zeros((size, size), dtype=np.uint8)
+    state[steps, steps] = 1
+    for _ in range(steps):
+        state = np.roll(state, 1, 0) ^ np.roll(state, -1, 0) ^ np.roll(state, 1, 1) ^ np.roll(state, -1, 1)
+    return state.astype(bool)
+
+
+def additive_ca_2d(
+    rows: int = 256, cols: int = 256, steps: int = 128,
+    neighborhood: tuple[tuple[int, int], ...] = ((-1, 0), (1, 0), (0, -1), (0, 1)),
+) -> np.ndarray:
+    """Return the union of cells visited by a 2D additive CA over GF(2)."""
+    if rows < 1 or cols < 1 or steps < 0 or not neighborhood:
+        raise ValueError("positive grid dimensions, non-negative steps, and a non-empty neighborhood required")
+    state = np.zeros((rows, cols), dtype=np.uint8)
+    state[rows // 2, cols // 2] = 1
+    history = np.zeros((steps + 1, rows, cols), dtype=np.uint8)
+    history[0] = state
+    for time in range(1, steps + 1):
+        following = np.zeros_like(state)
+        for row_offset, col_offset in neighborhood:
+            following ^= np.roll(np.roll(state, row_offset, axis=0), col_offset, axis=1)
+        state = following
+        history[time] = state
+    return np.any(history, axis=0)
+
+
+def recursive_substitution_automaton(
+    iterations: int = 6,
+    live_block: tuple[str, ...] = ("010", "111", "010"),
+) -> np.ndarray:
+    """Expand a live cell into a fixed binary block and a dead cell into zeros."""
+    if iterations < 0 or not live_block or any(len(row) != len(live_block) for row in live_block):
+        raise ValueError("iterations must be non-negative and live_block must be square")
+    if any(value not in "01" for row in live_block for value in row):
+        raise ValueError("live_block must contain only '0' and '1'")
+    block = np.array([[int(value) for value in row] for row in live_block], dtype=np.uint8)
+    state = np.ones((1, 1), dtype=np.uint8)
+    for _ in range(iterations):
+        size = state.shape[0] * block.shape[0]
+        expanded = np.zeros((size, size), dtype=np.uint8)
+        for row, col in zip(*np.nonzero(state)):
+            expanded[row * block.shape[0] : (row + 1) * block.shape[0],
+                     col * block.shape[0] : (col + 1) * block.shape[0]] = block
+        state = expanded
+    return state.astype(bool)
 
 
 def cyclic_ca(

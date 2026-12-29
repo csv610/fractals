@@ -169,3 +169,23 @@ The bifurcation diagram is shown in Figure~\ref{fig:logistic}.
 \caption{The logistic map bifurcation diagram, showing the period-doubling route to chaos.}
 \label{fig:logistic}
 \end{figure}
+
+\section{Generalized Takagi Functions}
+
+The Takagi construction sums triangle waves at successively finer scales. The package exposes a generalized finite series
+\[
+T(x)=\sum_{k=0}^{N-1} a^k\,d(b^k x),
+\]
+where $d(x)$ is distance to the nearest integer, $b>1$ is the scale, and $0<a<1$ is the amplitude ratio. The standard blancmange function remains available separately.
+
+\section{Riemann's Continuous Nondifferentiable Function}
+
+The Riemann series is
+\[
+R(x)=\sum_{n=1}^{\infty}\frac{\sin(\pi n^2x)}{n^2}.
+\]
+It is continuous and nondifferentiable at every irrational argument, while it is differentiable at some rational arguments~\cite{hardy1916weierstrass}. The implementation evaluates a finite partial sum, so plots show a numerical approximation to the limiting graph.
+
+\section{Binomial Multifractal Measure}
+
+At each dyadic refinement, the left and right subintervals receive fractions $p$ and $1-p$ of the parent's mass. After $N$ levels the implementation returns the $2^N$ interval masses. For $p\ne 1/2$, the resulting measure has a nonuniform distribution of local scaling exponents.

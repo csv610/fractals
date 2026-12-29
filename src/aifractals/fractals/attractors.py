@@ -501,6 +501,129 @@ def sprott(a: float = 1, dt: float = 0.01, n: int = 30000) -> tuple[np.ndarray, 
     return np.array(xs), np.array(ys), np.array(zs)
 
 
+def sprott_family(
+    system: str = "B", dt: float = 0.01, n: int = 30000, initial: tuple[float, float, float] = (0.1, 0.1, 0.1)
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Integrate one of Sprott's 19 simple chaotic flows, cases A through S."""
+    fields = {
+        "A": lambda x, y, z: (y, -x + y * z, 1 - y**2),
+        "B": lambda x, y, z: (y * z, x - y, 1 - x * y),
+        "C": lambda x, y, z: (y * z, x - y, 1 - x**2),
+        "D": lambda x, y, z: (-y, x + z, x * z + 3 * y**2),
+        "E": lambda x, y, z: (y * z, x**2 - y, 1 - 4 * x),
+        "F": lambda x, y, z: (y + z, -x + 0.5 * y, x**2 - z),
+        "G": lambda x, y, z: (0.4 * x + z, x * z - y, -x + y),
+        "H": lambda x, y, z: (-y + z**2, x + 0.5 * y, x - z),
+        "I": lambda x, y, z: (-0.2 * y, x + z, x + y**2 - z),
+        "J": lambda x, y, z: (2 * z, -2 * y + z, -x + y + y**2),
+        "K": lambda x, y, z: (x * y - z, x - y, x + 0.3 * z),
+        "L": lambda x, y, z: (y + 3.9 * z, 0.9 * x**2 - y, 1 - x),
+        "M": lambda x, y, z: (-z, -x**2 - y, 1.7 + 1.7 * x + y),
+        "N": lambda x, y, z: (-2 * y, x + z**2, 1 + y - 2 * z),
+        "O": lambda x, y, z: (y, x - z, x + x * z + 2.7 * y),
+        "P": lambda x, y, z: (2.7 * y + z, -x + y**2, x + y),
+        "Q": lambda x, y, z: (-z, x - y, 3.1 * x + y**2 + 0.5 * z),
+        "R": lambda x, y, z: (0.9 - y, 0.4 + z, x * y - z),
+        "S": lambda x, y, z: (-x - 4 * y, x + z**2, 1 + x),
+    }
+    key = system.upper()
+    if key not in fields:
+        raise ValueError("system must be a letter from 'A' through 'S'")
+    if dt <= 0 or n < 0 or len(initial) != 3:
+        raise ValueError("dt must be positive, n non-negative, and initial must have three values")
+
+    field = fields[key]
+    state = np.asarray(initial, dtype=np.float64)
+    trajectory = np.empty((n + 1, 3), dtype=np.float64)
+    trajectory[0] = state
+    for index in range(n):
+        k1 = np.asarray(field(*state))
+        k2 = np.asarray(field(*(state + dt * k1 / 2)))
+        k3 = np.asarray(field(*(state + dt * k2 / 2)))
+        k4 = np.asarray(field(*(state + dt * k3)))
+        state = state + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        trajectory[index + 1] = state
+    return trajectory[:, 0], trajectory[:, 1], trajectory[:, 2]
+
+
+def rucklidge(
+    kappa: float = 2.0,
+    lam: float = 6.7,
+    dt: float = 0.01,
+    n: int = 30000,
+    initial: tuple[float, float, float] = (1.0, 0.0, 4.5),
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Integrate the Rucklidge system using a fourth-order Runge–Kutta step."""
+    if dt <= 0 or n < 0 or len(initial) != 3:
+        raise ValueError("dt must be positive, n non-negative, and initial must have three values")
+
+    def field(x: float, y: float, z: float) -> tuple[float, float, float]:
+        return -kappa * x + lam * y - y * z, x, -z + y**2
+
+    state = np.asarray(initial, dtype=np.float64)
+    trajectory = np.empty((n + 1, 3), dtype=np.float64)
+    trajectory[0] = state
+    for index in range(n):
+        k1 = np.asarray(field(*state))
+        k2 = np.asarray(field(*(state + dt * k1 / 2)))
+        k3 = np.asarray(field(*(state + dt * k2 / 2)))
+        k4 = np.asarray(field(*(state + dt * k3)))
+        state = state + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        trajectory[index + 1] = state
+    return trajectory[:, 0], trajectory[:, 1], trajectory[:, 2]
+
+
+def smale_williams_solenoid(
+    n: int = 50000,
+    burn_in: int = 100,
+    contraction: float = 0.25,
+    tube_radius: float = 0.5,
+    rng: np.random.Generator | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Sample a geometric Smale–Williams solenoid from its solid-torus map."""
+    if n < 0 or burn_in < 0 or not 0 < contraction < 0.5 or not 0 < tube_radius <= 1 - contraction:
+        raise ValueError("invalid sample counts or solenoid geometry")
+    rng = np.random.default_rng() if rng is None else rng
+    theta = float(rng.random())
+    cross_section = 0.0j
+    points = np.empty((n, 3), dtype=np.float64)
+    for index in range(n + burn_in):
+        cross_section = contraction * cross_section + tube_radius * np.exp(2j * np.pi * theta)
+        theta = (2 * theta) % 1.0
+        if index >= burn_in:
+            angle = 2 * np.pi * theta
+            points[index - burn_in] = (
+                (1 + cross_section.real) * np.cos(angle),
+                (1 + cross_section.real) * np.sin(angle),
+                cross_section.imag,
+            )
+    return points[:, 0], points[:, 1], points[:, 2]
+
+
+def zaslavskii_map(
+    epsilon: float = 5.0,
+    nu: float = 0.2,
+    r: float = 2.0,
+    n: int = 50000,
+    x0: float = 0.1,
+    y0: float = 0.1,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Iterate the dissipative Zaslavskii map and return its 2D trajectory."""
+    if r == 0 or n < 0:
+        raise ValueError("r must be nonzero and n non-negative")
+    mu = (1 - np.exp(-r)) / r
+    x, y = float(x0), float(y0)
+    xs = np.empty(n + 1, dtype=np.float64)
+    ys = np.empty(n + 1, dtype=np.float64)
+    xs[0], ys[0] = x, y
+    decay = np.exp(-r)
+    for index in range(n):
+        forcing = np.cos(2 * np.pi * x)
+        x, y = (x + nu * (1 + mu * y) + epsilon * nu * mu * forcing) % 1.0, decay * (y + epsilon * forcing)
+        xs[index + 1], ys[index + 1] = x, y
+    return xs, ys
+
+
 def standard_map(K: float = 1.5, n: int = 100000) -> tuple[np.ndarray, np.ndarray]:
     """Standard map.
 
@@ -827,8 +950,9 @@ def kaplan_yorke(a: float = 0.2, n: int = 50000) -> tuple[np.ndarray, np.ndarray
     x, y = 0.5, 0.0
     xs, ys = [x], [y]
     for _ in range(n):
-        x = (2 * x) % 1
-        y = a * y + np.cos(2 * np.pi * x)
+        x_old = x
+        x = (2 * x_old) % 1
+        y = a * y + np.cos(2 * np.pi * x_old)
         xs.append(x)
         ys.append(y)
     return np.array(xs), np.array(ys)

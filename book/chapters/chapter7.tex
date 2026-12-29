@@ -197,3 +197,27 @@ A plasma fractal height map is shown in Figure~\ref{fig:plasma}.
 \begin{remark}[Historical note]
 The diamond-square algorithm was developed by Alain Fournier, Don Fussell, and Loren Carpenter in 1982~\cite{fournier1982computer} as an efficient method for generating fractal terrain. Carpenter had used an earlier version of the algorithm---the ``plasma'' effect---to create the ground in \textit{Vol Libre}, the first computer-animated short film to feature fractal landscapes. The algorithm's name comes from its alternating pattern: a diamond step subdivides squares, followed by a square step that subdivides diamonds, creating 3D terrain with a random midpoint displacement structure.
 \end{remark}
+
+\section{Brownian Paths, Sheets, and L\'evy Flights}
+
+Standard Brownian motion is sampled by summing independent centered Gaussian increments with variance proportional to the time step. The Brownian sheet extends this construction to two parameters; the implementation returns a finite grid generated from cumulative Gaussian increments. A L\'evy flight instead uses random directions and heavy-tailed step lengths, allowing rare jumps much larger than typical steps.
+
+\section{Random Recursive Fractals}
+
+Random Cantor deletion, randomized Koch replacement, random Sierpi\'nski carpets, and random recursive branching are included as finite algorithms. A random seed selects a realization. Their scaling is statistical and their output need not repeat exactly at any finite scale.
+
+\section{Percolation Clusters}
+
+The critical site-percolation implementation samples occupied square-lattice sites near $p_c\approx0.592746$ and returns the occupied cluster connected to the center. Invasion percolation grows a cluster by selecting the smallest random weight on its current frontier. Fractal percolation recursively subdivides retained squares and independently retains children with a fixed probability.
+
+\section{Schramm--Loewner Evolution}
+
+Chordal SLE$_\kappa$ is driven by $U_t=\sqrt{\kappa}B_t$ in the Loewner equation
+\[
+\partial_t g_t(z)=\frac{2}{g_t(z)-U_t}.
+\]
+The package uses Brownian increments and discrete slit-map updates to draw an approximate trace. Its output is a finite-resolution numerical visualization of the stochastic process.
+
+\section{Cascades and Self-Affine Carpets}
+
+The binomial measure splits each interval's mass into proportions $p$ and $1-p$ at every level. Random multiplicative cascades instead draw normalized random child weights. A multifractal random walk modulates Gaussian increments with a correlated lognormal volatility field. The Bedford--McMullen, Bara\'nski, and Lalley--Gatzouras implementations sample rectangular affine contractions; their plotted point clouds approximate the corresponding limiting carpets.

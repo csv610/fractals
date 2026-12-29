@@ -1,6 +1,6 @@
 # Fractals — Encyclopedia of Every Implementation
 
-> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 155 implementations.
+> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 188 implementations.
 
 ---
 
@@ -814,6 +814,14 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 
 ---
 
+### Additional IFS Tiles and Limit Sets
+
+- **Gosper island:** `gosper_island(order, resolution)` joins six transformed Gosper curve arcs and fills the resulting boundary as a raster mask.
+- **Fractal rep-tile:** `fractal_rep_tile(maps, ...)` samples a contractive affine system. The default is a four-copy triangular rep-tile; custom affine maps let callers specify another replacement.
+- **Fractal substitution tile:** `fractal_substitution_tile(substitution, seed, iterations)` applies a square block substitution to tile symbols and returns a categorical raster.
+- **Lévy tapestry:** `levy_tapestry` lays out alternating reflected/scaled Lévy C curves in a regular grid.
+- **Schottky limit set:** `schottky_group` samples a paired-circle inversion system with immediate inverse moves excluded. It is a finite point approximation to a classical Schottky-type limit set.
+
 ## 4. Attractors
 
 ### Lorenz Attractor
@@ -1254,6 +1262,21 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 - The map produces a strange attractor that is the graph of a fractal function.
 - It is one of the simplest examples of a "hyperbolic" strange attractor.
 
+### Rucklidge Attractor
+The Rucklidge system is a three-dimensional dissipative flow with equations $\dot{x}=-\kappa x+\lambda y-yz$, $\dot{y}=x$, and $\dot{z}=-z+y^2$. The library integrates it with fourth-order Runge–Kutta steps; default parameters are $\kappa=2$ and $\lambda=6.7$.
+
+### Sprott Family (A–S)
+The library includes all 19 standard Sprott quadratic flows, selected with `sprott_family(system="A")` through `sprott_family(system="S")`. Each letter selects a distinct three-dimensional vector field. The existing `sprott` function remains available for its classic case.
+
+### Smale–Williams Solenoid
+This hyperbolic attractor is modeled by doubling an angle and contracting a complex cross-section: $\theta_{n+1}=2\theta_n\pmod 1$ and $w_{n+1}=c w_n+\rho e^{2\pi i\theta_n}$. The code samples a geometric solid-torus model and returns a three-dimensional point sequence.
+
+### Zaslavskii Map
+The Zaslavskii map is a dissipative map on a cylinder, with $x$ taken modulo one:
+$$x_{n+1}=[x_n+\nu(1+\mu y_n)+\epsilon\nu\mu\cos(2\pi x_n)]\pmod 1,$$
+$$y_{n+1}=e^{-r}[y_n+\epsilon\cos(2\pi x_n)],\qquad \mu=(1-e^{-r})/r.$$
+It is implemented as a discrete two-dimensional trajectory generator.
+
 ---
 
 ### Tent Map
@@ -1409,6 +1432,15 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 
 ---
 
+### Additional Cellular Automata Constructions
+
+- `ca_rule` accepts all elementary rule numbers 0–255, including Rules 22, 90, and 150.
+- `pascal_triangle_mod(rows, modulus)` constructs Pascal's triangle modulo a prime; modulus 2 gives the Rule 90 pattern, and moduli 3 and 5 show other prime cases.
+- `ulam_warburton` grows cells that have exactly one active von Neumann neighbor.
+- `fredkin_replicator` uses the parity of the four orthogonal neighbors and produces repeated copies from a finite seed.
+- `additive_ca_2d` evolves a configurable XOR neighborhood over GF(2).
+- `recursive_substitution_automaton` repeatedly replaces live cells by a user-selected square binary block.
+
 ## 6. Stochastic / Random Fractals
 
 ### Fractal Plasma (Diamond-Square)
@@ -1483,6 +1515,18 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 - It is used to model long-memory processes in finance (the "Joseph effect").
 
 ---
+
+### Additional Random Fractal Constructions
+
+- **Brownian motion path:** `brownian_motion` cumulatively sums independent Gaussian increments. The existing `fractional_brownian` generator supplies correlated paths controlled by the Hurst exponent.
+- **Brownian sheet:** `brownian_sheet` builds a two-parameter Gaussian field by cumulative sums in both grid directions.
+- **Lévy flight:** `levy_flight` uses uniformly distributed directions and Pareto-tailed step lengths, with stability index $0<\alpha<2$.
+- **Random recursive sets:** `random_cantor_set`, `random_koch_curve`, `random_sierpinski_carpet`, and `random_recursive_fractal` introduce random retention, angles, or branch geometry.
+- **Critical site percolation:** `critical_percolation_cluster` extracts the center-connected cluster at $p\approx0.592746$ on the square lattice. `invasion_percolation_cluster` grows a cluster by repeatedly occupying the lowest-weight frontier site.
+- **Fractal percolation:** `fractal_percolation` recursively subdivides retained squares and keeps each child independently with the chosen probability.
+- **SLE:** `sle_curve` uses Brownian driving increments in a discrete chordal Loewner slit-map approximation; finite-step output is a visualization of the process.
+- **Random cascade:** `random_multiplicative_cascade` returns normalized lognormal split masses. `multifractal_random_walk` combines a correlated lognormal volatility field with Gaussian increments.
+- **Self-affine carpets:** `bedford_mcmullen_carpet`, `baranski_carpet`, and `lalley_gatzouras_carpet` sample points from rectangular contraction systems.
 
 ## 7. Physics-Based
 
@@ -2073,6 +2117,12 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 
 ---
 
+### Generalized Takagi Function
+`takagi(x, scale, amplitude, n_terms)` evaluates a finite generalized triangle-wave series. The standard Takagi/blancmange construction is separately exposed as `blancmange`.
+
+### Riemann Continuous Nondifferentiable Function
+`riemann_function` evaluates the finite partial sum $\sum_{n=1}^{N}\sin(\pi n^2x)/n^2$. The infinite series is continuous and nondifferentiable at every irrational argument, with differentiability at some rationals; any plotted implementation uses a finite truncation.
+
 ### Logistic Map
 **History:** Studied by Robert May in 1976 as a simple population model. The map x ← rx(1−x) shows period-doubling route to chaos. Mitchell Feigenbaum discovered universal constants (δ ≈ 4.669, α ≈ 2.502) in the bifurcation ratios.
 
@@ -2111,4 +2161,4 @@ The library's `black_spleenwort_fern` name selects the same four-map Barnsley fe
 
 ---
 
-*Generated from the AIFractals project — 155 fractal implementations organized across 11 categories.*
+*Generated from the AIFractals project — 188 fractal implementations organized across 11 categories.*

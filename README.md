@@ -2,7 +2,7 @@
 
 # AIFractals
 
-**A comprehensive Python library of 155 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
+**A comprehensive Python library of 188 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
 *Built for exploration, education, and reference.*
 
@@ -67,18 +67,18 @@ Rendered images are saved under `~/.aifractals/images` by default. Set
 | Category | Module | Count | Notable Examples |
 |---|---|---|---|
 | Escape Time | `escape_time` | 25 | Mandelbrot, Julia, Newton-method basins, Nova, bicomplex slice |
-| Attractors | `attractors` | 30 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
+| Attractors | `attractors` | 34 | Lorenz, Henon, Rucklidge, Sprott family, Smale–Williams, Zaslavskii |
 | L-Systems | `lsystems` | 18 | Dragon variants, Koch, Wunderlich, Z-order |
-| IFS | `ifs` | 17 | Barnsley and black spleenwort ferns, affine IFS, binary/ternary trees, cactus |
+| IFS | `ifs` | 22 | Apollonian gasket, Gosper island, rep-tiles, Schottky/Kleinian sets |
 | Number Theory | `number_theory` | 18 | Cantor sets and dust, Ulam Spiral, Ford Circles, Stern-Brocot |
-| Cellular Automata | `cellular_automata` | 6 | Game of Life, Langton's Ant, Rule 30 |
-| Stochastic | `stochastic` | 5 | DLA, Fractional Brownian Motion, Plasma |
+| Cellular Automata | `cellular_automata` | 11 | Rules 22/30/90/150, Pascal patterns, Fredkin replicator |
+| Stochastic | `stochastic` | 22 | Brownian paths, SLE, percolation, multiplicative cascades |
 | Physics | `physics` | 5 | Sandpile, Gray-Scott, Ising Model |
 | Tilings & Geometric | `tilings_geometric` | 9 | Penrose, Sierpinski Carpet, Hexaflake, Pentaflake |
 | 3D | `threed` + `escape_time` | 17 | Menger and Jerusalem cubes, 3D Vicsek, Apollonian spheres, octahedral fractal |
-| Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
+| Classic | `classic` | 7 | Weierstrass, Takagi, Riemann function, Blancmange |
 
-**Total: 155 implementations**
+**Total: 188 implementations**
 
 ---
 
@@ -148,12 +148,12 @@ AIFractals/
 ├── src/aifractals/                # Installable package (src layout)
 │   ├── fractals/                  # 11 implementation modules
 │   │   ├── escape_time.py         #   15 escape-time fractals
-│   │   ├── attractors.py          #   30 chaotic attractors and maps
+│   │   ├── attractors.py          #   34 chaotic attractors and maps
 │   │   ├── lsystems.py            #   18 L-system and space-order curves
 │   │   ├── ifs.py                 #   12 iterated function systems
 │   │   ├── number_theory.py       #   18 number-theoretic fractals
-│   │   ├── cellular_automata.py   #    6 cellular automata
-│   │   ├── stochastic.py          #    5 stochastic fractals
+│   │   ├── cellular_automata.py   #   11 cellular automata constructions
+│   │   ├── stochastic.py          #   22 stochastic and self-affine constructions
 │   │   ├── physics.py             #    5 physics-based models
 │   │   ├── tilings_geometric.py   #    9 tilings and geometric fractals
 │   │   ├── threed.py              #    6 three-dimensional fractals

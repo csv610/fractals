@@ -35,6 +35,27 @@ def blancmange(x: np.ndarray, n_terms: int = 20) -> np.ndarray:
     return result
 
 
+def takagi(x: np.ndarray, scale: float = 2.0, amplitude: float = 0.5, n_terms: int = 20) -> np.ndarray:
+    """Evaluate a generalized Takagi series using a triangle-wave basis."""
+    if scale <= 1 or not 0 < amplitude < 1 or n_terms < 0:
+        raise ValueError("scale must exceed 1, amplitude must be in (0, 1), and n_terms non-negative")
+    result = np.zeros_like(x, dtype=float)
+    for level in range(n_terms):
+        result += amplitude**level * np.abs(scale**level * x - np.round(scale**level * x))
+    return result
+
+
+def riemann_function(x: np.ndarray, n_terms: int = 10000) -> np.ndarray:
+    """Evaluate Riemann's continuous nowhere-differentiable trigonometric series."""
+    if n_terms < 1:
+        raise ValueError("n_terms must be positive")
+    result = np.zeros_like(x, dtype=float)
+    for start in range(1, n_terms + 1, 256):
+        numbers = np.arange(start, min(start + 256, n_terms + 1), dtype=float)
+        result += np.sum(np.sin(np.pi * numbers[:, None] ** 2 * x) / numbers[:, None] ** 2, axis=0)
+    return result
+
+
 def de_rham_curve(
     p0: tuple[float, float] = (0, 0),
     p1: tuple[float, float] = (0, 1),

@@ -17,6 +17,18 @@ Despite their simplicity, cellular automata can produce remarkably complex behav
 Cellular automata were conceived by Stanis{\l}aw Ulam and John von Neumann~\cite{vonneumann1966theory} in the 1940s at Los Alamos National Laboratory. Ulam suggested using a lattice of simple automata to model the self-reproduction problem, which became the centerpiece of von Neumann's theory of universal computation and construction. The term ``cellular automaton'' itself was coined by von Neumann. Ulam's work on lattice dynamics during this period also led to the development of the Monte Carlo method.
 \end{remark}
 
+\section{Rule 22 and General Elementary Rules}
+
+The implementation of \texttt{ca\_rule} accepts every Wolfram elementary rule number from 0 through 255. Rule 22 joins the previously implemented Rules 30, 90, 110, and 150. Rule 90 generates Pascal's triangle modulo two from a single active seed. The \texttt{pascal\_triangle\_mod} function computes the triangular array modulo a selected prime, including moduli 2, 3, and 5.
+
+\section{Ulam--Warburton and Fredkin Replicators}
+
+The Ulam--Warburton automaton activates a cell when exactly one of its four orthogonal neighbors is active. The Fredkin parity replicator sets the next state to the XOR of the four orthogonal neighbors. Both create recursively expanding patterns from a finite seed.
+
+\section{Two-Dimensional Additive and Substitution Automata}
+
+\texttt{additive\_ca\_2d} evolves a configurable neighborhood over $\mathrm{GF}(2)$, so neighborhood contributions combine by XOR. \texttt{recursive\_substitution\_automaton} replaces each live cell with a caller-provided square binary block at every iteration, producing a deterministic recursive pattern.
+
 \section{Elementary Cellular Automata}
 
 The simplest non-trivial cellular automata are \textbf{elementary CA}: one-dimensional, two-state (states 0 and 1), with a radius-1 neighborhood (each cell looks at itself and its immediate left and right neighbors):
