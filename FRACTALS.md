@@ -1,6 +1,6 @@
 # Fractals — Encyclopedia of Every Implementation
 
-> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category with ~105+ entries.
+> A comprehensive reference covering the history, practical applications, interesting facts, and importance of every fractal in this project. Organized by category across 129 implementations.
 
 ---
 
@@ -321,6 +321,8 @@
 
 **Importance:** The dragon curve is one of the best-known space-filling curves and a classic example of how a simple paper-folding algorithm generates infinite complexity.
 
+**Harter–Heighway Variants:** The two handed forms are mirror orientations of the same paperfolding construction. `dragon_curve(iterations, handedness="left" | "right")` generates either orientation.
+
 ---
 
 ### Koch Curve
@@ -416,6 +418,20 @@
 
 ---
 
+### Z-Order (Morton) Traversal
+**Construction:** Interleave the binary digits of the two grid coordinates to order square cells recursively. `z_order_curve(order)` returns cell-center coordinates in that order.
+
+**Interesting Facts:**
+- Z-order is widely used in spatial indexes and data layouts because nearby coordinates often receive nearby keys.
+- At some quadrant boundaries the traversal jumps, so it is a discrete space-ordering rather than a continuous space-filling curve.
+
+---
+
+### Wunderlich Curve
+**Construction:** This implementation uses the first S-seed variant. Each refinement places nine rotated copies in a 3-by-3 grid, following an up-left, down-middle, up-right serpentine route. `wunderlich_curve(order)` returns the finite continuous path.
+
+---
+
 ### Lévy C Curve
 **History:** Described by French mathematician Paul Lévy in 1938 in his paper "Plane or Space Curves and Surfaces Consisting of Parts Similar to the Whole." A self-similar fractal shaped like a stylized "C."
 
@@ -464,6 +480,8 @@
 - Minkowski was Albert Einstein's mathematics teacher.
 
 **Importance:** The Minkowski sausage is a classic intermediate example in fractal dimension education between the Koch curve and space-filling curves.
+
+**Quadratic Koch Curve:** This name refers here to the same eight-segment, quarter-scale generator as the Minkowski sausage. `quadratic_koch_curve(order)` is an API alias of `minkowski(order)`.
 
 ---
 
@@ -551,6 +569,17 @@
 ---
 
 ## 3. IFS (Iterated Function Systems)
+
+### Twin Dragon
+**Construction:** The twin dragon tile is the attractor of the two complex maps
+\[f_1(z)=\frac{1+i}{2}z+1,\qquad f_2(z)=\frac{1+i}{2}z-1.\]
+Both maps contract by $1/\sqrt{2}$ and rotate by 45 degrees. `twin_dragon(n_points, rng)` samples the tile with the chaos game; provide a NumPy generator for reproducible points.
+
+**Interesting Facts:**
+- Two congruent Heighway dragons fit together to form the tile.
+- The tile is a plane-reptile: scaled copies can tile the plane.
+
+---
 
 ### Barnsley Fern
 **History:** Developed by Michael Barnsley at Georgia Tech in 1988, published in his book "Fractals Everywhere." The fern uses 4 affine transformations that, when applied repeatedly with specific probabilities, generate a remarkably realistic fern shape.
@@ -1521,6 +1550,31 @@
 
 **Importance:** The Cantor set is the historical origin of fractal geometry. It challenged the notion of dimension and paved the way for Cantor's set theory.
 
+### Cantor Dust and Cantor Square
+**Construction:** Take the Cartesian product of the middle-thirds Cantor set with itself. The names Cantor dust and Cantor square refer to this same product construction here.
+
+**Properties:**
+- At stage $n$, the raster contains $4^n$ retained squares of side $3^{-n}$.
+- Its Hausdorff dimension is $\log(4)/\log(3) \approx 1.2619$.
+- It has zero planar area and is totally disconnected.
+- `cantor_dust(order)` and `cantor_square(order)` return boolean raster masks.
+
+### Generalized Cantor Set
+**Construction:** Retain a fraction $r$ of each interval at its left and right ends, where $0<r<1/2$, then repeat on every retained interval. The middle-thirds Cantor set is the case $r=1/3$.
+
+**Properties:**
+- The similarity dimension is $\log(2)/\log(1/r)$.
+- For fixed $r<1/2$, the limiting set has measure zero.
+- `generalized_cantor_set(iterations, keep_ratio)` returns the remaining intervals after a finite number of stages.
+
+### Smith–Volterra–Cantor Set
+**Construction:** At stage $k$, remove a central gap of length $4^{-k}$ from each interval that remains. The infinite construction retains total length $1/2$.
+
+**Properties:**
+- It has positive Lebesgue measure and empty interior.
+- Its Hausdorff dimension is $1$.
+- `smith_volterra_cantor(iterations)` returns a finite-stage interval approximation.
+
 ---
 
 ### Ulam Spiral
@@ -1753,6 +1807,14 @@
 - It tiles the plane with hexagonal symmetry.
 - The hexaflake is the 2D analog of the Menger sponge for hexagonal rather than square tiling.
 
+### Pentaflake
+**Construction:** Replace each regular pentagon by six smaller copies: one central copy and five surrounding copies. Each copy is scaled by $1/(1+\phi)$, where $\phi=(1+\sqrt{5})/2$.
+
+**Properties:**
+- It has five-fold rotational symmetry.
+- Its similarity dimension is $\log(6)/\log(1+\phi) \approx 1.8617$.
+- `pentaflake(order, size)` returns a boolean raster of the filled recursive pentagons.
+
 ---
 
 ### Hyperbolic Tiling
@@ -1814,8 +1876,8 @@
 
 **Interesting Facts:**
 - The Vicsek fractal has fractal dimension log(5)/log(3) ≈ 1.465.
-- It is a "tree-like" fractal with no closed loops.
-- The fractal has zero area and is totally disconnected.
+- The plus-shaped Vicsek set is connected and has zero area.
+- It is distinct from the totally disconnected Cartesian-product Cantor dust.
 - Vicsek also studied diffusion-limited aggregation and biological fractals.
 
 ---
@@ -1978,4 +2040,4 @@
 
 ---
 
-*Generated from the AIFractals project — 105+ fractal implementations organized across 11 categories.*
+*Generated from the AIFractals project — 129 fractal implementations organized across 11 categories.*

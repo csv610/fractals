@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 
-def brians_brain(size: int = 150, n_steps: int = 200) -> list:
+def brians_brain(size: int = 150, n_steps: int = 200, rng: np.random.Generator | None = None) -> list:
     """Brian's Brain.
 
     Args:
@@ -15,8 +15,9 @@ def brians_brain(size: int = 150, n_steps: int = 200) -> list:
     Returns:
         List of 2D numpy arrays representing each frame.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
-    grid = np.random.choice([0, 1, 2], (size, size), p=[0.85, 0.1, 0.05])
+    grid = rng.choice([0, 1, 2], (size, size), p=[0.85, 0.1, 0.05])
     frames = [grid.copy()]
 
     for _ in range(n_steps):
@@ -104,7 +105,9 @@ def ca_rule(n_rows: int = 300, n_cols: int = 600, rule: int = 30) -> np.ndarray:
     return grid
 
 
-def cyclic_ca(size: int = 200, n_states: int = 6, threshold: int = 3, n_frames: int = 200) -> list:
+def cyclic_ca(
+    size: int = 200, n_states: int = 6, threshold: int = 3, n_frames: int = 200, rng: np.random.Generator | None = None
+) -> list:
     """Cyclic cellular automaton.
 
     Args:
@@ -116,8 +119,9 @@ def cyclic_ca(size: int = 200, n_states: int = 6, threshold: int = 3, n_frames: 
     Returns:
         List of 2D numpy arrays representing each frame.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
-    grid = np.random.randint(0, n_states, (size, size))
+    grid = rng.integers(0, n_states, (size, size))
     frames = [grid.copy()]
 
     for _ in range(n_frames):

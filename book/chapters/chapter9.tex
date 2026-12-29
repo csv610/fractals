@@ -92,6 +92,42 @@ The Cantor set and Cantor function are shown in Figure~\ref{fig:cantor}.
 Georg Cantor introduced the Cantor set in 1883~\cite{cantor1883uber} as a byproduct of his work on set theory and the continuum hypothesis. The set was shocking to 19th-century mathematicians: it is uncountably infinite yet has zero length (measure zero). The Cantor function (or ``devil's staircase'') is a continuous, non-decreasing function that nevertheless has zero derivative almost everywhere, mapping the Cantor set onto the entire unit interval. Cantor's work faced fierce opposition from Leopold Kronecker, who rejected the idea of completed infinities.
 \end{remark}
 
+\section{Cantor Products and Variants}
+
+The one-dimensional middle-thirds Cantor set is only one member of a larger family of constructions. Taking its Cartesian product with itself gives the \textbf{Cantor dust}, also called the \textbf{Cantor square}:
+
+\[
+D = C \times C.
+\]
+
+At stage $n$, this product contains $4^n$ squares of side $3^{-n}$. Its Hausdorff dimension is therefore
+
+\[
+\dim_H(D) = \frac{\log 4}{\log 3} = 2\frac{\log 2}{\log 3} \approx 1.2619.
+\]
+
+It has zero planar area and is totally disconnected. In the implementation, both names return the same finite raster mask; the two names reflect common terminology rather than different constructions.
+
+\subsection{Generalized Middle-Interval Cantor Sets}
+
+Fix $0 < r < 1/2$. At every stage, retain the left and right portions of each interval, each with length $r$ times the parent interval. The removed middle portion has relative length $1-2r$. The resulting set has similarity dimension
+
+\[
+d = \frac{\log 2}{\log(1/r)}.
+\]
+
+For $r=1/3$, this is the usual middle-thirds Cantor set. For every fixed $r<1/2$, the retained total length tends to zero. The package function \texttt{generalized\_cantor\_set} returns the remaining intervals after a specified finite number of stages.
+
+\subsection{Smith--Volterra--Cantor Set}
+
+The Smith--Volterra--Cantor set, or fat Cantor set, is built by removing middle gaps of lengths $1/4, 1/16, 1/64, \ldots$. At stage $k$, a gap of length $4^{-k}$ is removed from each remaining interval. The sum of all removed lengths is
+
+\[
+\sum_{k=1}^{\infty} 2^{k-1}4^{-k} = \frac{1}{2},
+\]
+
+so the limiting set has Lebesgue measure $1/2$ while containing no interval. Its Hausdorff dimension is $1$. The function \texttt{smith\_volterra\_cantor} returns the interval approximation at a selected finite stage.
+
 \section{Minkowski's Question Mark Function}
 
 Hermann Minkowski's question mark function, denoted $?(x)$, is a strange function that connects continued fractions to binary expansions.

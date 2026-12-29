@@ -45,6 +45,7 @@ def buddhabrot(
     x_max: float = 2,
     y_min: float = -2,
     y_max: float = 2,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Generate the Buddhabrot fractal.
 
@@ -60,12 +61,13 @@ def buddhabrot(
     Returns:
         2D array of log-scaled orbit density values.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     hist = np.zeros((res, res), dtype=np.float64)
 
     for _ in range(samples // 2):
-        cx = np.random.uniform(-2, 2)
-        cy = np.random.uniform(-2, 2)
+        cx = rng.uniform(-2, 2)
+        cy = rng.uniform(-2, 2)
         zx, zy = 0.0, 0.0
         orbit = []
         for i in range(max_iter):
@@ -432,7 +434,13 @@ def multibrot(
 
 
 def nebulabrot(
-    samples: int = 2000000, res: int = 500, x_min: float = -2, x_max: float = 2, y_min: float = -2, y_max: float = 2
+    samples: int = 2000000,
+    res: int = 500,
+    x_min: float = -2,
+    x_max: float = 2,
+    y_min: float = -2,
+    y_max: float = 2,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Generate the Nebulabrot fractal.
 
@@ -447,13 +455,14 @@ def nebulabrot(
     Returns:
         3D array of shape (res, res, 3) representing an RGB color image.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     hist = [np.zeros((res, res), dtype=np.float64) for _ in range(3)]
     bands = [(0, 20), (20, 100), (100, 500)]
 
     for _ in range(samples // 2):
-        cx = np.random.uniform(-2, 2)
-        cy = np.random.uniform(-2, 2)
+        cx = rng.uniform(-2, 2)
+        cy = rng.uniform(-2, 2)
         zx, zy = 0.0, 0.0
         orbit = []
         for i in range(500):

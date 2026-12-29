@@ -2,11 +2,11 @@
 
 # AIFractals
 
-**A comprehensive Python library of 119 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
+**A comprehensive Python library of 129 fractal algorithms across 11 categories, accompanied by a graduate-level LaTeX textbook.**
 
 *Built for exploration, education, and reference.*
 
-[![CI](https://img.shields.io/github/actions/workflow/status/csv610/fractal_book/ci.yml?branch=main&label=CI)](https://github.com/csv610/fractal_book/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/csv610/fractals/ci.yml?branch=main&label=CI)](https://github.com/csv610/fractals/actions)
 [![Python](https://img.shields.io/pypi/pyversions/aifractals)](https://pypi.org/project/aifractals/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -33,8 +33,8 @@ The project ships with:
 ### Installation
 
 ```bash
-git clone https://github.com/csv610/fractal_book.git
-cd fractal_book
+git clone https://github.com/csv610/fractals.git
+cd fractals
 pip install -e ".[dev]"
 ```
 
@@ -57,6 +57,9 @@ python -m aifractals escape_time    # render an entire category
 python -m aifractals all            # render every fractal
 ```
 
+Rendered images are saved under `~/.aifractals/images` by default. Set
+`AIFRACTALS_OUTPUT_DIR` to choose another output directory.
+
 ---
 
 ## Fractal Categories
@@ -65,17 +68,17 @@ python -m aifractals all            # render every fractal
 |---|---|---|---|
 | Escape Time | `escape_time` | 15 | Mandelbrot, Julia, Burning Ship, Newton, Buddhabrot |
 | Attractors | `attractors` | 30 | Lorenz, Henon, Fractal Flame, Ikeda, Duffing |
-| L-Systems | `lsystems` | 15 | Dragon Curve, Koch Snowflake, Hilbert, Peano |
-| IFS | `ifs` | 11 | Barnsley Fern, Sierpinski Triangle, Apollonian Gasket |
-| Number Theory | `number_theory` | 14 | Cantor Set, Ulam Spiral, Ford Circles, Stern-Brocot |
+| L-Systems | `lsystems` | 18 | Dragon variants, Koch, Wunderlich, Z-order |
+| IFS | `ifs` | 12 | Barnsley Fern, Twin Dragon, Sierpinski Triangle, Apollonian Gasket |
+| Number Theory | `number_theory` | 18 | Cantor sets and dust, Ulam Spiral, Ford Circles, Stern-Brocot |
 | Cellular Automata | `cellular_automata` | 6 | Game of Life, Langton's Ant, Rule 30 |
 | Stochastic | `stochastic` | 5 | DLA, Fractional Brownian Motion, Plasma |
 | Physics | `physics` | 5 | Sandpile, Gray-Scott, Ising Model |
-| Tilings & Geometric | `tilings_geometric` | 8 | Penrose, Sierpinski Carpet, Hexaflake |
+| Tilings & Geometric | `tilings_geometric` | 9 | Penrose, Sierpinski Carpet, Hexaflake, Pentaflake |
 | 3D | `threed` | 6 | Menger Sponge, Koch Tetrahedron, Sierpinski Pyramid |
 | Classic | `classic` | 5 | Weierstrass, Blancmange, Logistic Map |
 
-**Total: 119 implementations**
+**Total: 129 implementations**
 
 ---
 
@@ -90,11 +93,11 @@ import numpy as np
 img = escape_time.julia(c=-0.7 + 0.27015j, h=800, w=800, max_iter=256)
 
 # Attractors return (x, y, z) coordinate arrays
-xs, ys, zs = attractors.rossler(a=0.2, b=0.2, c=5.7, n_steps=50000)
+xs, ys, zs = attractors.rossler(a=0.2, b=0.2, c=5.7, n=50000)
 
 # L-systems and IFS return coordinate sequences
-coords = lsystems.koch_snowflake(order=5)
-coords = ifs.barnsley_fern(n_points=100000)
+coords = lsystems.koch_snowflake(iterations=5)
+coords = ifs.barnsley_fern(n=100000, rng=np.random.default_rng(42))
 
 # Analysis utilities
 points = np.random.default_rng(0).random((1000, 2))
@@ -145,14 +148,14 @@ AIFractals/
 ├── src/aifractals/                # Installable package (src layout)
 │   ├── fractals/                  # 11 implementation modules
 │   │   ├── escape_time.py         #   15 escape-time fractals
-│   │   ├── attractors.py          #   29 chaotic attractors and maps
-│   │   ├── lsystems.py            #   15 L-system curves
-│   │   ├── ifs.py                 #   11 iterated function systems
-│   │   ├── number_theory.py       #   14 number-theoretic fractals
+│   │   ├── attractors.py          #   30 chaotic attractors and maps
+│   │   ├── lsystems.py            #   18 L-system and space-order curves
+│   │   ├── ifs.py                 #   12 iterated function systems
+│   │   ├── number_theory.py       #   18 number-theoretic fractals
 │   │   ├── cellular_automata.py   #    6 cellular automata
 │   │   ├── stochastic.py          #    5 stochastic fractals
 │   │   ├── physics.py             #    5 physics-based models
-│   │   ├── tilings_geometric.py   #    8 tilings and geometric fractals
+│   │   ├── tilings_geometric.py   #    9 tilings and geometric fractals
 │   │   ├── threed.py              #    6 three-dimensional fractals
 │   │   └── classic.py             #    5 classical function-based curves
 │   ├── utils/

@@ -53,6 +53,124 @@ def cantor_set(iterations: int = 8, x: float = 0, y: float = 0, length: float = 
     return intervals
 
 
+def generalized_cantor_set(
+    iterations: int = 8,
+    keep_ratio: float = 0.25,
+    x: float = 0,
+    y: float = 0,
+    length: float = 1,
+    height: float = 0.1,
+) -> list:
+    """Generate a symmetric generalized middle-interval Cantor set.
+
+    ``keep_ratio`` is the fraction of each interval retained at both ends.
+    The standard middle-thirds Cantor set is obtained with ``keep_ratio=1/3``.
+
+    Args:
+        iterations: Number of removal stages.
+        keep_ratio: Fraction retained on each side, strictly between 0 and 1/2.
+        x: Starting x-coordinate.
+        y: Starting y-coordinate.
+        length: Length of the initial interval.
+        height: Vertical spacing between displayed stages.
+
+    Returns:
+        List of ``(x, y, length)`` tuples for the remaining intervals.
+    """
+    if iterations < 0:
+        raise ValueError("iterations must be non-negative")
+    if not 0 < keep_ratio < 0.5:
+        raise ValueError("keep_ratio must be between 0 and 0.5")
+
+    intervals = [(x, y, length)]
+    for _ in range(iterations):
+        next_intervals = []
+        for ix, iy, interval_length in intervals:
+            child_length = interval_length * keep_ratio
+            next_intervals.append((ix, iy - 2 * height, child_length))
+            next_intervals.append((ix + interval_length - child_length, iy - 2 * height, child_length))
+        intervals = next_intervals
+    return intervals
+
+
+def smith_volterra_cantor(
+    iterations: int = 8,
+    x: float = 0,
+    y: float = 0,
+    length: float = 1,
+    height: float = 0.1,
+) -> list:
+    """Generate a finite-stage Smith–Volterra–Cantor (fat Cantor) set.
+
+    At stage ``k`` the middle open interval of length ``length / 4**k`` is
+    removed from every remaining interval. The limiting set has measure
+    ``length / 2``.
+
+    Args:
+        iterations: Number of removal stages.
+        x: Starting x-coordinate.
+        y: Starting y-coordinate.
+        length: Length of the initial interval.
+        height: Vertical spacing between displayed stages.
+
+    Returns:
+        List of ``(x, y, length)`` tuples for the remaining intervals.
+    """
+    if iterations < 0:
+        raise ValueError("iterations must be non-negative")
+    if length <= 0:
+        raise ValueError("length must be positive")
+
+    intervals = [(x, y, length)]
+    for stage in range(1, iterations + 1):
+        gap = length / (4**stage)
+        next_intervals = []
+        for ix, iy, interval_length in intervals:
+            child_length = (interval_length - gap) / 2
+            next_intervals.append((ix, iy - 2 * height, child_length))
+            next_intervals.append((ix + interval_length - child_length, iy - 2 * height, child_length))
+        intervals = next_intervals
+    return intervals
+
+
+def cantor_dust(order: int = 5) -> np.ndarray:
+    """Return a raster approximation of the Cartesian product Cantor dust.
+
+    Both coordinates use the middle-thirds Cantor construction, so a pixel
+    survives exactly when neither coordinate has a base-3 digit equal to 1.
+
+    Args:
+        order: Number of middle-third removal stages; output side is ``3**order``.
+
+    Returns:
+        A ``(3**order, 3**order)`` boolean mask of the Cantor dust.
+    """
+    if order < 0:
+        raise ValueError("order must be non-negative")
+
+    side = 3**order
+    indices = np.arange(side)
+    keep = np.ones(side, dtype=bool)
+    for power in range(order):
+        keep &= (indices // (3**power)) % 3 != 1
+    return keep[:, None] & keep[None, :]
+
+
+def cantor_square(order: int = 5) -> np.ndarray:
+    """Return the square-grid representation of the Cantor dust.
+
+    ``Cantor square`` is commonly used for the same Cartesian product
+    construction as Cantor dust.
+
+    Args:
+        order: Number of middle-third removal stages; output side is ``3**order``.
+
+    Returns:
+        A ``(3**order, 3**order)`` boolean mask.
+    """
+    return cantor_dust(order)
+
+
 def cantor_function(iterations: int = 12, resolution: int = 10000) -> tuple[np.ndarray, np.ndarray]:
     """Generate the Cantor function (devil's staircase).
 

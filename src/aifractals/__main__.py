@@ -2,4 +2,4 @@
 
 from aifractals.cli import main
 
-main()
+raise SystemExit(main())

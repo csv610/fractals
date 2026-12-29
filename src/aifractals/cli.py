@@ -38,8 +38,7 @@ from aifractals.utils.render import (
 setup_backend("Agg")
 
 
-BASE = Path(__file__).resolve().parent.parent.parent
-IMAGES_DIR = BASE / "images"
+IMAGES_DIR = Path(os.environ.get("AIFRACTALS_OUTPUT_DIR", str(Path.home() / ".aifractals" / "images"))).expanduser()
 
 
 def _output_path(name: str) -> Path:
@@ -154,10 +153,13 @@ def _register_lsystems() -> None:
         "levy_c_curve",
         "cesaro_curve",
         "minkowski",
+        "quadratic_koch_curve",
         "moore_curve",
         "paperfolding_curve",
         "sierpinski_arrowhead",
         "terdragon",
+        "z_order_curve",
+        "wunderlich_curve",
     ]:
         fn = getattr(lsystems, name, None)
         if fn:
@@ -169,7 +171,15 @@ def _register_lsystems() -> None:
 
 def _register_ifs() -> None:
     registry = FRACTAL_REGISTRY["ifs"]
-    for name in ["barnsley_fern", "apollonian_gasket", "ifs_coral", "kleinian_group", "pentaplexity", "spiral_ifr"]:
+    for name in [
+        "barnsley_fern",
+        "twin_dragon",
+        "apollonian_gasket",
+        "ifs_coral",
+        "kleinian_group",
+        "pentaplexity",
+        "spiral_ifr",
+    ]:
         fn = getattr(ifs, name, None)
         if fn:
             registry[name] = lambda fn=fn, name=name: _make_scatter(fn, name, markersize=0.05)
@@ -223,8 +233,18 @@ def _register_ifs() -> None:
 def _register_attractors() -> None:
     registry = FRACTAL_REGISTRY["attractors"]
     for name in [
-        "lorenz", "rossler", "thomas", "aizawa", "chen", "chua", "dadras",
-        "halvorsen", "sprott", "lu", "rabinovich_fabrikant", "newton_leipnik",
+        "lorenz",
+        "rossler",
+        "thomas",
+        "aizawa",
+        "chen",
+        "chua",
+        "dadras",
+        "halvorsen",
+        "sprott",
+        "lu",
+        "rabinovich_fabrikant",
+        "newton_leipnik",
         "burke_shaw",
     ]:
         fn = getattr(attractors, name, None)
@@ -232,9 +252,20 @@ def _register_attractors() -> None:
             registry[name] = lambda fn=fn, name=name: _make_attractor_3d(fn, name)
 
     for name in [
-        "henon", "dejong", "hopalong", "arnold_cat", "bakers_map",
-        "lozi", "ikeda", "tinkerbell", "gingerbreadman", "kaplan_yorke",
-        "tent_map", "circle_map", "duffing", "van_der_pol",
+        "henon",
+        "dejong",
+        "hopalong",
+        "arnold_cat",
+        "bakers_map",
+        "lozi",
+        "ikeda",
+        "tinkerbell",
+        "gingerbreadman",
+        "kaplan_yorke",
+        "tent_map",
+        "circle_map",
+        "duffing",
+        "van_der_pol",
     ]:
         fn = getattr(attractors, name, None)
         if fn:
@@ -316,6 +347,24 @@ def _register_physics() -> None:
 def _register_number_theory() -> None:
     registry = FRACTAL_REGISTRY["number_theory"]
 
+    for name in ["cantor_set", "generalized_cantor_set", "smith_volterra_cantor"]:
+        fn = getattr(number_theory, name, None)
+        if fn:
+
+            def _render_cantor_intervals(fn=fn, name=name) -> None:
+                intervals = fn()
+                lines = [(x, y, x + length, y) for x, y, length in intervals]
+                plot_lines(lines, name.replace("_", " ").title(), linewidth=1.2)
+                save_figure(_output_path(name))
+                print(f"Saved {name}.png")
+
+            registry[name] = _render_cantor_intervals
+
+    for name in ["cantor_dust", "cantor_square"]:
+        fn = getattr(number_theory, name, None)
+        if fn:
+            registry[name] = lambda fn=fn, name=name: _make_grid(fn, name.replace("_", " ").title(), cmap="binary")
+
     for name in ["ulam_spiral", "euclids_orchard"]:
         fn = getattr(number_theory, name, None)
         if fn:
@@ -391,7 +440,7 @@ def _register_tilings() -> None:
 
         registry["t_square"] = _render_t_square
 
-    for name in ["sierpinski_carpet", "vicsek", "hexaflake", "penrose_tiling"]:
+    for name in ["sierpinski_carpet", "vicsek", "hexaflake", "pentaflake", "penrose_tiling"]:
         fn = getattr(tilings_geometric, name, None)
         if fn:
             registry[name] = lambda fn=fn, name=name: _make_grid(
@@ -466,14 +515,17 @@ def list_fractals() -> dict[str, list[str]]:
     return result
 
 
-def render_all() -> None:
-    """Render all registered fractals."""
+def render_all() -> bool:
+    """Render all registered fractals and report whether every render succeeded."""
+    succeeded = True
     for cat in CATEGORY_DESCRIPTIONS:
-        render_category(cat)
+        expected = len(FRACTAL_REGISTRY[cat])
+        succeeded = render_category(cat) == expected and succeeded
+    return succeeded
 
 
 def render_category(category: str) -> int:
-    """Render all fractals in a category. Returns count."""
+    """Render all fractals in a category and return the successful render count."""
     registry = FRACTAL_REGISTRY.get(category, {})
     names = sorted(registry.keys())
     if not names:
@@ -482,17 +534,15 @@ def render_category(category: str) -> int:
     print(f"\n{'#' * 60}")
     print(f"  Category: {category} — {CATEGORY_DESCRIPTIONS.get(category, '')}")
     print(f"{'#' * 60}")
-    for name in names:
-        render_one(category, name)
-    return len(names)
+    return sum(render_one(category, name) for name in names)
 
 
-def render_one(category: str, name: str) -> None:
-    """Render a single fractal by category and name."""
+def render_one(category: str, name: str) -> bool:
+    """Render a single fractal by category and name; return whether it succeeded."""
     fn = FRACTAL_REGISTRY.get(category, {}).get(name)
     if fn is None:
-        print(f"  Unknown fractal: {category}/{name}")
-        return
+        print(f"  Unknown fractal: {category}/{name}", file=sys.stderr)
+        return False
     print(f"\n{'=' * 60}")
     print(f"  {name}")
     print(f"{'=' * 60}")
@@ -501,8 +551,10 @@ def render_one(category: str, name: str) -> None:
         fn()
         elapsed = time.time() - t0
         print(f"  [{elapsed:.1f}s]")
+        return True
     except Exception as e:
-        print(f"  ERROR: {e}")
+        print(f"  ERROR: {e}", file=sys.stderr)
+        return False
 
 
 def _init_registry() -> None:
@@ -522,10 +574,8 @@ def _init_registry() -> None:
 _init_registry()
 
 
-def main() -> None:
-    """Entry point for the CLI."""
-    os.makedirs(IMAGES_DIR, exist_ok=True)
-
+def main() -> int:
+    """Entry point for the CLI. Return a nonzero status if rendering fails."""
     if len(sys.argv) == 1:
         print("Usage:")
         print("  python -m aifractals            — list categories")
@@ -538,20 +588,31 @@ def main() -> None:
             print(f"  {cat:20s} ({len(names):2d} fractals)  {desc}")
         total = sum(len(v) for v in FRACTAL_REGISTRY.values())
         print(f"\nTotal: {total} fractals")
-    elif sys.argv[1] == "all":
-        render_all()
-    elif sys.argv[1] in CATEGORY_DESCRIPTIONS:
-        render_category(sys.argv[1])
-    else:
-        for arg in sys.argv[1:]:
-            found = False
-            for cat, registry in FRACTAL_REGISTRY.items():
-                if arg in registry:
-                    render_one(cat, arg)
-                    found = True
-                    break
-            if not found:
-                print(f"  Unknown fractal: {arg}")
+        return 0
+    try:
+        os.makedirs(IMAGES_DIR, exist_ok=True)
+    except OSError as e:
+        print(f"Cannot create output directory {IMAGES_DIR}: {e}", file=sys.stderr)
+        return 1
+
+    if sys.argv[1] == "all":
+        return 0 if render_all() else 1
+    if sys.argv[1] in CATEGORY_DESCRIPTIONS:
+        category = sys.argv[1]
+        return 0 if render_category(category) == len(FRACTAL_REGISTRY[category]) else 1
+
+    succeeded = True
+    for arg in sys.argv[1:]:
+        found = False
+        for cat, registry in FRACTAL_REGISTRY.items():
+            if arg in registry:
+                succeeded = render_one(cat, arg) and succeeded
+                found = True
+                break
+        if not found:
+            print(f"  Unknown fractal: {arg}", file=sys.stderr)
+            succeeded = False
+    return 0 if succeeded else 2
 
 
 if __name__ == "__main__":

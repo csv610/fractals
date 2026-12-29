@@ -68,6 +68,73 @@ def hexaflake(order: int = 5, size: int = 729) -> np.ndarray:
     return grid
 
 
+def pentaflake(order: int = 4, size: int = 512) -> np.ndarray:
+    """Rasterize the standard six-copy pentaflake.
+
+    Each regular pentagon is replaced by a central pentagon and five
+    surrounding pentagons. Their common scale ratio is ``1 / (1 + phi)``,
+    where ``phi`` is the golden ratio.
+
+    Args:
+        order: Number of recursive replacement stages.
+        size: Side length of the square boolean output image.
+
+    Returns:
+        A ``(size, size)`` boolean mask containing the filled pentaflake.
+    """
+    if order < 0:
+        raise ValueError("order must be non-negative")
+    if size < 1:
+        raise ValueError("size must be positive")
+
+    grid = np.zeros((size, size), dtype=bool)
+    phi = (1 + np.sqrt(5)) / 2
+    scale = 1 / (1 + phi)
+
+    def fill_polygon(cx: float, cy: float, radius: float) -> None:
+        angles = np.pi / 2 + np.arange(5) * (2 * np.pi / 5)
+        vertices = np.column_stack((cx + radius * np.cos(angles), cy + radius * np.sin(angles)))
+
+        col_start = max(0, int(np.floor((vertices[:, 0].min() + 1) * size / 2)))
+        col_stop = min(size, int(np.ceil((vertices[:, 0].max() + 1) * size / 2)))
+        row_start = max(0, int(np.floor((1 - vertices[:, 1].max()) * size / 2)))
+        row_stop = min(size, int(np.ceil((1 - vertices[:, 1].min()) * size / 2)))
+        if col_start >= col_stop or row_start >= row_stop:
+            return
+
+        xs = -1 + (np.arange(col_start, col_stop) + 0.5) * (2 / size)
+        ys = 1 - (np.arange(row_start, row_stop) + 0.5) * (2 / size)
+        xx, yy = np.meshgrid(xs, ys)
+        inside = np.zeros(xx.shape, dtype=bool)
+        for index in range(5):
+            x1, y1 = vertices[index]
+            x2, y2 = vertices[(index + 1) % 5]
+            if y1 != y2:
+                crosses = (y1 > yy) != (y2 > yy)
+                crossing_x = (x2 - x1) * (yy - y1) / (y2 - y1) + x1
+                inside ^= crosses & (xx < crossing_x)
+        grid[row_start:row_stop, col_start:col_stop] |= inside
+
+    def draw(cx: float, cy: float, radius: float, level: int) -> None:
+        if level == 0:
+            fill_polygon(cx, cy, radius)
+            return
+        child_radius = radius * scale
+        center_distance = phi * child_radius
+        draw(cx, cy, child_radius, level - 1)
+        for index in range(5):
+            angle = np.pi / 2 + index * (2 * np.pi / 5)
+            draw(
+                cx + center_distance * np.cos(angle),
+                cy + center_distance * np.sin(angle),
+                child_radius,
+                level - 1,
+            )
+
+    draw(0.0, 0.0, 1.0, order)
+    return grid
+
+
 def moebius_reflect(z: complex, a: complex, b: complex) -> complex:
     """Mobius reflection.
 

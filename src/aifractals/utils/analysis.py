@@ -74,6 +74,7 @@ def correlation_dimension(
     rs: ArrayLike | None = None,
     n_r: int = 50,
     sample_size: int | None = None,
+    rng: np.random.Generator | None = None,
 ) -> tuple[np.ndarray, np.ndarray, float]:
     """Estimate the correlation dimension D2 of a point set.
 
@@ -96,11 +97,12 @@ def correlation_dimension(
         Tuple ``(rs, counts, dimension)`` where ``dimension`` is
         the slope of ``log(C)`` vs ``log(r)``.
     """
+    rng = np.random.default_rng() if rng is None else rng
     pts = np.asarray(points, dtype=np.float64)
     n = pts.shape[0]
 
     if sample_size is not None and n > sample_size:
-        idx = np.random.choice(n, size=sample_size, replace=False)
+        idx = rng.choice(n, size=sample_size, replace=False)
         pts = pts[idx]
         n = sample_size
 
@@ -139,12 +141,15 @@ def lyapunov_exponent(
     dt: float = 1.0,
     min_distance: float = 1e-8,
     evolution_time: int = 10,
+    embedding_dim: int = 5,
+    delay: int = 1,
+    theiler_window: int | None = None,
 ) -> float:
     """Estimate the largest Lyapunov exponent from a scalar time series.
 
-    Uses the algorithm of Rosenstein et al. (1993): for each reference
-    point, find the nearest neighbour that is temporally separated,
-    track how the log-distance evolves, and take the mean slope.
+    Uses a time-delay embedding and a Rosenstein-style nearest-neighbour
+    estimate. Neighbours within ``theiler_window`` samples are excluded to
+    avoid selecting adjacent points from the same trajectory.
 
     Args:
         ts: 1-D time-series array.
@@ -153,47 +158,61 @@ def lyapunov_exponent(
             numerical duplicates.
         evolution_time: Number of steps over which to track
             pair divergence.
+        embedding_dim: Number of delayed coordinates in each embedded point.
+        delay: Sample delay between adjacent embedding coordinates.
+        theiler_window: Number of samples to exclude around each reference
+            point when searching for a neighbour. Defaults to
+            ``embedding_dim * delay``.
 
     Returns:
-        Estimated largest Lyapunov exponent (bits per unit time).
+        Estimated largest Lyapunov exponent (nats per unit time).
         A positive value indicates chaos.
     """
     ts = np.asarray(ts, dtype=np.float64)
-    n = len(ts)
+    if ts.ndim != 1:
+        raise ValueError(f"Expected a 1-D time series, got shape {ts.shape}")
+    if not np.all(np.isfinite(ts)):
+        raise ValueError("Time series must contain only finite values")
+    if dt <= 0 or min_distance <= 0:
+        raise ValueError("dt and min_distance must be positive")
+    if embedding_dim < 2 or delay < 1 or evolution_time < 2:
+        raise ValueError("embedding_dim must be >= 2, delay >= 1, and evolution_time >= 2")
 
-    dists = np.abs(ts[:, None] - ts[None, :])
-    np.fill_diagonal(dists, np.inf)
+    if theiler_window is None:
+        theiler_window = embedding_dim * delay
+    if theiler_window < 0:
+        raise ValueError("theiler_window must be non-negative")
 
-    mean_log = np.zeros(evolution_time)
-    count = 0
+    n_embedded = len(ts) - (embedding_dim - 1) * delay
+    n_reference = n_embedded - evolution_time + 1
+    if n_reference < 2:
+        return 0.0
 
-    for i in range(n - evolution_time):
-        j = int(np.argmin(dists[i]))
-        if dists[i, j] < min_distance:
+    embedded = np.column_stack([ts[offset * delay : offset * delay + n_embedded] for offset in range(embedding_dim)])
+    mean_log = np.zeros(evolution_time, dtype=np.float64)
+    counts = np.zeros(evolution_time, dtype=np.int64)
+
+    valid_indices = np.arange(n_reference)
+    for i in valid_indices:
+        candidates = valid_indices[np.abs(valid_indices - i) > theiler_window]
+        if candidates.size == 0:
             continue
-        d0 = dists[i, j]
-        traj = []
-        for k in range(evolution_time):
-            if i + k >= n or j + k >= n:
-                break
-            dk = abs(ts[i + k] - ts[j + k])
-            traj.append(np.log(dk / d0) if dk > 0 else -np.inf)
-        valid_k = [v for v in traj if np.isfinite(v)]
-        if valid_k:
-            for k, v in enumerate(valid_k):
-                mean_log[k] += v
-            count += 1
+        d0s = np.linalg.norm(embedded[candidates] - embedded[i], axis=1)
+        nearest = int(np.argmin(d0s))
+        d0 = float(d0s[nearest])
+        if d0 <= min_distance:
+            continue
+        j = int(candidates[nearest])
+        for step in range(evolution_time):
+            dk = float(np.linalg.norm(embedded[i + step] - embedded[j + step]))
+            mean_log[step] += np.log(max(dk, min_distance) / d0)
+            counts[step] += 1
 
-    if count == 0:
+    valid = counts > 0
+    if valid.sum() < 2:
         return 0.0
 
-    mean_log /= count
-    x = np.arange(1, evolution_time + 1)[: len(mean_log)]
-    y = mean_log[: len(mean_log)]
-
-    finite = np.isfinite(y)
-    if finite.sum() < 2:
-        return 0.0
-
-    slope, _ = np.polyfit(x[finite], y[finite], 1)
-    return float(slope) / dt
+    mean_log[valid] /= counts[valid]
+    times = np.arange(evolution_time, dtype=np.float64) * dt
+    slope, _ = np.polyfit(times[valid], mean_log[valid], 1)
+    return float(slope)

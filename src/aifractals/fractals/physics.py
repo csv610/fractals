@@ -5,7 +5,13 @@ from __future__ import annotations
 import numpy as np
 
 
-def forest_fire(size: int = 200, p_lightning: float = 0.0001, p_growth: float = 0.01, n_steps: int = 500) -> np.ndarray:
+def forest_fire(
+    size: int = 200,
+    p_lightning: float = 0.0001,
+    p_growth: float = 0.01,
+    n_steps: int = 500,
+    rng: np.random.Generator | None = None,
+) -> np.ndarray:
     """Forest fire cellular automaton.
 
     Args:
@@ -17,6 +23,7 @@ def forest_fire(size: int = 200, p_lightning: float = 0.0001, p_growth: float = 
     Returns:
         2D integer array (0 = empty, 1 = tree) after the final step.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     grid = np.zeros((size, size), dtype=int)
 
@@ -31,10 +38,10 @@ def forest_fire(size: int = 200, p_lightning: float = 0.0001, p_growth: float = 
                             new[i, j] = 0
                             break
                     else:
-                        if np.random.random() < p_lightning:
+                        if rng.random() < p_lightning:
                             new[i, j] = 0
                 elif grid[i, j] == 0:
-                    if np.random.random() < p_growth:
+                    if rng.random() < p_growth:
                         new[i, j] = 1
         grid = new
 
@@ -74,7 +81,9 @@ def gray_scott(
     return v
 
 
-def ising_metropolis(size: int = 100, n_steps: int = 50000, T: float = 2.27) -> np.ndarray:
+def ising_metropolis(
+    size: int = 100, n_steps: int = 50000, T: float = 2.27, rng: np.random.Generator | None = None
+) -> np.ndarray:
     """Ising model (Metropolis).
 
     Args:
@@ -85,26 +94,27 @@ def ising_metropolis(size: int = 100, n_steps: int = 50000, T: float = 2.27) -> 
     Returns:
         2D integer array of spins (+1 or -1).
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     J = 1.0
     kb = 1.0
     beta = 1.0 / (kb * T)
-    spins = np.random.choice([-1, 1], (size, size))
+    spins = rng.choice([-1, 1], (size, size))
 
     for _ in range(n_steps):
-        i = np.random.randint(0, size)
-        j = np.random.randint(0, size)
+        i = rng.integers(0, size)
+        j = rng.integers(0, size)
         s = spins[i, j]
         ni = spins[(i + 1) % size, j] + spins[(i - 1) % size, j]
         nj = spins[i, (j + 1) % size] + spins[i, (j - 1) % size]
         dE = 2 * J * s * (ni + nj)
-        if dE < 0 or np.random.random() < np.exp(-dE * beta):
+        if dE < 0 or rng.random() < np.exp(-dE * beta):
             spins[i, j] = -s
 
     return spins
 
 
-def percolation(size: int = 400, p: float = 0.5927) -> np.ndarray:
+def percolation(size: int = 400, p: float = 0.5927, rng: np.random.Generator | None = None) -> np.ndarray:
     """Percolation (union-find).
 
     Args:
@@ -114,8 +124,9 @@ def percolation(size: int = 400, p: float = 0.5927) -> np.ndarray:
     Returns:
         2D integer array of cluster labels (0 = empty).
     """
+    rng = np.random.default_rng() if rng is None else rng
 
-    grid = np.random.random((size, size)) < p
+    grid = rng.random((size, size)) < p
     labels = np.zeros((size, size), dtype=int)
     label = 1
 
@@ -136,7 +147,7 @@ def percolation(size: int = 400, p: float = 0.5927) -> np.ndarray:
     return labels
 
 
-def sandpile(size: int = 100, n_grains: int = 10000) -> np.ndarray:
+def sandpile(size: int = 100, n_grains: int = 10000, rng: np.random.Generator | None = None) -> np.ndarray:
     """Abelian sandpile model.
 
     Args:
@@ -146,11 +157,12 @@ def sandpile(size: int = 100, n_grains: int = 10000) -> np.ndarray:
     Returns:
         2D integer array of grain counts after stabilisation.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     grid = np.zeros((size, size), dtype=int)
     for _ in range(n_grains):
-        i = np.random.randint(0, size)
-        j = np.random.randint(0, size)
+        i = rng.integers(0, size)
+        j = rng.integers(0, size)
         grid[i, j] += 1
 
     stable = False

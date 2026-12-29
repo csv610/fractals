@@ -64,6 +64,22 @@ The hexaflake is shown in Figure~\ref{fig:hexaflake}.
 The hexaflake is a self-similar fractal based on a hexagonal lattice, first systematically studied by mathematicians and fractal artists in the early 1990s. It is constructed by replacing each hexagon with seven smaller hexagons arranged in a flower-like pattern, giving it a Hausdorff dimension of $\log 7 / \log 3 \approx 1.7712$. The hexaflake's six-fold rotational symmetry distinguishes it from the four-fold symmetric Sierpi\'{n}ski carpet and the three-fold symmetric Sierpi\'{n}ski triangle.
 \end{remark}
 
+\section{Pentaflake}
+
+The standard pentaflake replaces each regular pentagon by six smaller pentagons: one at the center and five arranged around it. Let $\phi = (1+\sqrt{5})/2$ be the golden ratio. Each copy is scaled by
+
+\[
+r = \frac{1}{1+\phi} = \frac{1}{\phi^2}.
+\]
+
+There are six copies at each stage, so the similarity dimension is
+
+\[
+d = \frac{\log 6}{\log(1/r)} = \frac{\log 6}{\log(1+\phi)} \approx 1.8617.
+\]
+
+The construction has five-fold rotational symmetry. The package function \texttt{pentaflake} returns a finite boolean raster of the filled pentagonal pieces.
+
 \section{Vicsek Fractal}
 
 \textbf{Why this matters:} The Vicsek fractal is the simplest plus-shaped IFS. It appears in models of bacterial colony growth and percolation clusters.

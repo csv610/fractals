@@ -46,7 +46,7 @@ def aizawa(
     return np.array(xs), np.array(ys), np.array(zs)
 
 
-def arnold_cat(n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
+def arnold_cat(n: int = 50000, rng: np.random.Generator | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Arnold's cat map.
 
     Args:
@@ -55,9 +55,10 @@ def arnold_cat(n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     Returns:
         Tuple of two arrays (x, y) containing the transformed coordinates.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
-    xs = np.random.random(n)
-    ys = np.random.random(n)
+    xs = rng.random(n)
+    ys = rng.random(n)
     for _ in range(50):
         xs, ys = (xs + ys) % 1, (xs + 2 * ys) % 1
     return xs, ys
@@ -217,6 +218,7 @@ def flame(
     x_max: float = 2,
     y_min: float = -2,
     y_max: float = 2,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Flame fractal (IFS).
 
@@ -232,6 +234,7 @@ def flame(
     Returns:
         A 2D array of shape (height, width) containing the log-scaled point density histogram.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     def var_linear(x, y):
         return x, y
@@ -266,9 +269,9 @@ def flame(
     x, y = 0.0, 0.0
 
     for _ in range(n):
-        a, b, c, d, e, f = transforms[np.random.randint(4)]
+        a, b, c, d, e, f = transforms[rng.integers(4)]
         x, y = a * x + b * y + c, d * x + e * y + f
-        x, y = variations[np.random.randint(4)](x, y)
+        x, y = variations[rng.integers(4)](x, y)
         if x_min <= x <= x_max and y_min <= y <= y_max:
             ix = int((x - x_min) / (x_max - x_min) * width)
             iy = int((y - y_min) / (y_max - y_min) * height)
@@ -679,9 +682,7 @@ def burke_shaw(
     return np.array(xs), np.array(ys), np.array(zs)
 
 
-def lozi(
-    a: float = 1.7, b: float = 0.5, n: int = 50000
-) -> tuple[np.ndarray, np.ndarray]:
+def lozi(a: float = 1.7, b: float = 0.5, n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     """Lozi map.
 
     A piecewise-linear variant of the Henon map, replacing the quadratic term
@@ -706,9 +707,7 @@ def lozi(
     return np.array(xs), np.array(ys)
 
 
-def ikeda(
-    u: float = 0.9, n: int = 50000
-) -> tuple[np.ndarray, np.ndarray]:
+def ikeda(u: float = 0.9, n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     """Ikeda map.
 
     A model of the phase dynamics of a laser in an optical cavity (ring
@@ -787,9 +786,7 @@ def gingerbreadman(n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     return np.array(xs), np.array(ys)
 
 
-def circle_map(
-    omega: float = 0.5, K: float = 1.0, n: int = 50000
-) -> tuple[np.ndarray, np.ndarray]:
+def circle_map(omega: float = 0.5, K: float = 1.0, n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     """Circle map.
 
     A model of coupled oscillators exhibiting frequency locking and the
@@ -812,9 +809,7 @@ def circle_map(
     return np.array(thetas[:-1]), np.array(thetas[1:])
 
 
-def kaplan_yorke(
-    a: float = 0.2, n: int = 50000
-) -> tuple[np.ndarray, np.ndarray]:
+def kaplan_yorke(a: float = 0.2, n: int = 50000) -> tuple[np.ndarray, np.ndarray]:
     """Kaplan-Yorke map.
 
     One of the first maps rigorously proven to exhibit a strange attractor.
@@ -840,7 +835,9 @@ def kaplan_yorke(
 
 
 def tent_map(
-    mu: float = 2.0, n: int = 50000
+    mu: float = 2.0,
+    n: int = 50000,
+    rng: np.random.Generator | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Tent map.
 
@@ -854,8 +851,9 @@ def tent_map(
     Returns:
         Tuple of two arrays (x_n, x_{n+1}) showing the return map.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
-    x = np.random.random()
+    x = rng.random()
     xs = [x]
     for _ in range(n):
         x = mu * min(x, 1 - x)

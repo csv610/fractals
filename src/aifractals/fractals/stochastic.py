@@ -6,7 +6,13 @@ import numpy as np
 
 
 def fractal_coastline(
-    x1: float = 0, y1: float = 0, x2: float = 10, y2: float = 0, roughness: float = 0.5, iterations: int = 8
+    x1: float = 0,
+    y1: float = 0,
+    x2: float = 10,
+    y2: float = 0,
+    roughness: float = 0.5,
+    iterations: int = 8,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Fractal coastline (midpoint displacement).
 
@@ -21,6 +27,7 @@ def fractal_coastline(
     Returns:
         (N, 2) numpy array of coastline vertices.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     points = [(x1, y1), (x2, y2)]
 
@@ -37,7 +44,7 @@ def fractal_coastline(
             if length > 0:
                 dx /= length
                 dy /= length
-            displace = np.random.uniform(-roughness, roughness) * length
+            displace = rng.uniform(-roughness, roughness) * length
             mx += dx * displace
             my += dy * displace
             new_points.append((mx, my))
@@ -47,7 +54,9 @@ def fractal_coastline(
     return np.array(points)
 
 
-def dielectric_breakdown(size: int = 201, n_particles: int = 3000, eta: float = 2) -> np.ndarray:
+def dielectric_breakdown(
+    size: int = 201, n_particles: int = 3000, eta: float = 2, rng: np.random.Generator | None = None
+) -> np.ndarray:
     """Dielectric breakdown model.
 
     Args:
@@ -58,6 +67,7 @@ def dielectric_breakdown(size: int = 201, n_particles: int = 3000, eta: float = 
     Returns:
         2D boolean array marking the discharge pattern.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     grid = np.zeros((size, size), dtype=bool)
     cx = cy = size // 2
@@ -84,13 +94,13 @@ def dielectric_breakdown(size: int = 201, n_particles: int = 3000, eta: float = 
         if probs.sum() == 0:
             break
         probs = probs / probs.sum()
-        idx = np.random.choice(len(cand), p=probs)
+        idx = rng.choice(len(cand), p=probs)
         grid[int(cand[idx, 0]), int(cand[idx, 1])] = True
 
     return grid
 
 
-def dla(n_particles: int = 5000, size: int = 401) -> np.ndarray:
+def dla(n_particles: int = 5000, size: int = 401, rng: np.random.Generator | None = None) -> np.ndarray:
     """Diffusion-limited aggregation (DLA).
 
     Args:
@@ -100,6 +110,7 @@ def dla(n_particles: int = 5000, size: int = 401) -> np.ndarray:
     Returns:
         2D boolean array marking the aggregate.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     grid = np.zeros((size, size), dtype=bool)
     cx = cy = size // 2
@@ -107,7 +118,7 @@ def dla(n_particles: int = 5000, size: int = 401) -> np.ndarray:
     max_radius = 3
 
     for _ in range(n_particles):
-        angle = np.random.random() * 2 * np.pi
+        angle = rng.random() * 2 * np.pi
         r = max_radius + 5
         x = int(cx + r * np.cos(angle))
         y = int(cy + r * np.sin(angle))
@@ -115,8 +126,8 @@ def dla(n_particles: int = 5000, size: int = 401) -> np.ndarray:
         y = np.clip(y, 1, size - 2)
 
         while True:
-            x += np.random.choice([-1, 0, 1])
-            y += np.random.choice([-1, 0, 1])
+            x += rng.choice([-1, 0, 1])
+            y += rng.choice([-1, 0, 1])
             x = np.clip(x, 1, size - 2)
             y = np.clip(y, 1, size - 2)
 
@@ -142,7 +153,9 @@ def dla(n_particles: int = 5000, size: int = 401) -> np.ndarray:
     return grid
 
 
-def fractional_brownian(n: int = 10000, H: float = 0.7) -> tuple[np.ndarray, np.ndarray]:
+def fractional_brownian(
+    n: int = 10000, H: float = 0.7, rng: np.random.Generator | None = None
+) -> tuple[np.ndarray, np.ndarray]:
     """Fractional Brownian motion.
 
     Args:
@@ -152,9 +165,10 @@ def fractional_brownian(n: int = 10000, H: float = 0.7) -> tuple[np.ndarray, np.
     Returns:
         Tuple (x, y) of 1D numpy arrays.
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     n_pow2 = 2 ** int(np.ceil(np.log2(n)))
-    phases = np.random.uniform(0, 2 * np.pi, n_pow2 // 2 + 1)
+    phases = rng.uniform(0, 2 * np.pi, n_pow2 // 2 + 1)
     f = np.arange(n_pow2 // 2 + 1, dtype=float)
     f[0] = 1
     ampl = 0.5 * (f ** (-(H + 0.5)))
@@ -172,7 +186,7 @@ def fractional_brownian(n: int = 10000, H: float = 0.7) -> tuple[np.ndarray, np.
     return np.arange(n), series
 
 
-def plasma(size: int = 257, roughness: float = 0.7) -> np.ndarray:
+def plasma(size: int = 257, roughness: float = 0.7, rng: np.random.Generator | None = None) -> np.ndarray:
     """Plasma fractal (Diamond-Square).
 
     Args:
@@ -182,12 +196,13 @@ def plasma(size: int = 257, roughness: float = 0.7) -> np.ndarray:
     Returns:
         2D numpy array of height values normalised to [0, 1].
     """
+    rng = np.random.default_rng() if rng is None else rng
 
     grid = np.zeros((size, size))
-    grid[0, 0] = np.random.random()
-    grid[0, -1] = np.random.random()
-    grid[-1, 0] = np.random.random()
-    grid[-1, -1] = np.random.random()
+    grid[0, 0] = rng.random()
+    grid[0, -1] = rng.random()
+    grid[-1, 0] = rng.random()
+    grid[-1, -1] = rng.random()
 
     step = size - 1
     scale = roughness
@@ -197,7 +212,7 @@ def plasma(size: int = 257, roughness: float = 0.7) -> np.ndarray:
         for i in range(0, size - 1, step):
             for j in range(0, size - 1, step):
                 avg = (grid[i, j] + grid[i, j + step] + grid[i + step, j] + grid[i + step, j + step]) / 4
-                grid[i + half, j + half] = avg + np.random.uniform(-1, 1) * scale
+                grid[i + half, j + half] = avg + rng.uniform(-1, 1) * scale
 
         for i in range(0, size, half):
             for j in range((i + half) % step, size, step):
@@ -208,7 +223,7 @@ def plasma(size: int = 257, roughness: float = 0.7) -> np.ndarray:
                     if 0 <= ni < size and 0 <= nj < size:
                         s += grid[ni, nj]
                         n += 1
-                grid[i, j] = s / n + np.random.uniform(-1, 1) * scale
+                grid[i, j] = s / n + rng.uniform(-1, 1) * scale
 
         step //= 2
         scale *= roughness
